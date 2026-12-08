@@ -50,10 +50,12 @@
   .print-only-avatar {
     display: block !important;
     width: 28mm !important;
-    height: auto !important;
-    aspect-ratio: 3 / 4;
+    height: 28mm !important;
+    max-height: 28mm !important;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
-    object-position: center top;
+    object-position: center center;
+    border-radius: 1.5mm;
   }
 
   .resume-top {
