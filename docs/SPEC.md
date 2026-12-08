@@ -1,5 +1,7 @@
 # 陈耀隆 · 互动网页作品集
 
+> 这是第一版需求，保留作记录。现行信息架构以仓库根目录的 README 为准：封面 → 目录 → 经历 / 视觉 / 影像 / 运营。页面是简历式作品集，不再把 AIGC 当作整站标题，亚马逊一章也只保留外链，不嵌 A+ 长图。
+
 ## Outcome
 Build a polished, self-contained **static interactive portfolio website** (HTML/CSS/JS, no backend required) that Aaron Chen (陈耀隆) can open locally and later host on any static host (GitHub Pages / Netlify / Cloudflare Pages / Vercel static). Mobile-first vertical experience inspired by Feicut-style interactive video resumes, but organized by **project/role**, not by media type.
 

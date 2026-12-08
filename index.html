@@ -3,25 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="陈耀隆 Aaron Chen 作品集。香薰品牌跨境内容、视觉与履约。跨境电商运营与 AIGC 视觉设计。">
-  <meta name="theme-color" content="#0b0a09">
-  <title>陈耀隆 · 作品集</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23c6a56a' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%23c6a56a' stroke-width='1.2'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+  <meta name="description" content="陈耀隆（Aaron Chen），深圳。AromaSoul 与 APEX scent 的跨境电商运营，2026 年 8 月起同时负责产品视觉。经历、精选视觉与短片、联系方式。">
+  <meta name="theme-color" content="#f3f1eb">
+  <title>陈耀隆 · Aaron Chen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' fill='none' stroke='%231a1916' stroke-width='1.4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/site.css">
   <script>
     (function () {
       var raw = (location.hash || "").replace(/^#\/?/, "");
-      var known = { home: 1, contents: 1, amazon: 1, video: 1, ops: 1, about: 1 };
+      var alias = { amazon: "visual", about: "experience" };
+      if (alias[raw]) raw = alias[raw];
+      var known = { home: 1, contents: 1, experience: 1, visual: 1, video: 1, ops: 1 };
       document.documentElement.classList.add("js");
       document.documentElement.setAttribute("data-boot", known[raw] ? raw : "home");
     })();
   </script>
 </head>
 <body>
-  <a class="skip" href="#contents">跳到目录</a>
+  <a class="skip" href="#contents">跳到正文</a>
   <noscript>
     <p class="noscript-note">脚本未运行时，各章会按顺序展开。微信二维码见 <a href="assets/wechat-qr.png">assets/wechat-qr.png</a>。</p>
   </noscript>
@@ -30,125 +29,88 @@
     <a class="mini-brand" href="#home">陈耀隆</a>
     <nav aria-label="章节">
       <a href="#contents">目录</a>
-      <a href="#amazon">视觉</a>
+      <a href="#experience">经历</a>
+      <a href="#visual">视觉</a>
       <a href="#video">影像</a>
       <a href="#ops">运营</a>
-      <a href="#about">关于</a>
     </nav>
   </header>
 
   <main id="app">
-    <section id="home" class="view">
+    <section id="home" class="view" aria-labelledby="home-title">
       <div class="home-inner">
+        <p class="home-meta">
+          <span>深圳</span>
+          <span>AromaSoul &amp; APEX scent</span>
+        </p>
         <header class="home-intro">
-          <p class="kicker"><span>二〇二六</span><span>Portfolio</span></p>
-          <h1>陈耀隆</h1>
+          <h1 id="home-title">陈耀隆</h1>
           <p class="latin-name">Aaron Chen</p>
         </header>
-
-        <figure class="portrait">
-          <svg class="halo" viewBox="0 0 400 520" aria-hidden="true">
-            <ellipse cx="200" cy="240" rx="78" ry="108"></ellipse>
-            <ellipse cx="200" cy="240" rx="108" ry="146"></ellipse>
-            <ellipse cx="200" cy="240" rx="142" ry="188"></ellipse>
-            <ellipse cx="200" cy="240" rx="176" ry="228"></ellipse>
-          </svg>
-          <img src="assets/portrait-hero.jpg" alt="陈耀隆，黑白侧脸人像" width="284" height="364">
-        </figure>
-
-        <div class="home-copy">
-          <p class="positioning">香薰品牌跨境内容 / 视觉 / 履约</p>
-          <p class="brandline">AromaSoul &amp; APEX scent</p>
-          <p class="targets">跨境电商运营 · AIGC 视觉设计</p>
-          <ul class="contacts">
-            <li>
-              <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">
-                <span class="orb" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="22" height="22">
-                    <path d="M7 3.5h7.2L19 8.2V20.5H7V3.5Z" fill="none" stroke="currentColor" stroke-width="1.3"></path>
-                    <path d="M14 3.8V8.4h4.6" fill="none" stroke="currentColor" stroke-width="1.3"></path>
-                    <path d="M9.5 12.5h5M9.5 16h5" stroke="currentColor" stroke-width="1.3"></path>
-                  </svg>
-                </span>
-                <span class="orb-label">简历</span>
-              </a>
-            </li>
-            <li>
-              <button type="button" data-open-wechat>
-                <span class="orb" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="22" height="22">
-                    <path d="M5.5 7.2h8.2A2.8 2.8 0 0 1 16.5 10v3.2l2.4 2.1H8.3A2.8 2.8 0 0 1 5.5 12.5V7.2Z" fill="none" stroke="currentColor" stroke-width="1.3"></path>
-                    <circle cx="9.2" cy="10.6" r="0.7" fill="currentColor"></circle>
-                    <circle cx="12.2" cy="10.6" r="0.7" fill="currentColor"></circle>
-                  </svg>
-                </span>
-                <span class="orb-label">微信</span>
-              </button>
-            </li>
-            <li>
-              <a href="mailto:chaooolong@gmail.com">
-                <span class="orb" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="22" height="22">
-                    <rect x="3.5" y="5.5" width="17" height="13" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"></rect>
-                    <path d="M4 7.2 12 13l8-5.8" fill="none" stroke="currentColor" stroke-width="1.3"></path>
-                  </svg>
-                </span>
-                <span class="orb-label">邮件</span>
-              </a>
-            </li>
-          </ul>
-          <a class="enter" href="#contents">
-            <span>作品目录</span>
-            <span class="enter-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+        <p class="role">跨境电商运营 · 视觉交付</p>
+        <p class="summary">2025 年 10 月起做香薰品牌的跨境运营，平台是 TikTok Shop、Amazon 和 Shopify。2026 年 8 月起接手产品视觉，其中包含 AIGC 静帧和短视频。</p>
+        <ul class="contacts">
+          <li>
+            <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">简历</a>
+          </li>
+          <li>
+            <button type="button" data-open-wechat>微信</button>
+          </li>
+          <li>
+            <a href="mailto:chaooolong@gmail.com">chaooolong@gmail.com</a>
+          </li>
+        </ul>
+        <a class="enter" href="#contents">
+          <span>进入目录</span>
+          <span class="enter-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
-    <section id="contents" class="view chapter">
+    <section id="contents" class="view chapter" aria-labelledby="contents-title">
       <div class="wrap narrow">
         <header class="chapter-head">
           <p class="kicker"><span>目录</span><span>Contents</span></p>
-          <h1>作品目录</h1>
-          <p class="lede">按项目与职责分章。亚马逊一章是商品与店铺外链，不在站内展开长图。</p>
+          <h1 id="contents-title">目录</h1>
+          <p class="lede">先是经历，再是少量视觉和影像，最后是运营职责。每章都不长。</p>
         </header>
         <ol class="toc">
           <li>
-            <a href="#amazon">
+            <a href="#experience">
               <span class="toc-no">01</span>
               <span class="toc-copy">
-                <span class="toc-title">亚马逊视觉</span>
-                <span class="toc-desc">商品页与店铺页外链</span>
+                <span class="toc-title">经历</span>
+                <span class="toc-desc">时间、职责和边界</span>
+              </span>
+              <span class="toc-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="#visual">
+              <span class="toc-no">02</span>
+              <span class="toc-copy">
+                <span class="toc-title">视觉</span>
+                <span class="toc-desc">接手后的亚马逊外链</span>
               </span>
               <span class="toc-arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
             <a href="#video">
-              <span class="toc-no">02</span>
+              <span class="toc-no">03</span>
               <span class="toc-copy">
-                <span class="toc-title">短视频与社媒</span>
-                <span class="toc-desc">十一支商业成片</span>
+                <span class="toc-title">影像</span>
+                <span class="toc-desc">十一支精选短片</span>
               </span>
               <span class="toc-arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
             <a href="#ops">
-              <span class="toc-no">03</span>
-              <span class="toc-copy">
-                <span class="toc-title">运营案例</span>
-                <span class="toc-desc">自然流、达人、社媒与定价</span>
-              </span>
-              <span class="toc-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="#about">
               <span class="toc-no">04</span>
               <span class="toc-copy">
-                <span class="toc-title">关于</span>
-                <span class="toc-desc">路径与工具</span>
+                <span class="toc-title">运营</span>
+                <span class="toc-desc">平台职责和已记下的结果</span>
               </span>
               <span class="toc-arrow" aria-hidden="true">→</span>
             </a>
@@ -157,285 +119,339 @@
       </div>
     </section>
 
-    <section id="amazon" class="view chapter">
-      <div class="wrap mid">
+    <section id="experience" class="view chapter" aria-labelledby="experience-title">
+      <div class="wrap narrow">
         <header class="chapter-head">
-          <p class="kicker"><span>01</span><span>Amazon</span></p>
-          <h1>亚马逊视觉</h1>
-          <p class="lede">接手既有店铺后的 A+ / 店铺页视觉更新；非独立完成初始店铺视觉。下面每条对应一个商品页或店铺页，填入链接后才会跳转到亚马逊。</p>
+          <p class="kicker"><span>01</span><span>Experience</span></p>
+          <h1 id="experience-title">经历</h1>
+          <p class="lede">陈耀隆 / Aaron Chen。大专，视觉传达。现居深圳，在 AromaSoul 与 APEX scent 做家居香薰和精油的跨境业务。</p>
         </header>
-        <p id="amazon-toast" class="toast" role="status"></p>
 
-        <section class="group">
-          <header class="group-head">
-            <h2>机器 A+</h2>
-            <p>A8 Pro 电镀（电脑与手机长页）、A6 Plus 黑色</p>
-          </header>
-          <ul class="link-list">
-            <li>
-              <a class="amz is-placeholder" data-slot="apex-a8-pro" href="#amazon" aria-disabled="true">
-                <span class="amz-index">01</span>
-                <span class="amz-body">
-                  <span class="amz-title">Apex A8 Pro 电镀</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
-            </li>
-            <li>
-              <a class="amz is-placeholder" data-slot="apex-a6-plus-black" href="#amazon" aria-disabled="true">
-                <span class="amz-index">02</span>
-                <span class="amz-body">
-                  <span class="amz-title">Apex A6 Plus 黑色</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
-            </li>
+        <ol class="timeline">
+          <li>
+            <p class="when">此前</p>
+            <h2>人像与平面</h2>
+            <p>人像摄影约三年，平面设计约两年，然后转入跨境。人像停在个人实践，这份页面不放人像作品，也不把它当成商业商品摄影。会拍产品，但没有一套可以公开的商业产品照片。</p>
+          </li>
+          <li>
+            <p class="when">2025.10 · 深圳</p>
+            <h2>跨境电商运营</h2>
+            <p>加入 AromaSoul 与 APEX scent。不是从零冷启动：TikTok 是前任负责人离开后接手的既有账号。最初的店铺视觉也不是我独立完成的。</p>
+            <p>日常包括 TikTok Shop、Amazon、Shopify 的运营，达人建联，美东和美西海外仓履约，以及售后和保修索赔。</p>
+          </li>
+          <li>
+            <p class="when">2026.08</p>
+            <h2>接手产品视觉</h2>
+            <p>在运营之外开始做产品视觉：Amazon A+ 和店铺页的更新，以及用 AIGC 做的产品静帧和短视频。生成式工具是视觉交付里的一种手段。</p>
+          </li>
+        </ol>
+
+        <section class="block">
+          <h2>边界</h2>
+          <ul class="plain">
+            <li>运营从 2025 年 10 月开始，视觉从 2026 年 8 月开始接手。</li>
+            <li>不是 0-1 起号，也没有独立设计初始店铺视觉。</li>
+            <li>没有可公开的商业产品摄影成套作品。</li>
           </ul>
         </section>
 
-        <section class="group">
-          <header class="group-head">
-            <h2>精油 A+</h2>
-            <p>丽思 / MY WAY / SANTAL / 浪漫邂逅 / 白茶 / 15ml 五支装</p>
-          </header>
-          <ul class="link-list">
+        <section class="block">
+          <h2>工具</h2>
+          <p class="tool-line">Photoshop、Google Flow、Nano Banana / Pro、Veo 3.1、Kling、星流 AI、Lovart。运营在各平台后台完成，不另列一堵技能墙。</p>
+        </section>
+
+        <section class="block">
+          <h2>联系</h2>
+          <ul class="contacts">
             <li>
-              <a class="amz is-placeholder" data-slot="apex-oil-lis-100" href="#amazon" aria-disabled="true">
-                <span class="amz-index">03</span>
-                <span class="amz-body">
-                  <span class="amz-title">Apex 精油 · 丽思卡尔顿 100ml</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
+              <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">简历</a>
             </li>
             <li>
-              <a class="amz is-placeholder" data-slot="apex-oil-myway-100" href="#amazon" aria-disabled="true">
-                <span class="amz-index">04</span>
-                <span class="amz-body">
-                  <span class="amz-title">Apex 精油 · MY WAY 100ml</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
+              <button type="button" data-open-wechat>微信</button>
             </li>
             <li>
-              <a class="amz is-placeholder" data-slot="apex-oil-santal-100" href="#amazon" aria-disabled="true">
-                <span class="amz-index">05</span>
-                <span class="amz-body">
-                  <span class="amz-title">Apex 精油 · SANTAL 100ml</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
-            </li>
-            <li>
-              <a class="amz is-placeholder" data-slot="apex-oil-romance-100" href="#amazon" aria-disabled="true">
-                <span class="amz-index">06</span>
-                <span class="amz-body">
-                  <span class="amz-title">Apex 精油 · 浪漫邂逅 100ml</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
-            </li>
-            <li>
-              <a class="amz is-placeholder" data-slot="apex-oil-whitetea-100" href="#amazon" aria-disabled="true">
-                <span class="amz-index">07</span>
-                <span class="amz-body">
-                  <span class="amz-title">Apex 精油 · 白茶 100ml</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
-            </li>
-            <li>
-              <a class="amz is-placeholder" data-slot="apex-oil-15ml-set" href="#amazon" aria-disabled="true">
-                <span class="amz-index">08</span>
-                <span class="amz-body">
-                  <span class="amz-title">Apex 精油 · 15ml 五支装</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
+              <a href="mailto:chaooolong@gmail.com">chaooolong@gmail.com</a>
             </li>
           </ul>
         </section>
-
-        <section class="group">
-          <header class="group-head">
-            <h2>店铺页</h2>
-            <p>首页、机器页</p>
-          </header>
-          <ul class="link-list">
-            <li>
-              <a class="amz is-placeholder" data-slot="apex-store-home" href="#amazon" aria-disabled="true">
-                <span class="amz-index">09</span>
-                <span class="amz-body">
-                  <span class="amz-title">Apex 店铺首页</span>
-                  <span class="amz-meta">店铺页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
-            </li>
-            <li>
-              <a class="amz is-placeholder" data-slot="apex-store-machine" href="#amazon" aria-disabled="true">
-                <span class="amz-index">10</span>
-                <span class="amz-body">
-                  <span class="amz-title">Apex 店铺机器页</span>
-                  <span class="amz-meta">店铺页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
-            </li>
-          </ul>
-        </section>
-
-        <section class="group">
-          <header class="group-head">
-            <h2>Aromasoul 精油 A+</h2>
-            <p>丽思 / THE HOTEL / 白茶</p>
-          </header>
-          <ul class="link-list">
-            <li>
-              <a class="amz is-placeholder" data-slot="aromasoul-lis-120" href="#amazon" aria-disabled="true">
-                <span class="amz-index">11</span>
-                <span class="amz-body">
-                  <span class="amz-title">Aromasoul · 丽思卡尔顿 120ml</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
-            </li>
-            <li>
-              <a class="amz is-placeholder" data-slot="aromasoul-the-hotel-120" href="#amazon" aria-disabled="true">
-                <span class="amz-index">12</span>
-                <span class="amz-body">
-                  <span class="amz-title">Aromasoul · THE HOTEL 120ml</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
-            </li>
-            <li>
-              <a class="amz is-placeholder" data-slot="aromasoul-whitetea-120" href="#amazon" aria-disabled="true">
-                <span class="amz-index">13</span>
-                <span class="amz-body">
-                  <span class="amz-title">Aromasoul · 白茶 120ml</span>
-                  <span class="amz-meta">商品页</span>
-                </span>
-                <span class="amz-action">待填入链接</span>
-              </a>
-            </li>
-          </ul>
-        </section>
-
         <p class="back"><a href="#contents">返回目录</a></p>
       </div>
     </section>
 
-    <section id="video" class="view chapter">
+    <section id="visual" class="view chapter" aria-labelledby="visual-title">
       <div class="wrap">
         <header class="chapter-head">
-          <p class="kicker"><span>02</span><span>Moving image</span></p>
-          <h1>短视频与社媒</h1>
-          <p class="lede">十一支商业成片。点击海报播放；目录里还没有同名 mp4 时，会停在海报并提示补文件。这些成片不另标 AIGC。</p>
+          <p class="kicker"><span>02</span><span>Visual</span></p>
+          <h1 id="visual-title">视觉</h1>
+          <p class="lede">2026 年 8 月接手后更新的商品页和店铺页，分成机器、精油、店铺几组。站内不放 A+ 长图，只留亚马逊外链。初始店铺视觉不是我独立做的。</p>
+          <p class="aside">有的链接还没放上来。点进去会停在这一页，不会跳走。</p>
         </header>
+        <p id="amazon-toast" class="toast" role="status" aria-live="polite"></p>
+        <div class="filters" data-filter-bar="visual-wall" role="group" aria-label="按类型查看">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="machine" aria-pressed="false">机器</button>
+          <button type="button" data-filter="oil" aria-pressed="false">精油</button>
+          <button type="button" data-filter="store" aria-pressed="false">店铺</button>
+        </div>
 
-        <details class="filenames">
-          <summary>成片文件名（放入 assets/videos/）</summary>
-          <ol>
-            <li><code>01-Apex精油-0623完片-1920x1080-75s.mp4</code></li>
-            <li><code>02-Apex精油-v2天空木兰-1920x1080-28s.mp4</code></li>
-            <li><code>03-Apex精油-v2地中海风-1920x1080-26s.mp4</code></li>
-            <li><code>04-Aromasoul精油-MYWAY沙漠-1920x1080-44s.mp4</code></li>
-            <li><code>05-Aromasoul精油机器-MYWAY海岸-1920x1080-34s.mp4</code></li>
-            <li><code>06-Apex精油-1103确认-圣托里尼-1920x1080-29s.mp4</code></li>
-            <li><code>07-Apex精油机器-白茶-1920x1080-34s.mp4</code></li>
-            <li><code>08-香薰机-银色锥形-江景公寓-1080x1920-20s.mp4</code>（竖屏）</li>
-            <li><code>09-香薰机-黑色锥形-静奢室内-1080x1920-20s.mp4</code>（竖屏）</li>
-            <li><code>10-香薰机-A900S奶白-亚马逊-2560x1440-38s.mp4</code></li>
-            <li><code>11-香薰机-V900最终-亚马逊-1920x1080-25s.mp4</code></li>
-          </ol>
-        </details>
+        <div id="visual-wall" class="wall">
+          <section class="sheet" data-kind="machine">
+            <header class="sheet-head">
+              <h2>机器</h2>
+              <p>A8 Pro 电镀、A6 Plus 黑色</p>
+            </header>
+            <ul class="link-list">
+              <li>
+                <a class="amz is-placeholder" data-slot="apex-a8-pro" href="#visual" aria-disabled="true">
+                  <span class="amz-index">01</span>
+                  <span class="amz-body">
+                    <span class="amz-title">Apex A8 Pro 电镀</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+              <li>
+                <a class="amz is-placeholder" data-slot="apex-a6-plus-black" href="#visual" aria-disabled="true">
+                  <span class="amz-index">02</span>
+                  <span class="amz-body">
+                    <span class="amz-title">Apex A6 Plus 黑色</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+            </ul>
+          </section>
 
-        <ul class="video-grid">
-          <li>
+          <section class="sheet" data-kind="oil">
+            <header class="sheet-head">
+              <h2>Apex 精油</h2>
+              <p>丽思 / MY WAY / SANTAL / 浪漫邂逅 / 白茶 / 15ml 五支装</p>
+            </header>
+            <ul class="link-list">
+              <li>
+                <a class="amz is-placeholder" data-slot="apex-oil-lis-100" href="#visual" aria-disabled="true">
+                  <span class="amz-index">03</span>
+                  <span class="amz-body">
+                    <span class="amz-title">丽思卡尔顿 100ml</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+              <li>
+                <a class="amz is-placeholder" data-slot="apex-oil-myway-100" href="#visual" aria-disabled="true">
+                  <span class="amz-index">04</span>
+                  <span class="amz-body">
+                    <span class="amz-title">MY WAY 100ml</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+              <li>
+                <a class="amz is-placeholder" data-slot="apex-oil-santal-100" href="#visual" aria-disabled="true">
+                  <span class="amz-index">05</span>
+                  <span class="amz-body">
+                    <span class="amz-title">SANTAL 100ml</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+              <li>
+                <a class="amz is-placeholder" data-slot="apex-oil-romance-100" href="#visual" aria-disabled="true">
+                  <span class="amz-index">06</span>
+                  <span class="amz-body">
+                    <span class="amz-title">浪漫邂逅 100ml</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+              <li>
+                <a class="amz is-placeholder" data-slot="apex-oil-whitetea-100" href="#visual" aria-disabled="true">
+                  <span class="amz-index">07</span>
+                  <span class="amz-body">
+                    <span class="amz-title">白茶 100ml</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+              <li>
+                <a class="amz is-placeholder" data-slot="apex-oil-15ml-set" href="#visual" aria-disabled="true">
+                  <span class="amz-index">08</span>
+                  <span class="amz-body">
+                    <span class="amz-title">15ml 五支装</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="sheet" data-kind="store">
+            <header class="sheet-head">
+              <h2>店铺页</h2>
+              <p>首页、机器页</p>
+            </header>
+            <ul class="link-list">
+              <li>
+                <a class="amz is-placeholder" data-slot="apex-store-home" href="#visual" aria-disabled="true">
+                  <span class="amz-index">09</span>
+                  <span class="amz-body">
+                    <span class="amz-title">Apex 店铺首页</span>
+                    <span class="amz-meta">店铺页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+              <li>
+                <a class="amz is-placeholder" data-slot="apex-store-machine" href="#visual" aria-disabled="true">
+                  <span class="amz-index">10</span>
+                  <span class="amz-body">
+                    <span class="amz-title">Apex 店铺机器页</span>
+                    <span class="amz-meta">店铺页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="sheet" data-kind="oil">
+            <header class="sheet-head">
+              <h2>Aromasoul 精油</h2>
+              <p>丽思 / THE HOTEL / 白茶</p>
+            </header>
+            <ul class="link-list">
+              <li>
+                <a class="amz is-placeholder" data-slot="aromasoul-lis-120" href="#visual" aria-disabled="true">
+                  <span class="amz-index">11</span>
+                  <span class="amz-body">
+                    <span class="amz-title">丽思卡尔顿 120ml</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+              <li>
+                <a class="amz is-placeholder" data-slot="aromasoul-the-hotel-120" href="#visual" aria-disabled="true">
+                  <span class="amz-index">12</span>
+                  <span class="amz-body">
+                    <span class="amz-title">THE HOTEL 120ml</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+              <li>
+                <a class="amz is-placeholder" data-slot="aromasoul-whitetea-120" href="#visual" aria-disabled="true">
+                  <span class="amz-index">13</span>
+                  <span class="amz-body">
+                    <span class="amz-title">白茶 120ml</span>
+                    <span class="amz-meta">商品页</span>
+                  </span>
+                  <span class="amz-action">待填入链接</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <p class="back"><a href="#contents">返回目录</a></p>
+      </div>
+    </section>
+
+    <section id="video" class="view chapter" aria-labelledby="video-title">
+      <div class="wrap">
+        <header class="chapter-head">
+          <p class="kicker"><span>03</span><span>Moving image</span></p>
+          <h1 id="video-title">影像</h1>
+          <p class="lede">目前放得上的商业短片就是这十一支。点击海报播放；mp4 还没放进网站时，会停在海报上。这些成片不标注 AIGC。</p>
+        </header>
+        <div class="filters" data-filter-bar="video-wall" role="group" aria-label="按画幅查看">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="landscape" aria-pressed="false">横屏</button>
+          <button type="button" data-filter="vertical" aria-pressed="false">竖屏</button>
+        </div>
+        <ul id="video-wall" class="video-grid">
+          <li data-kind="landscape">
             <button type="button" class="vcard" data-aigc="" data-orientation="landscape" data-file="01-Apex精油-0623完片-1920x1080-75s.mp4" data-title="Apex 精油 · 0623 完片" data-poster="assets/video-frames/01.jpg" data-meta="75 秒 · 1920×1080" aria-label="播放 Apex 精油 · 0623 完片，75 秒">
               <span class="thumb"><img src="assets/video-frames/01.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">75s</span></span>
-              <span class="vtitle">Apex 精油 · 0623 完片<span class="abadge">AIGC</span></span>
+              <span class="vtitle">Apex 精油 · 0623 完片<span class="abadge"></span></span>
               <span class="vmeta">1920×1080 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
-          <li>
+          <li data-kind="landscape">
             <button type="button" class="vcard" data-aigc="" data-orientation="landscape" data-file="02-Apex精油-v2天空木兰-1920x1080-28s.mp4" data-title="Apex 精油 · 天空木兰" data-poster="assets/video-frames/02.jpg" data-meta="28 秒 · 1920×1080" aria-label="播放 Apex 精油 · 天空木兰，28 秒">
               <span class="thumb"><img src="assets/video-frames/02.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">28s</span></span>
-              <span class="vtitle">Apex 精油 · 天空木兰<span class="abadge">AIGC</span></span>
+              <span class="vtitle">Apex 精油 · 天空木兰<span class="abadge"></span></span>
               <span class="vmeta">1920×1080 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
-          <li>
+          <li data-kind="landscape">
             <button type="button" class="vcard" data-aigc="" data-orientation="landscape" data-file="03-Apex精油-v2地中海风-1920x1080-26s.mp4" data-title="Apex 精油 · 地中海风" data-poster="assets/video-frames/03.jpg" data-meta="26 秒 · 1920×1080" aria-label="播放 Apex 精油 · 地中海风，26 秒">
               <span class="thumb"><img src="assets/video-frames/03.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">26s</span></span>
-              <span class="vtitle">Apex 精油 · 地中海风<span class="abadge">AIGC</span></span>
+              <span class="vtitle">Apex 精油 · 地中海风<span class="abadge"></span></span>
               <span class="vmeta">1920×1080 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
-          <li>
+          <li data-kind="landscape">
             <button type="button" class="vcard" data-aigc="" data-orientation="landscape" data-file="04-Aromasoul精油-MYWAY沙漠-1920x1080-44s.mp4" data-title="Aromasoul 精油 · MY WAY 沙漠" data-poster="assets/video-frames/04.jpg" data-meta="44 秒 · 1920×1080" aria-label="播放 Aromasoul 精油 · MY WAY 沙漠，44 秒">
               <span class="thumb"><img src="assets/video-frames/04.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">44s</span></span>
-              <span class="vtitle">Aromasoul 精油 · MY WAY 沙漠<span class="abadge">AIGC</span></span>
+              <span class="vtitle">Aromasoul 精油 · MY WAY 沙漠<span class="abadge"></span></span>
               <span class="vmeta">1920×1080 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
-          <li>
+          <li data-kind="landscape">
             <button type="button" class="vcard" data-aigc="" data-orientation="landscape" data-file="05-Aromasoul精油机器-MYWAY海岸-1920x1080-34s.mp4" data-title="Aromasoul 精油机器 · MY WAY 海岸" data-poster="assets/video-frames/05.jpg" data-meta="34 秒 · 1920×1080" aria-label="播放 Aromasoul 精油机器 · MY WAY 海岸，34 秒">
               <span class="thumb"><img src="assets/video-frames/05.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">34s</span></span>
-              <span class="vtitle">Aromasoul 精油机器 · MY WAY 海岸<span class="abadge">AIGC</span></span>
+              <span class="vtitle">Aromasoul 精油机器 · MY WAY 海岸<span class="abadge"></span></span>
               <span class="vmeta">1920×1080 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
-          <li>
+          <li data-kind="landscape">
             <button type="button" class="vcard" data-aigc="" data-orientation="landscape" data-file="06-Apex精油-1103确认-圣托里尼-1920x1080-29s.mp4" data-title="Apex 精油 · 圣托里尼" data-poster="assets/video-frames/06.jpg" data-meta="29 秒 · 1920×1080" aria-label="播放 Apex 精油 · 圣托里尼，29 秒">
               <span class="thumb"><img src="assets/video-frames/06.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">29s</span></span>
-              <span class="vtitle">Apex 精油 · 圣托里尼<span class="abadge">AIGC</span></span>
+              <span class="vtitle">Apex 精油 · 圣托里尼<span class="abadge"></span></span>
               <span class="vmeta">1920×1080 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
-          <li>
+          <li data-kind="landscape">
             <button type="button" class="vcard" data-aigc="" data-orientation="landscape" data-file="07-Apex精油机器-白茶-1920x1080-34s.mp4" data-title="Apex 精油机器 · 白茶" data-poster="assets/video-frames/07.jpg" data-meta="34 秒 · 1920×1080" aria-label="播放 Apex 精油机器 · 白茶，34 秒">
               <span class="thumb"><img src="assets/video-frames/07.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">34s</span></span>
-              <span class="vtitle">Apex 精油机器 · 白茶<span class="abadge">AIGC</span></span>
+              <span class="vtitle">Apex 精油机器 · 白茶<span class="abadge"></span></span>
               <span class="vmeta">1920×1080 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
-          <li>
+          <li data-kind="vertical">
             <button type="button" class="vcard is-vertical" data-aigc="" data-orientation="vertical" data-file="08-香薰机-银色锥形-江景公寓-1080x1920-20s.mp4" data-title="香薰机 · 银色锥形 · 江景公寓" data-poster="assets/video-frames/08.jpg" data-meta="20 秒 · 1080×1920 · 竖屏" aria-label="播放 香薰机 · 银色锥形 · 江景公寓，20 秒，竖屏">
-              <span class="thumb"><img src="assets/video-frames/08.jpg" alt="" width="640" height="1138" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">20s</span></span>
-              <span class="vtitle">香薰机 · 银色锥形 · 江景公寓<span class="abadge">AIGC</span></span>
+              <span class="thumb"><img src="assets/video-frames/08.jpg" alt="" width="360" height="640" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">20s</span></span>
+              <span class="vtitle">香薰机 · 银色锥形 · 江景公寓<span class="abadge"></span></span>
               <span class="vmeta">1080×1920 竖屏 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
-          <li>
+          <li data-kind="vertical">
             <button type="button" class="vcard is-vertical" data-aigc="" data-orientation="vertical" data-file="09-香薰机-黑色锥形-静奢室内-1080x1920-20s.mp4" data-title="香薰机 · 黑色锥形 · 静奢室内" data-poster="assets/video-frames/09.jpg" data-meta="20 秒 · 1080×1920 · 竖屏" aria-label="播放 香薰机 · 黑色锥形 · 静奢室内，20 秒，竖屏">
-              <span class="thumb"><img src="assets/video-frames/09.jpg" alt="" width="640" height="1138" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">20s</span></span>
-              <span class="vtitle">香薰机 · 黑色锥形 · 静奢室内<span class="abadge">AIGC</span></span>
+              <span class="thumb"><img src="assets/video-frames/09.jpg" alt="" width="360" height="640" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">20s</span></span>
+              <span class="vtitle">香薰机 · 黑色锥形 · 静奢室内<span class="abadge"></span></span>
               <span class="vmeta">1080×1920 竖屏 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
-          <li>
+          <li data-kind="landscape">
             <button type="button" class="vcard" data-aigc="" data-orientation="landscape" data-file="10-香薰机-A900S奶白-亚马逊-2560x1440-38s.mp4" data-title="香薰机 · A900S 奶白" data-poster="assets/video-frames/10.jpg" data-meta="38 秒 · 2560×1440" aria-label="播放 香薰机 · A900S 奶白，38 秒">
               <span class="thumb"><img src="assets/video-frames/10.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">38s</span></span>
-              <span class="vtitle">香薰机 · A900S 奶白<span class="abadge">AIGC</span></span>
+              <span class="vtitle">香薰机 · A900S 奶白<span class="abadge"></span></span>
               <span class="vmeta">2560×1440 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
-          <li>
+          <li data-kind="landscape">
             <button type="button" class="vcard" data-aigc="" data-orientation="landscape" data-file="11-香薰机-V900最终-亚马逊-1920x1080-25s.mp4" data-title="香薰机 · V900" data-poster="assets/video-frames/11.jpg" data-meta="25 秒 · 1920×1080" aria-label="播放 香薰机 · V900，25 秒">
               <span class="thumb"><img src="assets/video-frames/11.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1.2v11.6L11 7 1 1.2Z" fill="currentColor"></path></svg></span><span class="dur">25s</span></span>
-              <span class="vtitle">香薰机 · V900<span class="abadge">AIGC</span></span>
+              <span class="vtitle">香薰机 · V900<span class="abadge"></span></span>
               <span class="vmeta">1920×1080 · <span class="vstate" data-state="unknown">点击播放</span></span>
             </button>
           </li>
@@ -444,78 +460,64 @@
       </div>
     </section>
 
-    <section id="ops" class="view chapter">
-      <div class="wrap mid">
-        <header class="chapter-head">
-          <p class="kicker"><span>03</span><span>Operations</span></p>
-          <h1>运营案例</h1>
-          <p class="lede">数字只记录已经发生的结果，不另作看板。</p>
-        </header>
-
-        <aside class="boundary">
-          <h2>职责边界</h2>
-          <p>非 0-1 冷启动；接手前任 TikTok 负责人离职后的既有投流账号。职责覆盖 TikTok Shop / Amazon / Shopify、达人建联、美东美西海外仓履约、售后与保修索赔。</p>
-        </aside>
-
-        <ul class="metrics">
-          <li>
-            <h3>自然流</h3>
-            <p class="figure">约 $4000+</p>
-            <p>零广告预算下，单月自然流 GMV</p>
-          </li>
-          <li>
-            <h3>达人建联</h3>
-            <p class="figure">25+</p>
-            <p>腰部达人。渠道单月 GMV 约 $6000+</p>
-          </li>
-          <li>
-            <h3>社媒</h3>
-            <p class="figure">80%+ · 20w+</p>
-            <p>矩阵涨粉、曝光</p>
-          </li>
-          <li>
-            <h3>定价测试</h3>
-            <p class="figure">$269 → $99</p>
-            <p>核心产品</p>
-          </li>
-        </ul>
-
-        <section class="process">
-          <h2>工作方式</h2>
-          <ul>
-            <li><strong>寄样</strong>按合作需要寄出样品，并跟进回传。</li>
-            <li><strong>分镜协作</strong>与拍摄、剪辑对齐画面与口播。</li>
-            <li><strong>履约售后</strong>海外仓发货，跟进售后与保修索赔。</li>
-          </ul>
-        </section>
-        <p class="back"><a href="#contents">返回目录</a></p>
-      </div>
-    </section>
-
-    <section id="about" class="view chapter">
+    <section id="ops" class="view chapter" aria-labelledby="ops-title">
       <div class="wrap narrow">
         <header class="chapter-head">
-          <p class="kicker"><span>04</span><span>About</span></p>
-          <h1>关于</h1>
-          <p class="lede">陈耀隆 / Aaron Chen</p>
+          <p class="kicker"><span>04</span><span>Operations</span></p>
+          <h1 id="ops-title">运营</h1>
+          <p class="lede">这份工作的主体是跨境运营。视觉是 2026 年 8 月才加上的一块。下面先写职责，再写已经发生的结果。</p>
         </header>
-        <ul class="facts">
-          <li>大专 · 视觉传达</li>
-          <li>3 年人像摄影 + 2 年平面</li>
-          <li>2025/10 转入跨境香薰品牌</li>
-        </ul>
-        <p class="note">人像摄影止于个人实践。本站不把习作当作商业商品成片。</p>
-        <section class="tools-block">
-          <h2>工具</h2>
-          <ul class="tools">
-            <li>Photoshop</li>
-            <li>Google Flow</li>
-            <li>Nano Banana / Pro</li>
-            <li>Veo 3.1</li>
-            <li>Kling</li>
-            <li>星流 AI</li>
-            <li>Lovart</li>
+
+        <section class="block">
+          <h2>职责</h2>
+          <ul class="plain">
+            <li>TikTok Shop、Amazon、Shopify 的日常运营。</li>
+            <li>达人建联，以及寄样之后的跟进。</li>
+            <li>美东、美西海外仓的履约。</li>
+            <li>售后和保修索赔。</li>
           </ul>
+        </section>
+
+        <section class="block">
+          <h2>做法</h2>
+          <ol class="steps">
+            <li>
+              <h3>寄样</h3>
+              <p>按合作需要寄出样品，并跟进回传。</p>
+            </li>
+            <li>
+              <h3>分镜协作</h3>
+              <p>与拍摄、剪辑对齐画面和口播。</p>
+            </li>
+            <li>
+              <h3>履约与售后</h3>
+              <p>海外仓发货，跟进售后和保修索赔。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="block">
+          <h2>已记下的结果</h2>
+          <p class="aside">只写已经发生的数字。没有投放看板，也没有再估算的指标。</p>
+          <dl class="results">
+            <div>
+              <dt>自然流</dt>
+              <dd>零广告预算下，单月 GMV 约 $4000+</dd>
+            </div>
+            <div>
+              <dt>达人建联</dt>
+              <dd>25+ 腰部达人，该渠道单月 GMV 约 $6000+</dd>
+            </div>
+            <div>
+              <dt>社媒</dt>
+              <dd>矩阵涨粉 80%+，曝光 20w+</dd>
+            </div>
+            <div>
+              <dt>定价测试</dt>
+              <dd>核心产品由 $269 调到 $99</dd>
+            </div>
+          </dl>
+          <p class="aside">账号是接手的，不是从零做起来的。</p>
         </section>
         <p class="back"><a href="#contents">返回目录</a></p>
       </div>
@@ -523,11 +525,11 @@
   </main>
 
   <footer class="colophon">
-    <p>陈耀隆 · Aaron Chen</p>
+    <p>陈耀隆 · Aaron Chen · 深圳</p>
     <nav aria-label="联系">
       <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">简历</a>
       <button type="button" data-open-wechat>微信</button>
-      <a href="mailto:chaooolong@gmail.com">邮件</a>
+      <a href="mailto:chaooolong@gmail.com">chaooolong@gmail.com</a>
     </nav>
   </footer>
 
@@ -555,7 +557,9 @@
       <div id="video-stage" class="video-stage">
         <video id="player" controls playsinline preload="none"></video>
         <div id="video-fallback" class="video-fallback" hidden>
-          <img alt="" width="640" height="360">
+          <div class="fallback-frame">
+            <img alt="" width="640" height="360">
+          </div>
           <p>本地补齐视频文件后可播放</p>
           <p class="expect"></p>
         </div>

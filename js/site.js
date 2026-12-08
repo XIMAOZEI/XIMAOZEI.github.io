@@ -1,14 +1,15 @@
 (function () {
   "use strict";
 
-  var VIEWS = ["home", "contents", "amazon", "video", "ops", "about"];
+  var VIEWS = ["home", "contents", "experience", "visual", "video", "ops"];
+  var ALIAS = { amazon: "visual", about: "experience" };
   var TITLES = {
-    home: "陈耀隆 · 作品集",
+    home: "陈耀隆 · Aaron Chen",
     contents: "目录 · 陈耀隆",
-    amazon: "亚马逊视觉 · 陈耀隆",
-    video: "短视频与社媒 · 陈耀隆",
-    ops: "运营案例 · 陈耀隆",
-    about: "关于 · 陈耀隆",
+    experience: "经历 · 陈耀隆",
+    visual: "视觉 · 陈耀隆",
+    video: "影像 · 陈耀隆",
+    ops: "运营 · 陈耀隆",
   };
 
   var nav = document.querySelector("[data-mini-nav]");
@@ -21,8 +22,17 @@
   var playToken = 0;
   var probed = false;
 
+  function rawHash() {
+    return (location.hash || "").replace(/^#/, "").replace(/^\//, "");
+  }
+
   function viewFromHash() {
-    var raw = (location.hash || "").replace(/^#/, "").replace(/^\//, "");
+    var raw = rawHash();
+    if (ALIAS[raw]) {
+      if (history.replaceState) history.replaceState(null, "", "#" + ALIAS[raw]);
+      return ALIAS[raw];
+    }
+    if (!raw) return "home";
     return VIEWS.indexOf(raw) === -1 ? "home" : raw;
   }
 
@@ -88,7 +98,7 @@
         return;
       }
 
-      anchor.href = "#amazon";
+      anchor.href = "#visual";
       anchor.classList.add("is-placeholder");
       anchor.setAttribute("aria-disabled", "true");
       anchor.removeAttribute("target");
@@ -96,13 +106,37 @@
       anchor.addEventListener("click", function (event) {
         event.preventDefault();
         var titleNode = anchor.querySelector(".amz-title");
-        var title = titleNode ? titleNode.textContent : "该条目";
+        var title = titleNode ? titleNode.textContent : "这一条";
         var message =
+          "「" +
           title +
-          " 的链接尚未填入。请打开 js/amazon-links.js，把 " +
+          "」的链接还没填，所以不会跳到亚马逊。要补上的话，改 js/amazon-links.js 里的 " +
           slot +
-          " 换成商品页或店铺页 URL。";
-        if (toast) toast.textContent = message;
+          "。";
+        if (!toast) return;
+        toast.textContent = message;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        toast.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      });
+    });
+  }
+
+  function bindFilters() {
+    document.querySelectorAll("[data-filter-bar]").forEach(function (bar) {
+      var root = document.getElementById(bar.getAttribute("data-filter-bar"));
+      if (!root) return;
+      var buttons = bar.querySelectorAll("[data-filter]");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-filter") || "all";
+          buttons.forEach(function (other) {
+            other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+          });
+          root.querySelectorAll("[data-kind]").forEach(function (item) {
+            var kinds = (item.getAttribute("data-kind") || "").split(/\s+/);
+            item.hidden = !(key === "all" || kinds.indexOf(key) !== -1);
+          });
+        });
       });
     });
   }
@@ -228,9 +262,7 @@
       });
     });
 
-    if (videoDialog) {
-      videoDialog.addEventListener("close", resetPlayer);
-    }
+    if (videoDialog) videoDialog.addEventListener("close", resetPlayer);
 
     document.querySelectorAll(".vcard").forEach(function (button) {
       button.addEventListener("click", function () {
@@ -239,11 +271,29 @@
     });
   }
 
+  function bindSkip() {
+    var skip = document.querySelector(".skip");
+    if (!skip) return;
+    skip.addEventListener("click", function (event) {
+      var id = document.documentElement.dataset.view || viewFromHash();
+      var heading = document.querySelector("#" + id + " h1");
+      if (!heading) return;
+      event.preventDefault();
+      if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+      heading.focus();
+    });
+  }
+
   window.addEventListener("hashchange", function () {
+    document.querySelectorAll("dialog[open]").forEach(function (dialog) {
+      dialog.close();
+    });
     applyView(viewFromHash());
   });
 
   bindAmazonLinks();
+  bindFilters();
   bindDialogs();
+  bindSkip();
   applyView(viewFromHash());
 })();
