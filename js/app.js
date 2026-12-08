@@ -1,48 +1,46 @@
 (function () {
   'use strict';
 
-  const D = window.PORTFOLIO_DATA;
+  var D = window.PORTFOLIO_DATA;
   if (!D) return;
 
-  const state = {
+  var page = document.body.getAttribute('data-page') || 'home';
+  var ARCHIVE = window.GALLERY_ARCHIVE || null;
+  var PREVIEW_IDS = ['santorini-04', 'ritz-carlton-01', 'white-tea-06', 'rainy-forest-02'];
+
+  var state = {
     videoCategory: 'all',
-    aigcSeries: 'all',
     ecomTab: 'aplus',
+    galleryFilter: 'all',
     modalVideoList: [],
     modalVideoIndex: 0,
     modalImageList: [],
     modalImageIndex: 0,
   };
 
-  function el(tag, className, html) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (html !== undefined) node.innerHTML = html;
-    return node;
-  }
-
   function esc(str) {
-    return String(str)
+    return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
 
-  let toastTimer = null;
+  var toastTimer = null;
   function showToast(msg) {
-    const t = document.getElementById('toast');
+    var t = document.getElementById('toast');
+    if (!t) return;
     t.textContent = msg;
     t.classList.add('is-show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('is-show'), 2200);
+    toastTimer = setTimeout(function () { t.classList.remove('is-show'); }, 2200);
   }
 
   function copyText(text, label) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
-        () => showToast(`已复制${label}：${text}`),
-        () => fallbackCopy(text, label)
+        function () { showToast('已复制' + label + '：' + text); },
+        function () { fallbackCopy(text, label); }
       );
     } else {
       fallbackCopy(text, label);
@@ -50,7 +48,7 @@
   }
 
   function fallbackCopy(text, label) {
-    const ta = document.createElement('textarea');
+    var ta = document.createElement('textarea');
     ta.value = text;
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
@@ -58,58 +56,68 @@
     ta.select();
     try {
       document.execCommand('copy');
-      showToast(`已复制${label}：${text}`);
-    } catch {
-      showToast(`请手动复制${label}：${text}`);
+      showToast('已复制' + label + '：' + text);
+    } catch (err) {
+      showToast('请手动复制' + label + '：' + text);
     }
     document.body.removeChild(ta);
   }
 
-  /* ==================== 滚动渐显 Observer ==================== */
-  let revealObserver = null;
-  function setupRevealObserver() {
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  var revealObserver = null;
+  function setupReveal() {
     if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('.reveal, .reveal-head').forEach((n) => n.classList.add('is-inview'));
+      document.querySelectorAll('.reveal').forEach(function (n) { n.classList.add('is-inview'); });
       return;
     }
-    revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-inview');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
+    revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-inview');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
     observeReveals();
   }
 
   function observeReveals() {
     if (!revealObserver) return;
-    document.querySelectorAll('.reveal:not(.is-inview), .reveal-head:not(.is-inview)').forEach((n) => {
+    document.querySelectorAll('.reveal:not(.is-inview)').forEach(function (n) {
       revealObserver.observe(n);
     });
   }
 
-  /* ==================== 1. Hero & 数字计数 ==================== */
+  function liveUrl() {
+    try {
+      var u = new URL(window.location.href);
+      u.hash = '';
+      u.search = '';
+      u.pathname = u.pathname.replace(/\/(?:index|gallery)\.html$/i, '/');
+      if (!u.pathname) u.pathname = '/';
+      return u.toString();
+    } catch (err) {
+      return window.location.href.split('#')[0];
+    }
+  }
+
   function animateMetrics() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const vals = document.querySelectorAll('.metric-val[data-target]');
-    const start = performance.now();
-    const duration = 850;
-
+    var vals = document.querySelectorAll('.metric-val[data-target]');
+    if (!vals.length) return;
+    var start = performance.now();
+    var duration = 800;
     function tick(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const ease = 1 - Math.pow(1 - t, 3);
-      vals.forEach((node) => {
-        const target = Number(node.getAttribute('data-target')) || 0;
-        const prefix = node.getAttribute('data-prefix') || '';
-        const suffix = node.getAttribute('data-suffix') || '';
-        const cur = Math.round(target * ease);
-        const formatted = target >= 1000 ? cur.toLocaleString('en-US') : String(cur);
-        node.textContent = `${prefix}${formatted}${suffix}`;
+      var t = Math.min(1, (now - start) / duration);
+      var ease = 1 - Math.pow(1 - t, 3);
+      vals.forEach(function (node) {
+        var target = Number(node.getAttribute('data-target')) || 0;
+        var prefix = node.getAttribute('data-prefix') || '';
+        var suffix = node.getAttribute('data-suffix') || '';
+        var cur = Math.round(target * ease);
+        var formatted = target >= 1000 ? cur.toLocaleString('en-US') : String(cur);
+        node.textContent = prefix + formatted + suffix;
       });
       if (t < 1) requestAnimationFrame(tick);
     }
@@ -117,96 +125,78 @@
   }
 
   function renderHero() {
-    const p = D.profile;
-    const container = document.getElementById('heroContent');
-    container.innerHTML = `
-      <div>
-        <div class="hero-eyebrow hero-anim hero-anim-1">
-          <span class="hero-status-dot"></span>
-          <span>${esc(p.status)} · ${esc(p.experienceYears)}经验 · PORTFOLIO 2026</span>
-        </div>
-        <h1 class="hero-title hero-anim hero-anim-2">
-          <span class="hero-name-cn">${esc(p.nameCn)}</span>
-          <span class="hero-name-en">${esc(p.nameEn)}</span>
-        </h1>
-        <p class="hero-role hero-anim hero-anim-3">${esc(p.roleLine)} · AIGC 视觉</p>
-        <p class="hero-summary hero-anim hero-anim-3">${esc(p.summary)}</p>
-
-        <div class="hero-metrics hero-anim hero-anim-4">
-          ${p.metrics
-            .map(
-              (m) => `
-            <div class="metric-item">
-              <div class="metric-val" data-target="${m.num}" data-prefix="${esc(m.prefix)}" data-suffix="${esc(m.suffix)}">${esc(m.value)}</div>
-              <div class="metric-label">${esc(m.label)}</div>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-
-        <div class="hero-cta-row hero-anim hero-anim-5">
-          <a href="#videos" class="btn btn-dark">看精选作品</a>
-          <a href="#resume" class="btn">看个人履历</a>
-        </div>
-      </div>
-
-      <div class="hero-portrait-frame" id="heroPortraitFrame">
-        <div class="hero-portrait-wrap">
-          <img src="${esc(p.portrait)}" alt="${esc(p.nameCn)} 个人形象照" />
-        </div>
-        <div class="hero-portrait-caption">
-          <span>${esc(p.brandName)} · SHENZHEN</span>
-          <span>AIGC × E-COMMERCE</span>
-        </div>
-      </div>
-    `;
+    var root = document.getElementById('heroContent');
+    if (!root) return;
+    var p = D.profile;
+    var portrait = p.portraitHero || p.portrait;
+    root.innerHTML =
+      '<div class="hero-row">' +
+        '<figure class="hero-photo">' +
+          '<img src="' + esc(portrait) + '" alt="' + esc(p.nameCn) + ' 肖像" width="900" height="1200" />' +
+        '</figure>' +
+        '<div class="hero-copy">' +
+          '<p class="hero-kicker"><span class="dot" aria-hidden="true"></span><span>' + esc(p.status) + ' · 深圳</span></p>' +
+          '<h1 class="hero-name" id="hero-name">' + esc(p.nameCn) + '</h1>' +
+          '<p class="hero-en">' + esc(p.nameEn) + '</p>' +
+          '<p class="hero-role">' + esc(p.roleLine) + '</p>' +
+          '<p class="hero-lead">' + esc(p.summaryShort || p.summary) + '</p>' +
+          '<ul class="hero-stats">' +
+            p.metrics.map(function (m) {
+              return '<li><b class="metric-val" data-target="' + esc(m.num) + '" data-prefix="' + esc(m.prefix) + '" data-suffix="' + esc(m.suffix) + '">' + esc(m.value) + '</b><span>' + esc(m.short || m.label) + '</span></li>';
+            }).join('') +
+          '</ul>' +
+          '<div class="hero-actions">' +
+            '<button type="button" class="btn btn-accent" data-open-qr>扫码</button>' +
+            '<button type="button" class="btn btn-ink" data-print>PDF</button>' +
+            '<a class="btn" href="mailto:' + esc(p.email) + '">联系</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
     animateMetrics();
   }
 
-  /* ==================== 横向磁吸进度条绑定 ==================== */
-  function bindCarouselProgress(scroller, fillEl, counterEl, totalCount) {
+  function bindCarousel(scroller, fillEl, counterEl, total) {
     if (!scroller || !fillEl || !counterEl) return;
-    const update = () => {
-      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
-      if (maxScroll <= 4 || totalCount <= 1) {
+    var update = function () {
+      var maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      if (maxScroll <= 4 || total <= 1) {
         fillEl.style.width = '100%';
-        counterEl.textContent = `${String(totalCount).padStart(2, '0')} / ${String(totalCount).padStart(2, '0')}`;
+        counterEl.textContent = pad(total) + ' / ' + pad(total);
         return;
       }
-      const ratio = Math.max(0, Math.min(1, scroller.scrollLeft / maxScroll));
-      const minPct = 100 / totalCount;
-      fillEl.style.width = `${minPct + ratio * (100 - minPct)}%`;
-      const idx = Math.min(totalCount, Math.max(1, Math.round(ratio * (totalCount - 1)) + 1));
-      counterEl.textContent = `${String(idx).padStart(2, '0')} / ${String(totalCount).padStart(2, '0')}`;
+      var ratio = Math.max(0, Math.min(1, scroller.scrollLeft / maxScroll));
+      var minPct = 100 / total;
+      fillEl.style.width = (minPct + ratio * (100 - minPct)) + '%';
+      var idx = Math.min(total, Math.max(1, Math.round(ratio * (total - 1)) + 1));
+      counterEl.textContent = pad(idx) + ' / ' + pad(total);
     };
     scroller.addEventListener('scroll', update, { passive: true });
     update();
   }
 
-  /* ==================== 2. 动态影像（精选 8 支） ==================== */
-  function renderVideoFilters() {
-    const wrap = document.getElementById('videoFilters');
-    const cats = [
-      { key: 'all', label: '全部精选', count: D.videos.length },
-      { key: 'drama', label: 'AI 剧情', count: D.videos.filter((v) => v.category === 'drama').length },
-      { key: 'talking', label: 'AI 口播', count: D.videos.filter((v) => v.category === 'talking').length },
-      { key: 'posing', label: 'AI 摆拍', count: D.videos.filter((v) => v.category === 'posing').length },
-      { key: 'self', label: '实拍快剪', count: D.videos.filter((v) => v.category === 'self').length },
+  function videoCats() {
+    return [
+      { key: 'all', label: '全部', count: D.videos.length },
+      { key: 'drama', label: '剧情', count: D.videos.filter(function (v) { return v.category === 'drama'; }).length },
+      { key: 'talking', label: '口播', count: D.videos.filter(function (v) { return v.category === 'talking'; }).length },
+      { key: 'posing', label: '摆拍', count: D.videos.filter(function (v) { return v.category === 'posing'; }).length },
+      { key: 'self', label: '实拍', count: D.videos.filter(function (v) { return v.category === 'self'; }).length },
     ];
-    wrap.innerHTML = cats
-      .map(
-        (c) => `
-      <button type="button" class="pill ${state.videoCategory === c.key ? 'is-active' : ''}" data-video-cat="${c.key}">
-        <span>${esc(c.label)}</span>
-        <span class="pill-count">${c.count}</span>
-      </button>
-    `
-      )
-      .join('');
+  }
 
-    wrap.querySelectorAll('[data-video-cat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+  function filteredVideos() {
+    if (state.videoCategory === 'all') return D.videos;
+    return D.videos.filter(function (v) { return v.category === state.videoCategory; });
+  }
+
+  function renderVideoFilters() {
+    var wrap = document.getElementById('videoFilters');
+    if (!wrap) return;
+    wrap.innerHTML = videoCats().map(function (c) {
+      return '<button type="button" class="pill' + (state.videoCategory === c.key ? ' is-active' : '') + '" data-video-cat="' + esc(c.key) + '" aria-pressed="' + (state.videoCategory === c.key) + '"><span>' + esc(c.label) + '</span><span class="pill-count">' + c.count + '</span></button>';
+    }).join('');
+    wrap.querySelectorAll('[data-video-cat]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
         state.videoCategory = btn.getAttribute('data-video-cat');
         renderVideoFilters();
         renderVideoGrid(true);
@@ -214,179 +204,89 @@
     });
   }
 
-  function getFilteredVideos() {
-    if (state.videoCategory === 'all') return D.videos;
-    return D.videos.filter((v) => v.category === state.videoCategory);
-  }
-
   function renderVideoGrid(animateSwitch) {
-    const grid = document.getElementById('videoGrid');
-    const list = getFilteredVideos();
+    var grid = document.getElementById('videoGrid');
+    if (!grid) return;
+    var list = filteredVideos();
     grid.innerHTML = '';
     grid.scrollLeft = 0;
-
     if (animateSwitch) {
       grid.classList.remove('is-switching');
       void grid.offsetWidth;
       grid.classList.add('is-switching');
     }
-
-    list.forEach((v, idx) => {
-      const card = el('article', 'video-card reveal');
-      card.style.transitionDelay = `${Math.min(idx, 5) * 55}ms`;
-      card.innerHTML = `
-        <div class="video-stage">
-          <img src="${esc(v.poster)}" alt="${esc(v.title)}" loading="lazy" />
-          <video muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="none"></video>
-          <div class="video-overlay-top">
-            <span class="video-badge">${esc(v.categoryLabel)}</span>
-            <span class="video-duration">${esc(v.duration)}</span>
-          </div>
-          <div class="video-play-btn" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </div>
-        <div class="video-meta">
-          <h3 class="video-title">${esc(v.title)}</h3>
-          <p class="video-note">${esc(v.note)}</p>
-        </div>
-      `;
-
-      let hoverTimer = null;
-      const vidEl = card.querySelector('video');
-      card.addEventListener('mouseenter', () => {
+    list.forEach(function (v, idx) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'reel';
+      card.setAttribute('aria-label', '播放 ' + v.title);
+      card.innerHTML =
+        '<span class="reel-shot">' +
+          '<img src="' + esc(v.poster) + '" alt="" width="' + esc(v.w) + '" height="' + esc(v.h) + '" loading="lazy" />' +
+          '<video muted loop playsinline webkit-playsinline preload="none"></video>' +
+          '<span class="reel-top"><span class="badge">' + esc(v.categoryLabel.replace(/^AI\s*/, '').replace(/类$/, '')) + '</span><span class="dur">' + esc(v.duration) + '</span></span>' +
+          '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>' +
+          '<span class="reel-title">' + esc(v.title) + '</span>' +
+        '</span>';
+      var vidEl = card.querySelector('video');
+      var hoverTimer = null;
+      card.addEventListener('mouseenter', function () {
         if (window.matchMedia('(hover: none)').matches) return;
-        hoverTimer = setTimeout(() => {
+        hoverTimer = setTimeout(function () {
           if (!vidEl.getAttribute('src')) vidEl.setAttribute('src', v.src);
-          vidEl.play().then(
-            () => card.classList.add('is-previewing'),
-            () => {}
-          );
+          vidEl.play().then(function () { card.classList.add('is-previewing'); }, function () {});
         }, 180);
       });
-      card.addEventListener('mouseleave', () => {
+      card.addEventListener('mouseleave', function () {
         clearTimeout(hoverTimer);
         card.classList.remove('is-previewing');
         if (!vidEl.paused) {
           vidEl.pause();
-          vidEl.currentTime = 0;
+          try { vidEl.currentTime = 0; } catch (err) {}
         }
       });
-
-      card.addEventListener('click', () => openVideoModal(list, idx));
+      card.addEventListener('click', function () { openVideoModal(list, idx); });
       grid.appendChild(card);
     });
-
-    bindCarouselProgress(
-      grid,
-      document.getElementById('videoCarouselFill'),
-      document.getElementById('videoCarouselCounter'),
-      list.length
-    );
-    observeReveals();
-    if (animateSwitch) {
-      grid.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-inview'));
-    }
+    bindCarousel(grid, document.getElementById('videoCarouselFill'), document.getElementById('videoCarouselCounter'), list.length);
   }
 
-  /* ==================== 3. 视觉画廊（精选 12 张 · 3 大主题） ==================== */
-  function renderAigcFilters() {
-    const wrap = document.getElementById('aigcFilters');
-    const pills = [
-      { slug: 'all', name: '全部精选', count: D.aigcWorks.length },
-      ...D.aigcSeries,
-    ];
-    wrap.innerHTML = pills
-      .map(
-        (s) => `
-      <button type="button" class="pill ${state.aigcSeries === s.slug ? 'is-active' : ''}" data-series="${esc(s.slug)}">
-        <span>${esc(s.name)}</span>
-        <span class="pill-count">${s.count}</span>
-      </button>
-    `
-      )
-      .join('');
-
-    wrap.querySelectorAll('[data-series]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.aigcSeries = btn.getAttribute('data-series');
-        renderAigcFilters();
-        renderAigcGallery(true);
-      });
-    });
+  function renderTeaser() {
+    var root = document.getElementById('galleryTeaser');
+    if (!root) return;
+    var byId = {};
+    (D.aigcWorks || []).forEach(function (w) { byId[w.id] = w; });
+    var picks = PREVIEW_IDS.map(function (id) { return byId[id]; }).filter(Boolean);
+    var total = ARCHIVE && ARCHIVE.works ? ARCHIVE.works.length : (D.aigcWorks || []).length;
+    root.innerHTML =
+      '<div class="teaser-row">' +
+        picks.map(function (w) {
+          return '<a class="teaser-card" href="gallery.html#work-' + esc(w.id) + '">' +
+            '<img src="' + esc(w.thumb) + '" alt="' + esc(w.title) + '" width="' + esc(w.w) + '" height="' + esc(w.h) + '" loading="lazy" />' +
+            '<span>' + esc(w.title) + '</span></a>';
+        }).join('') +
+      '</div>' +
+      '<a class="teaser-open" href="gallery.html"><span>进入画廊</span><span>全部 ' + total + ' 张 →</span></a>';
   }
 
-  function renderAigcGallery(animateSwitch) {
-    const banner = document.getElementById('seriesBanner');
-    const gallery = document.getElementById('aigcGallery');
-
-    let items;
-    if (state.aigcSeries === 'all') {
-      items = D.aigcWorks;
-      banner.innerHTML = `
-        <div>
-          <span class="series-banner-title">全部策展精选（12 张）</span>
-          <span class="series-banner-desc">点击上方「电影叙事 / 奢华酒店 / 自然意境」可切换主题，点击画作赏析高清原图。</span>
-        </div>
-      `;
-    } else {
-      const sMeta = D.aigcSeries.find((s) => s.slug === state.aigcSeries);
-      items = D.aigcWorks.filter((w) => w.series === state.aigcSeries);
-      banner.innerHTML = `
-        <div>
-          <span class="series-banner-title">${esc(sMeta ? sMeta.name : '')}（${items.length} 张）</span>
-          <span class="series-banner-desc">${esc(sMeta ? sMeta.desc : '')}</span>
-        </div>
-      `;
-    }
-
-    gallery.innerHTML = '';
-    if (animateSwitch) {
-      gallery.classList.remove('is-switching');
-      void gallery.offsetWidth;
-      gallery.classList.add('is-switching');
-    }
-
-    items.forEach((w, idx) => {
-      const card = el('article', 'art-card reveal');
-      card.style.transitionDelay = `${Math.min(idx, 5) * 50}ms`;
-      card.innerHTML = `
-        <div class="art-img-wrap">
-          <img src="${esc(w.thumb)}" alt="${esc(w.title)}" width="${w.w}" height="${w.h}" loading="lazy" />
-        </div>
-        <div class="art-placard">
-          <div>
-            <div class="art-title">${esc(w.title)}</div>
-            <div class="art-series-tag">${esc(w.seriesName)}</div>
-          </div>
-          <span class="art-index">#${String(idx + 1).padStart(2, '0')}</span>
-        </div>
-      `;
-      card.addEventListener('click', () => {
-        const modalList = items.map((item) => ({
-          title: item.title,
-          sub: `${item.seriesName} · ${item.w} × ${item.h}`,
-          full: item.full,
-          isLong: false,
-        }));
-        openImageModal(modalList, idx);
-      });
-      gallery.appendChild(card);
-    });
-
-    observeReveals();
-    if (animateSwitch) {
-      gallery.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-inview'));
-    }
-  }
-
-  /* ==================== 4. 商业落地（A+ 长页 6 + 棚拍精修 6） ==================== */
   function setupEcomTabs() {
-    document.querySelectorAll('[data-ecom-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+    var wrap = document.getElementById('ecomTabs');
+    if (!wrap) return;
+    var tabs = [
+      { key: 'aplus', label: 'A+ 长页', count: D.aplusWorks.length },
+      { key: 'photo', label: '棚拍精修', count: D.photography.length },
+    ];
+    wrap.innerHTML = tabs.map(function (t) {
+      var on = state.ecomTab === t.key;
+      return '<button type="button" role="tab" aria-selected="' + on + '" class="' + (on ? 'is-active' : '') + '" data-ecom-tab="' + t.key + '">' + esc(t.label) + ' <span>' + t.count + '</span></button>';
+    }).join('');
+    wrap.querySelectorAll('[data-ecom-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
         state.ecomTab = btn.getAttribute('data-ecom-tab');
-        document.querySelectorAll('[data-ecom-tab]').forEach((b) => {
-          b.classList.toggle('is-active', b.getAttribute('data-ecom-tab') === state.ecomTab);
+        wrap.querySelectorAll('[data-ecom-tab]').forEach(function (b) {
+          var on = b.getAttribute('data-ecom-tab') === state.ecomTab;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
         });
         renderCommercial(true);
       });
@@ -394,270 +294,289 @@
   }
 
   function renderCommercial(animateSwitch) {
-    const wrap = document.getElementById('commercialWrap');
+    var wrap = document.getElementById('commercialWrap');
+    if (!wrap) return;
     wrap.innerHTML = '';
-
     if (animateSwitch) {
       wrap.classList.remove('is-switching');
       void wrap.offsetWidth;
       wrap.classList.add('is-switching');
     }
-
     if (state.ecomTab === 'aplus') {
-      const grid = el('div', 'aplus-grid');
-      D.aplusWorks.forEach((item, idx) => {
-        const card = el('article', 'aplus-card reveal');
-        card.style.transitionDelay = `${Math.min(idx, 5) * 55}ms`;
-        card.innerHTML = `
-          <div class="aplus-thumb-wrap">
-            <img src="${esc(item.thumb)}" alt="${esc(item.title)}" loading="lazy" />
-            <span class="aplus-brand-pill">${esc(item.brand)}</span>
-            <span class="aplus-scroll-hint">点击看完整长页</span>
-          </div>
-          <div class="aplus-body">
-            <h3 class="aplus-title">${esc(item.title)}</h3>
-            <p class="aplus-desc">${esc(item.desc)}</p>
-          </div>
-        `;
-        card.addEventListener('click', () => {
-          const list = D.aplusWorks.map((a) => ({
-            title: `${a.brand} · ${a.title}`,
-            sub: `完整详情长页 (${a.w} × ${a.h}) · 可上下滚动浏览`,
-            full: a.full,
-            isLong: true,
-          }));
-          openImageModal(list, idx);
+      var row = document.createElement('div');
+      row.className = 'deal-row';
+      D.aplusWorks.forEach(function (item, idx) {
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'deal';
+        card.innerHTML =
+          '<span class="deal-shot"><img src="' + esc(item.thumb) + '" alt="" loading="lazy" /><span class="deal-tag">' + esc(item.brand) + '</span></span>' +
+          '<h3>' + esc(item.title) + '</h3>' +
+          '<p>' + esc(item.desc) + '</p>';
+        card.addEventListener('click', function () {
+          openImageModal(D.aplusWorks.map(function (a) {
+            return { title: a.brand + ' · ' + a.title, sub: '完整详情长页 · 可上下滚动', full: a.full, isLong: true };
+          }), idx);
         });
-        grid.appendChild(card);
+        row.appendChild(card);
       });
-      wrap.appendChild(grid);
-
-      const status = el('div', 'carousel-status', `
-        <div class="carousel-track"><div class="carousel-fill" id="aplusCarouselFill"></div></div>
-        <span class="carousel-counter" id="aplusCarouselCounter">01 / ${String(D.aplusWorks.length).padStart(2, '0')}</span>
-      `);
+      wrap.appendChild(row);
+      var status = document.createElement('div');
+      status.className = 'scroller-status deal-status';
+      status.innerHTML = '<div class="scroller-track"><div class="scroller-fill" id="aplusFill"></div></div><span id="aplusCounter"></span>';
       wrap.appendChild(status);
-      bindCarouselProgress(
-        grid,
-        document.getElementById('aplusCarouselFill'),
-        document.getElementById('aplusCarouselCounter'),
-        D.aplusWorks.length
-      );
+      bindCarousel(row, document.getElementById('aplusFill'), document.getElementById('aplusCounter'), D.aplusWorks.length);
     } else {
-      const grid = el('div', 'photo-grid');
-      D.photography.forEach((item, idx) => {
-        const card = el('article', 'photo-card reveal');
-        card.style.transitionDelay = `${Math.min(idx, 5) * 55}ms`;
-        card.innerHTML = `
-          <div class="photo-thumb-wrap">
-            <img src="${esc(item.thumb)}" alt="${esc(item.title)}" loading="lazy" />
-          </div>
-          <div class="art-placard">
-            <div>
-              <div class="art-title">${esc(item.title)}</div>
-              <div class="art-series-tag">${esc(item.tag)}</div>
-            </div>
-            <span class="art-index">#${String(idx + 1).padStart(2, '0')}</span>
-          </div>
-        `;
-        card.addEventListener('click', () => {
-          const list = D.photography.map((p) => ({
-            title: p.title,
-            sub: `${p.tag} · ${p.w} × ${p.h}`,
-            full: p.full,
-            isLong: false,
-          }));
-          openImageModal(list, idx);
+      var grid = document.createElement('div');
+      grid.className = 'deal-row';
+      D.photography.forEach(function (item, idx) {
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'deal';
+        card.innerHTML =
+          '<span class="deal-shot"><img src="' + esc(item.thumb) + '" alt="" loading="lazy" /><span class="deal-tag">' + esc(item.tag) + '</span></span>' +
+          '<h3>' + esc(item.title) + '</h3>';
+        card.addEventListener('click', function () {
+          openImageModal(D.photography.map(function (p) {
+            return { title: p.title, sub: p.tag + ' · ' + p.w + ' × ' + p.h, full: p.full, isLong: false };
+          }), idx);
         });
         grid.appendChild(card);
       });
       wrap.appendChild(grid);
-    }
-
-    observeReveals();
-    if (animateSwitch) {
-      wrap.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-inview'));
+      var photoStatus = document.createElement('div');
+      photoStatus.className = 'scroller-status deal-status';
+      photoStatus.innerHTML = '<div class="scroller-track"><div class="scroller-fill" id="photoFill"></div></div><span id="photoCounter"></span>';
+      wrap.appendChild(photoStatus);
+      bindCarousel(grid, document.getElementById('photoFill'), document.getElementById('photoCounter'), D.photography.length);
     }
   }
 
-  /* ==================== 5. 个人履历（屏幕版无头像 + 手风琴细节） ==================== */
   function renderResume() {
-    const p = D.profile;
-    const paper = document.getElementById('resumePaper');
-    paper.innerHTML = `
-      <div class="resume-top">
-        <img class="print-only-avatar" src="${esc(p.portrait)}" alt="${esc(p.nameCn)}" />
-        <div>
-          <div class="resume-name-row">
-            <h3 class="resume-name">${esc(p.nameCn)}</h3>
-            <span class="resume-en">${esc(p.nameEn)}</span>
-          </div>
-          <p class="resume-target">求职方向：<strong>${esc(p.roleLine)}</strong></p>
-          <div class="resume-facts">
-            <span>求职状态：${esc(p.status)}</span>
-            <span>年龄：${esc(p.age)}</span>
-            <span>学历：${esc(p.educationBrief)}</span>
-            <span>经验：${esc(p.experienceYears)}</span>
-          </div>
-          <div class="resume-contact-actions">
-            <a href="tel:${esc(p.phone)}" class="contact-chip" data-copy="${esc(p.phone)}" data-copy-label="手机号">
-              <span>电话：${esc(p.phone)}</span>
-              <span class="contact-chip-hint">拨打 / 复制</span>
-            </a>
-            <button type="button" class="contact-chip" data-copy="${esc(p.email)}" data-copy-label="邮箱">
-              <span>邮箱：${esc(p.email)}</span>
-              <span class="contact-chip-hint">复制</span>
-            </button>
-            <button type="button" class="contact-chip" data-copy="${esc(p.wechat)}" data-copy-label="微信号">
-              <span>微信：${esc(p.wechat)}</span>
-              <span class="contact-chip-hint">复制</span>
-            </button>
-          </div>
-        </div>
-        <div class="resume-qr-box" id="resumeQrTrigger" title="点击放大或下载高清二维码名片">
-          <canvas id="resumeMiniQr"></canvas>
-          <div class="resume-qr-label">扫码查看线上作品集<br/>点击放大 / 下载 PNG</div>
-        </div>
-      </div>
+    var paper = document.getElementById('resumePaper');
+    if (!paper) return;
+    var p = D.profile;
+    var wxName = p.wechatName || '吸猫贼';
+    paper.innerHTML =
+      '<div class="resume-top">' +
+        '<img class="print-only-avatar" src="' + esc(p.portrait) + '" alt="' + esc(p.nameCn) + '" />' +
+        '<div>' +
+          '<div class="resume-name-row"><h3 class="resume-name">' + esc(p.nameCn) + '</h3><span class="resume-en">' + esc(p.nameEn) + '</span></div>' +
+          '<p class="resume-target">方向：<strong>' + esc(p.roleLine) + '</strong></p>' +
+          '<p class="resume-lead">' + esc(p.summary) + '</p>' +
+          '<div class="resume-facts">' +
+            '<span>' + esc(p.status) + '</span><span>' + esc(p.age) + '</span><span>学历 ' + esc(p.educationBrief) + '</span><span>经验 ' + esc(p.experienceYears) + '</span>' +
+          '</div>' +
+          '<div class="resume-contact-actions">' +
+            '<a class="contact-chip" href="tel:' + esc(p.phone) + '" data-copy="' + esc(p.phone) + '" data-copy-label="手机号"><span>' + esc(p.phone) + '</span><span class="contact-chip-hint">拨打 / 复制</span></a>' +
+            '<a class="contact-chip" href="mailto:' + esc(p.email) + '" data-copy="' + esc(p.email) + '" data-copy-label="邮箱"><span>' + esc(p.email) + '</span><span class="contact-chip-hint">写信 / 复制</span></a>' +
+            '<button type="button" class="contact-chip" data-copy="' + esc(p.wechat) + '" data-copy-label="微信号"><span>微信 ' + esc(wxName) + '</span><span class="contact-chip-hint">' + esc(p.wechat) + '</span></button>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="resume-qr-box" id="resumeQrTrigger">' +
+          '<canvas id="resumeMiniQr"></canvas>' +
+          '<span class="resume-qr-label">扫码打开线上作品集<br/>点击放大或下载</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="resume-subhead"><h3>技能</h3><span>Skills</span></div>' +
+      '<div class="skills-grid">' +
+        p.skills.map(function (s) {
+          return '<div class="skill-block"><h4>' + esc(s.title) + '</h4><p>' + esc(s.desc) + '</p></div>';
+        }).join('') +
+      '</div>' +
+      '<div class="resume-subhead"><h3>经历</h3><span>Experience</span></div>' +
+      '<div class="exp-list">' +
+        p.experiences.map(function (exp, idx) {
+          var highlights = exp.highlights || [];
+          return '<div class="exp-card">' +
+            '<div class="exp-head"><h4 class="exp-role">' + esc(exp.role) + '</h4><span class="exp-dates">' + esc(exp.dates) + '</span></div>' +
+            '<div class="exp-company">' + esc(exp.company) + '</div>' +
+            (exp.summary ? '<p class="exp-summary">' + esc(exp.summary) + '</p>' : '') +
+            (highlights.length
+              ? '<button type="button" class="exp-toggle-btn" aria-expanded="false" data-exp-toggle="' + idx + '" data-count="' + highlights.length + '">展开 ' + highlights.length + ' 项细节</button>' +
+                '<div class="exp-details-panel" id="expPanel-' + idx + '"><div class="exp-details-inner"><div class="exp-highlights">' +
+                  highlights.map(function (h) {
+                    return '<div class="exp-subitem"><h5>' + esc(h.title) + '</h5><p>' + esc(h.desc) + '</p></div>';
+                  }).join('') +
+                '</div></div></div>'
+              : '') +
+            (exp.bullets
+              ? '<ul class="exp-bullets">' + exp.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
+              : '') +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      '<div class="resume-subhead"><h3>教育</h3><span>Education</span></div>' +
+      '<div class="exp-card">' +
+        '<div class="exp-head"><h4 class="exp-role">' + esc(p.education.major) + '</h4><span class="exp-dates">' + esc(p.education.dates) + '</span></div>' +
+        '<div class="exp-company">' + esc(p.education.school) + ' · ' + esc(p.education.role) + '</div>' +
+        '<div class="edu-awards-grid">' + p.education.awards.map(function (a) { return '<div class="award-item">' + esc(a) + '</div>'; }).join('') + '</div>' +
+      '</div>' +
+      '<div class="resume-bottom-bar no-print">' +
+        '<p>导出 A4，或生成扫码名片。</p>' +
+        '<div class="hero-actions">' +
+          '<button type="button" class="btn btn-accent" data-open-qr>扫码</button>' +
+          '<button type="button" class="btn btn-ink" data-print>PDF</button>' +
+        '</div>' +
+      '</div>';
 
-      <div class="resume-subhead">
-        <h3>技能优势</h3>
-        <div class="section-rule"></div>
-        <span>SKILLS</span>
-      </div>
-      <div class="skills-grid">
-        ${p.skills
-          .map(
-            (s) => `
-          <div class="skill-block">
-            <h4>${esc(s.title)}</h4>
-            <p>${esc(s.desc)}</p>
-          </div>
-        `
-          )
-          .join('')}
-      </div>
-
-      <div class="resume-subhead">
-        <h3>工作经历</h3>
-        <div class="section-rule"></div>
-        <span>EXPERIENCE</span>
-      </div>
-      <div class="exp-list">
-        ${p.experiences
-          .map((exp, idx) => {
-            const hasHighlights = Boolean(exp.highlights && exp.highlights.length);
-            return `
-          <div class="exp-card">
-            <div class="exp-head">
-              <h4 class="exp-role">${esc(exp.role)}</h4>
-              <span class="exp-dates">${esc(exp.dates)}</span>
-            </div>
-            <div class="exp-company">${esc(exp.company)}</div>
-            ${exp.summary ? `<p class="exp-summary">${esc(exp.summary)}</p>` : ''}
-            ${
-              hasHighlights
-                ? `
-              <button type="button" class="exp-toggle-btn" aria-expanded="false" data-exp-toggle="${idx}">
-                <span>展开 ${exp.highlights.length} 项运营实操细节</span>
-                <span class="exp-toggle-arrow">↓</span>
-              </button>
-              <div class="exp-details-panel" id="expPanel-${idx}">
-                <div class="exp-details-inner">
-                  <div class="exp-highlights">
-                    ${exp.highlights
-                      .map(
-                        (h) => `
-                      <div class="exp-subitem">
-                        <h5>${esc(h.title)}</h5>
-                        <p>${esc(h.desc)}</p>
-                      </div>
-                    `
-                      )
-                      .join('')}
-                  </div>
-                </div>
-              </div>
-            `
-                : ''
-            }
-            ${
-              exp.bullets
-                ? `<ul class="exp-bullets">
-                    ${exp.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}
-                  </ul>`
-                : ''
-            }
-          </div>
-        `;
-          })
-          .join('')}
-      </div>
-
-      <div class="resume-subhead">
-        <h3>在校经历与荣誉奖项</h3>
-        <div class="section-rule"></div>
-        <span>EDUCATION &amp; AWARDS</span>
-      </div>
-      <div class="exp-card">
-        <div class="exp-head">
-          <h4 class="exp-role">${esc(p.education.major)}</h4>
-          <span class="exp-dates">${esc(p.education.dates)}</span>
-        </div>
-        <div class="exp-company">${esc(p.education.school)} · ${esc(p.education.role)}</div>
-        <div class="edu-awards-grid">
-          ${p.education.awards.map((a) => `<div class="award-item">${esc(a)}</div>`).join('')}
-        </div>
-      </div>
-
-      <div class="resume-bottom-bar no-print">
-        <span style="font-size:13px; color:var(--ink-secondary);">导出标准 A4 双页黑白简历，或生成专属二维码名片。</span>
-        <div class="hero-cta-row">
-          <button type="button" class="btn btn-accent" id="resumeBottomQrBtn">生成 / 下载二维码名片</button>
-          <button type="button" class="btn btn-dark" id="resumeBottomPrintBtn">打印 / 导出 A4 PDF</button>
-        </div>
-      </div>
-    `;
-
-    paper.querySelectorAll('[data-copy]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        if (btn.tagName === 'A' && !/Mobi|Android|iPhone/i.test(navigator.userAgent)) {
-          e.preventDefault();
-        }
+    paper.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        var mobile = /Mobi|Android|iPhone/i.test(navigator.userAgent);
+        if (btn.tagName === 'A' && !mobile) e.preventDefault();
         copyText(btn.getAttribute('data-copy'), btn.getAttribute('data-copy-label'));
       });
     });
 
-    paper.querySelectorAll('[data-exp-toggle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-exp-toggle');
-        const panel = document.getElementById(`expPanel-${id}`);
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
+    paper.querySelectorAll('[data-exp-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-exp-toggle');
+        var count = btn.getAttribute('data-count');
+        var panel = document.getElementById('expPanel-' + id);
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
         btn.setAttribute('aria-expanded', String(!expanded));
         panel.classList.toggle('is-open', !expanded);
-        btn.querySelector('span').textContent = !expanded
-          ? '收起运营实操细节'
-          : '展开 4 项运营实操细节';
+        btn.textContent = expanded ? ('展开 ' + count + ' 项细节') : '收起细节';
       });
     });
 
-    document.getElementById('resumeQrTrigger').addEventListener('click', openQrModal);
-    document.getElementById('resumeBottomQrBtn').addEventListener('click', openQrModal);
-    document.getElementById('resumeBottomPrintBtn').addEventListener('click', () => window.print());
-
+    var qrTrigger = document.getElementById('resumeQrTrigger');
+    if (qrTrigger) qrTrigger.addEventListener('click', openQrModal);
     if (window.AaronQR) {
-      window.AaronQR.drawToCanvas(document.getElementById('resumeMiniQr'), getActiveQrUrl(), {
-        size: 160,
-        quiet: 2,
-      });
+      var canvas = document.getElementById('resumeMiniQr');
+      if (canvas) window.AaronQR.drawToCanvas(canvas, liveUrl(), { size: 160, quiet: 2, fg: '#1a2332' });
     }
   }
 
-  /* ==================== 6. 视频影院弹窗 ==================== */
-  const videoModal = document.getElementById('videoModal');
-  const modalVideoPlayer = document.getElementById('modalVideoPlayer');
+  function archiveWorks() {
+    if (!ARCHIVE || !ARCHIVE.works) return [];
+    var titles = {};
+    (D.aigcWorks || []).forEach(function (w) { titles[w.id] = w.title; });
+    return ARCHIVE.works.map(function (w) {
+      return {
+        id: w.id,
+        series: w.series,
+        seriesName: w.seriesName,
+        title: titles[w.id] || w.title,
+        thumb: w.thumb,
+        full: w.full,
+        w: w.w,
+        h: w.h,
+        curated: Boolean(titles[w.id] || w.curated),
+      };
+    });
+  }
+
+  function galleryItems() {
+    var all = archiveWorks();
+    if (state.galleryFilter === 'curated') return all.filter(function (w) { return w.curated; });
+    if (state.galleryFilter === 'all') return all;
+    return all.filter(function (w) { return w.series === state.galleryFilter; });
+  }
+
+  function renderGalleryFilters() {
+    var wrap = document.getElementById('galleryFilters');
+    if (!wrap || !ARCHIVE) return;
+    var all = archiveWorks();
+    var curatedCount = all.filter(function (w) { return w.curated; }).length;
+    var pills = [{ slug: 'all', short: '全部', count: all.length }];
+    if (curatedCount) pills.push({ slug: 'curated', short: '精选', count: curatedCount });
+    (ARCHIVE.series || []).forEach(function (s) {
+      pills.push({ slug: s.slug, short: s.short || s.name, count: s.count });
+    });
+    wrap.innerHTML = pills.map(function (s) {
+      var on = state.galleryFilter === s.slug;
+      return '<button type="button" class="pill' + (on ? ' is-active' : '') + '" data-series="' + esc(s.slug) + '" aria-pressed="' + on + '"><span>' + esc(s.short) + '</span><span class="pill-count">' + s.count + '</span></button>';
+    }).join('');
+    wrap.querySelectorAll('[data-series]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.galleryFilter = btn.getAttribute('data-series');
+        if (window.history && history.replaceState) {
+          history.replaceState(null, '', state.galleryFilter === 'all' ? location.pathname : '#' + state.galleryFilter);
+        }
+        renderGalleryFilters();
+        renderGalleryWall(true);
+      });
+    });
+  }
+
+  function renderGalleryWall(animateSwitch) {
+    var wall = document.getElementById('galleryWall');
+    var status = document.getElementById('galleryStatus');
+    var intro = document.getElementById('galleryIntro');
+    if (!wall) return;
+    var all = archiveWorks();
+    var items = galleryItems();
+    if (intro) {
+      intro.textContent = '共 ' + all.length + ' 张商业视觉。按系列筛选，点开看大图。';
+    }
+    if (status) {
+      var label = '全部';
+      if (state.galleryFilter === 'curated') label = '精选';
+      else if (state.galleryFilter !== 'all' && ARCHIVE) {
+        var meta = (ARCHIVE.series || []).filter(function (s) { return s.slug === state.galleryFilter; })[0];
+        label = meta ? (meta.short || meta.name) : state.galleryFilter;
+      }
+      status.textContent = '正在看 ' + label + ' · ' + items.length + ' 张';
+    }
+    wall.innerHTML = '';
+    if (animateSwitch) {
+      wall.classList.remove('is-switching');
+      void wall.offsetWidth;
+      wall.classList.add('is-switching');
+    }
+    var list = items.map(function (item) {
+      return {
+        title: item.title,
+        sub: item.seriesName + ' · ' + item.w + ' × ' + item.h,
+        full: item.full,
+        isLong: false,
+      };
+    });
+    items.forEach(function (w, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'shot';
+      btn.id = 'work-' + w.id;
+      btn.innerHTML =
+        '<span class="shot-frame"><img src="' + esc(w.thumb) + '" alt="' + esc(w.title) + '" width="' + esc(w.w) + '" height="' + esc(w.h) + '" loading="' + (idx < 4 ? 'eager' : 'lazy') + '" /></span>' +
+        '<span class="shot-meta"><span class="shot-title">' + esc(w.title) + '</span><span class="shot-series">' + esc(w.seriesName) + '</span></span>';
+      btn.addEventListener('click', function () { openImageModal(list, idx); });
+      wall.appendChild(btn);
+    });
+  }
+
+  function readGalleryHash() {
+    var raw = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (!raw) return;
+    if (raw.indexOf('work-') === 0) {
+      var id = raw.slice(5);
+      var all = archiveWorks();
+      var idx = -1;
+      for (var i = 0; i < all.length; i++) if (all[i].id === id) idx = i;
+      if (idx >= 0) {
+        var list = all.map(function (item) {
+          return { title: item.title, sub: item.seriesName + ' · ' + item.w + ' × ' + item.h, full: item.full, isLong: false };
+        });
+        openImageModal(list, idx);
+        if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      }
+      return;
+    }
+    var known = raw === 'curated' || raw === 'all';
+    if (!known && ARCHIVE) {
+      known = (ARCHIVE.series || []).some(function (s) { return s.slug === raw; });
+    }
+    if (known) state.galleryFilter = raw === 'all' ? 'all' : raw;
+  }
+
+  /* Video modal */
+  var videoModal = document.getElementById('videoModal');
+  var modalVideoPlayer = document.getElementById('modalVideoPlayer');
 
   function openVideoModal(list, idx) {
+    if (!videoModal) return;
+    document.querySelectorAll('.reel video').forEach(function (v) { v.pause(); });
     state.modalVideoList = list;
     state.modalVideoIndex = idx;
     updateVideoModal();
@@ -666,45 +585,44 @@
   }
 
   function updateVideoModal() {
-    const v = state.modalVideoList[state.modalVideoIndex];
-    if (!v) return;
-    document.getElementById('modalVideoBadge').textContent = `${v.categoryLabel} · ${v.duration}`;
-    document.getElementById('modalVideoTitle').textContent = v.title;
-    document.getElementById('modalVideoNote').textContent = v.note || '';
+    var v = state.modalVideoList[state.modalVideoIndex];
+    if (!v || !modalVideoPlayer) return;
+    var badge = document.getElementById('modalVideoBadge');
+    var title = document.getElementById('modalVideoTitle');
+    var note = document.getElementById('modalVideoNote');
+    if (badge) badge.textContent = v.categoryLabel + ' · ' + v.duration;
+    if (title) title.textContent = v.title;
+    if (note) note.textContent = v.note || '';
     modalVideoPlayer.poster = v.poster;
     modalVideoPlayer.src = v.src;
-    modalVideoPlayer.play().catch(() => {});
+    modalVideoPlayer.play().catch(function () {});
   }
 
   function closeVideoModal() {
+    if (!videoModal) return;
     videoModal.classList.remove('is-open');
-    modalVideoPlayer.pause();
-    modalVideoPlayer.removeAttribute('src');
-    modalVideoPlayer.load();
-    document.body.style.overflow = '';
+    if (modalVideoPlayer) {
+      modalVideoPlayer.pause();
+      modalVideoPlayer.removeAttribute('src');
+      modalVideoPlayer.load();
+    }
+    if (!document.querySelector('.modal.is-open')) document.body.style.overflow = '';
   }
 
-  document.getElementById('closeVideoModal').addEventListener('click', closeVideoModal);
-  videoModal.addEventListener('click', (e) => {
-    if (e.target === videoModal) closeVideoModal();
-  });
-  document.getElementById('prevVideoBtn').addEventListener('click', () => {
-    const len = state.modalVideoList.length;
-    state.modalVideoIndex = (state.modalVideoIndex - 1 + len) % len;
+  function stepVideo(dir) {
+    var len = state.modalVideoList.length;
+    if (!len) return;
+    state.modalVideoIndex = (state.modalVideoIndex + dir + len) % len;
     updateVideoModal();
-  });
-  document.getElementById('nextVideoBtn').addEventListener('click', () => {
-    const len = state.modalVideoList.length;
-    state.modalVideoIndex = (state.modalVideoIndex + 1) % len;
-    updateVideoModal();
-  });
+  }
 
-  /* ==================== 7. 图片 & A+ 长图弹窗 ==================== */
-  const imageModal = document.getElementById('imageModal');
-  const imageStage = document.getElementById('imageModalStage');
-  const modalImageEl = document.getElementById('modalImageEl');
+  /* Image modal */
+  var imageModal = document.getElementById('imageModal');
+  var imageStage = document.getElementById('imageModalStage');
+  var modalImageEl = document.getElementById('modalImageEl');
 
   function openImageModal(list, idx) {
+    if (!imageModal) return;
     state.modalImageList = list;
     state.modalImageIndex = idx;
     updateImageModal();
@@ -713,179 +631,227 @@
   }
 
   function updateImageModal() {
-    const item = state.modalImageList[state.modalImageIndex];
-    if (!item) return;
-    document.getElementById('modalImageTitle').textContent = item.title;
-    document.getElementById('modalImageSub').textContent = item.sub || '';
-    imageStage.classList.toggle('is-long', Boolean(item.isLong));
-    imageStage.classList.remove('is-zoomed');
-    document.getElementById('zoomImageBtn').textContent = '1:1 放大';
+    var item = state.modalImageList[state.modalImageIndex];
+    if (!item || !modalImageEl) return;
+    var title = document.getElementById('modalImageTitle');
+    var sub = document.getElementById('modalImageSub');
+    var len = state.modalImageList.length;
+    if (title) title.textContent = item.title;
+    if (sub) sub.textContent = (item.sub || '') + (len > 1 ? ' · ' + (state.modalImageIndex + 1) + ' / ' + len : '');
+    if (imageStage) {
+      imageStage.classList.toggle('is-long', Boolean(item.isLong));
+      imageStage.classList.remove('is-zoomed');
+      imageStage.scrollTop = 0;
+    }
+    var zoomBtn = document.getElementById('zoomImageBtn');
+    if (zoomBtn) zoomBtn.textContent = '1:1';
     modalImageEl.src = item.full;
     modalImageEl.alt = item.title;
-    imageStage.scrollTop = 0;
   }
 
   function closeImageModal() {
+    if (!imageModal) return;
     imageModal.classList.remove('is-open');
-    modalImageEl.src = '';
-    document.body.style.overflow = '';
+    if (modalImageEl) modalImageEl.src = '';
+    if (!document.querySelector('.modal.is-open')) document.body.style.overflow = '';
   }
 
-  document.getElementById('closeImageModal').addEventListener('click', closeImageModal);
-  imageModal.addEventListener('click', (e) => {
-    if (e.target === imageModal) closeImageModal();
-  });
-  document.getElementById('zoomImageBtn').addEventListener('click', () => {
-    const zoomed = imageStage.classList.toggle('is-zoomed');
-    document.getElementById('zoomImageBtn').textContent = zoomed ? '适应窗口' : '1:1 放大';
-  });
-  document.getElementById('prevImageBtn').addEventListener('click', () => {
-    const len = state.modalImageList.length;
-    state.modalImageIndex = (state.modalImageIndex - 1 + len) % len;
+  function stepImage(dir) {
+    var len = state.modalImageList.length;
+    if (!len) return;
+    state.modalImageIndex = (state.modalImageIndex + dir + len) % len;
     updateImageModal();
-  });
-  document.getElementById('nextImageBtn').addEventListener('click', () => {
-    const len = state.modalImageList.length;
-    state.modalImageIndex = (state.modalImageIndex + 1) % len;
-    updateImageModal();
-  });
+  }
 
-  /* ==================== 8. 二维码名片弹窗 ==================== */
-  const qrModal = document.getElementById('qrModal');
-  const qrInput = document.getElementById('qrUrlInput');
-  const qrCanvas = document.getElementById('qrModalCanvas');
-  const qrTip = document.getElementById('qrLocalTip');
+  function bindSwipe(node, onLeft, onRight) {
+    if (!node) return;
+    var startX = 0;
+    var startY = 0;
+    node.addEventListener('touchstart', function (e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      startX = e.changedTouches[0].clientX;
+      startY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    node.addEventListener('touchend', function (e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      if (node.classList && node.classList.contains('is-zoomed')) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+      if (dx < 0) onLeft(); else onRight();
+    }, { passive: true });
+  }
 
-  function getActiveQrUrl() {
-    const custom = qrInput && qrInput.value.trim();
+  /* QR */
+  var qrModal = document.getElementById('qrModal');
+  var qrInput = document.getElementById('qrUrlInput');
+  var qrCanvas = document.getElementById('qrModalCanvas');
+  var qrTip = document.getElementById('qrLocalTip');
+
+  function activeQrUrl() {
+    var custom = qrInput && qrInput.value.trim();
     if (custom) return custom;
-    return window.location.href.split('#')[0];
+    return liveUrl();
   }
 
-  function refreshQrCanvas() {
-    const url = getActiveQrUrl();
-    if (!window.AaronQR) return;
+  function refreshQr() {
+    if (!window.AaronQR || !qrCanvas) return;
+    var url = activeQrUrl();
     try {
-      window.AaronQR.drawToCanvas(qrCanvas, url, { size: 240, quiet: 3 });
+      window.AaronQR.drawToCanvas(qrCanvas, url, { size: 240, quiet: 3, fg: '#1a2332', bg: '#ffffff' });
     } catch (err) {
       showToast(err.message || '二维码生成失败');
     }
-    const isLocal = /^(http:\/\/)?(localhost|127\.0\.0\.1|0\.0\.0\.0)|^file:/i.test(url);
-    qrTip.innerHTML = isLocal
-      ? '提示：当前是<strong>本机预览地址</strong>。按项目里的《上线部署指南.md》免费拖拽上线后，把公网 HTTPS 网址填在上方，即可生成手机微信一扫即开的永久二维码！'
-      : '已切换为公网链接！微信与相机可直接扫码打开作品集与简历，点击下方下载高清 PNG 即可印在简历上。';
+    var isLocal = /localhost|127\.0\.0\.1|0\.0\.0\.0|^file:/i.test(url);
+    if (qrTip) {
+      qrTip.textContent = isLocal
+        ? '当前是本机地址，手机扫不开。部署后用公网链接再刷新，或把正式网址填在上面。'
+        : '这是当前站点地址，微信扫码即可打开。';
+    }
   }
 
   function openQrModal() {
-    if (!qrInput.value.trim()) {
-      qrInput.value = window.location.href.split('#')[0];
-    }
-    refreshQrCanvas();
+    if (!qrModal) return;
+    if (qrInput && !qrInput.value.trim()) qrInput.value = liveUrl();
+    refreshQr();
     qrModal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   }
 
   function closeQrModal() {
+    if (!qrModal) return;
     qrModal.classList.remove('is-open');
-    document.body.style.overflow = '';
+    if (!document.querySelector('.modal.is-open')) document.body.style.overflow = '';
   }
 
-  document.getElementById('openQrBtn').addEventListener('click', openQrModal);
-  document.getElementById('closeQrModal').addEventListener('click', closeQrModal);
-  qrModal.addEventListener('click', (e) => {
-    if (e.target === qrModal) closeQrModal();
-  });
-  document.getElementById('qrRegenBtn').addEventListener('click', refreshQrCanvas);
-  qrInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') refreshQrCanvas();
-  });
-  document.getElementById('copyQrUrlBtn').addEventListener('click', () => {
-    copyText(getActiveQrUrl(), '作品集链接');
-  });
-  document.getElementById('downloadQrPngBtn').addEventListener('click', () => {
-    if (!window.AaronQR) return;
-    const url = getActiveQrUrl();
-    const dataUrl = window.AaronQR.exportCardPng(url, `${D.profile.nameCn} · ${D.profile.nameEn}`, D.profile.roleLine);
-    const a = document.createElement('a');
-    a.href = dataUrl;
-    a.download = '陈耀隆-作品集二维码名片.png';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    showToast('已下载高清二维码名片 PNG');
-  });
+  function bindModalChrome() {
+    var closeVideo = document.getElementById('closeVideoModal');
+    if (closeVideo) closeVideo.addEventListener('click', closeVideoModal);
+    if (videoModal) videoModal.addEventListener('click', function (e) { if (e.target === videoModal) closeVideoModal(); });
+    var prevV = document.getElementById('prevVideoBtn');
+    var nextV = document.getElementById('nextVideoBtn');
+    if (prevV) prevV.addEventListener('click', function () { stepVideo(-1); });
+    if (nextV) nextV.addEventListener('click', function () { stepVideo(1); });
+    if (videoModal) bindSwipe(videoModal.querySelector('.video-sheet'), function () { stepVideo(1); }, function () { stepVideo(-1); });
 
-  /* ==================== 9. 顶部进度线 + 桌面肖像微视差 + ScrollSpy ==================== */
-  document.getElementById('printResumeBtn').addEventListener('click', () => window.print());
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (videoModal.classList.contains('is-open')) closeVideoModal();
-      if (imageModal.classList.contains('is-open')) closeImageModal();
-      if (qrModal.classList.contains('is-open')) closeQrModal();
-    } else if (imageModal.classList.contains('is-open')) {
-      if (e.key === 'ArrowLeft') document.getElementById('prevImageBtn').click();
-      if (e.key === 'ArrowRight') document.getElementById('nextImageBtn').click();
-    } else if (videoModal.classList.contains('is-open')) {
-      if (e.key === 'ArrowLeft') document.getElementById('prevVideoBtn').click();
-      if (e.key === 'ArrowRight') document.getElementById('nextVideoBtn').click();
+    var closeImage = document.getElementById('closeImageModal');
+    if (closeImage) closeImage.addEventListener('click', closeImageModal);
+    if (imageModal) imageModal.addEventListener('click', function (e) { if (e.target === imageModal) closeImageModal(); });
+    var prevI = document.getElementById('prevImageBtn');
+    var nextI = document.getElementById('nextImageBtn');
+    if (prevI) prevI.addEventListener('click', function () { stepImage(-1); });
+    if (nextI) nextI.addEventListener('click', function () { stepImage(1); });
+    var zoomBtn = document.getElementById('zoomImageBtn');
+    if (zoomBtn && imageStage) {
+      zoomBtn.addEventListener('click', function () {
+        var zoomed = imageStage.classList.toggle('is-zoomed');
+        zoomBtn.textContent = zoomed ? '适应' : '1:1';
+      });
     }
-  });
+    bindSwipe(imageStage, function () { stepImage(1); }, function () { stepImage(-1); });
 
-  function setupScrollEffects() {
-    const bar = document.getElementById('scrollProgress');
-    const portrait = document.getElementById('heroPortraitFrame');
-    let ticking = false;
+    var closeQr = document.getElementById('closeQrModal');
+    if (closeQr) closeQr.addEventListener('click', closeQrModal);
+    if (qrModal) qrModal.addEventListener('click', function (e) { if (e.target === qrModal) closeQrModal(); });
+    var regen = document.getElementById('qrRegenBtn');
+    if (regen) regen.addEventListener('click', refreshQr);
+    if (qrInput) qrInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') refreshQr(); });
+    var copyUrl = document.getElementById('copyQrUrlBtn');
+    if (copyUrl) copyUrl.addEventListener('click', function () { copyText(activeQrUrl(), '链接'); });
+    var download = document.getElementById('downloadQrPngBtn');
+    if (download) {
+      download.addEventListener('click', function () {
+        if (!window.AaronQR) return;
+        var url = activeQrUrl();
+        var dataUrl = window.AaronQR.exportCardPng(url, D.profile.nameCn + ' · ' + D.profile.nameEn, D.profile.roleLine);
+        var a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = '陈耀隆-作品集二维码名片.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('已下载二维码名片');
+      });
+    }
+  }
 
-    const onScroll = () => {
+  function setupGlobalActions() {
+    document.addEventListener('click', function (e) {
+      var qr = e.target.closest && e.target.closest('[data-open-qr]');
+      if (qr) { openQrModal(); return; }
+      var printBtn = e.target.closest && e.target.closest('[data-print]');
+      if (printBtn) window.print();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (videoModal && videoModal.classList.contains('is-open')) closeVideoModal();
+        if (imageModal && imageModal.classList.contains('is-open')) closeImageModal();
+        if (qrModal && qrModal.classList.contains('is-open')) closeQrModal();
+      } else if (imageModal && imageModal.classList.contains('is-open')) {
+        if (e.key === 'ArrowLeft') stepImage(-1);
+        if (e.key === 'ArrowRight') stepImage(1);
+      } else if (videoModal && videoModal.classList.contains('is-open')) {
+        if (e.key === 'ArrowLeft') stepVideo(-1);
+        if (e.key === 'ArrowRight') stepVideo(1);
+      }
+    });
+  }
+
+  function setupScroll() {
+    var bar = document.getElementById('scrollProgress');
+    var ticking = false;
+    var onScroll = function () {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(() => {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        if (bar) bar.style.width = `${pct.toFixed(2)}%`;
-
-        if (portrait && window.innerWidth > 768) {
-          const offset = Math.min(16, window.scrollY * 0.03);
-          portrait.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-        }
+      requestAnimationFrame(function () {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        if (bar) bar.style.width = pct.toFixed(2) + '%';
         ticking = false;
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    const sections = ['videos', 'aigc', 'commercial', 'resume']
-      .map((id) => document.getElementById(id))
+    if (page !== 'home') return;
+    if (location.hash === '#aigc') {
+      if (history.replaceState) history.replaceState(null, '', '#visual');
+      var visual = document.getElementById('visual');
+      if (visual) visual.scrollIntoView();
+    }
+    var sections = ['videos', 'visual', 'commercial', 'resume']
+      .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
-    const allLinks = document.querySelectorAll('.nav-link[data-section]');
+    var links = document.querySelectorAll('.nav-link[data-section]');
     if ('IntersectionObserver' in window) {
-      const spy = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = entry.target.id;
-              allLinks.forEach((lnk) => {
-                lnk.classList.toggle('is-active', lnk.getAttribute('data-section') === id);
-              });
-            }
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var id = entry.target.id;
+          links.forEach(function (lnk) {
+            lnk.classList.toggle('is-active', lnk.getAttribute('data-section') === id);
           });
-        },
-        { rootMargin: '-22% 0px -62% 0px' }
-      );
-      sections.forEach((s) => spy.observe(s));
+        });
+      }, { rootMargin: '-30% 0px -55% 0px' });
+      sections.forEach(function (s) { spy.observe(s); });
     }
   }
 
-  /* ==================== 初始化 ==================== */
-  renderHero();
-  setupRevealObserver();
-  renderVideoFilters();
-  renderVideoGrid(false);
-  renderAigcFilters();
-  renderAigcGallery(false);
-  setupEcomTabs();
-  renderCommercial(false);
-  renderResume();
-  setupScrollEffects();
+  bindModalChrome();
+  setupGlobalActions();
+  setupReveal();
+  if (page === 'gallery') {
+    readGalleryHash();
+    renderGalleryFilters();
+    renderGalleryWall(false);
+  } else {
+    renderHero();
+    renderVideoFilters();
+    renderVideoGrid(false);
+    renderTeaser();
+    setupEcomTabs();
+    renderCommercial(false);
+    renderResume();
+  }
+  setupScroll();
 })();

@@ -6,8 +6,9 @@ window.PORTFOLIO_DATA = {
     "nameCn": "陈耀隆",
     "nameEn": "Aaron Chen",
     "brandName": "盐光视觉",
-    "roleLine": "内容运营 / 视频运营 / 社媒运营",
-    "summary": "5 年商业摄影与视觉设计功底 × 跨境独立站 0–1 实战。曾以单兵扛起高客单（$269）香薰设备 TikTok Shop 与 Shopify 全盘实操，在零广告预算下跑通「AIGC 生图 + 混剪」工作流，实现单月自然流 GMV $4000+、KOL 渠道月 GMV $6000+、社媒总曝光 20w+。",
+    "roleLine": "跨境电商运营 · 视觉交付",
+    "summary": "跨境电商运营，同时负责视觉交付。以商业摄影和视觉设计的底子，在未来香研单人接手高客单（$269）香薰设备的 TikTok Shop 与 Shopify：零广告预算下单月自然流 GMV $4000+，建联 25+ 海外腰部达人、该渠道月 GMV $6000+，社媒曝光 20w+、涨粉 80%+。AIGC 生图和混剪用来补素材、做详情页和短视频，服务运营，而不是单独的职业标题。",
+    "summaryShort": "跨境电商运营，并交付店铺与内容视觉。接手高客单香薰设备的 TikTok Shop 与 Shopify，零广告预算下有记下的自然流和达人结果。",
     "status": "随时到岗",
     "age": "28岁",
     "educationBrief": "专科",
@@ -15,35 +16,41 @@ window.PORTFOLIO_DATA = {
     "phone": "15820634886",
     "email": "chaooolong@gmail.com",
     "wechat": "XIMAOZEI",
+    "wechatName": "吸猫贼",
     "portrait": "assets/profile/portrait.jpg",
+    "portraitHero": "assets/profile/portrait-hero.jpg",
     "metrics": [
       {
         "value": "7 年",
         "num": 7,
         "prefix": "",
         "suffix": " 年",
-        "label": "视觉与内容实战"
+        "label": "视觉与内容实战",
+        "short": "视觉与内容"
       },
       {
         "value": "$10,000+",
         "num": 10000,
         "prefix": "$",
         "suffix": "+",
-        "label": "自然流+达人月GMV"
+        "label": "自然流+达人月GMV",
+        "short": "自然流 + 达人"
       },
       {
         "value": "25+",
         "num": 25,
         "prefix": "",
         "suffix": "+",
-        "label": "海外腰部 KOL 建联"
+        "label": "海外腰部 KOL 建联",
+        "short": "腰部达人"
       },
       {
         "value": "20w+",
         "num": 20,
         "prefix": "",
         "suffix": "w+",
-        "label": "社媒曝光 · 涨粉 80%+"
+        "label": "社媒曝光 · 涨粉 80%+",
+        "short": "社媒曝光"
       }
     ],
     "skills": [
