@@ -1,0 +1,1462 @@
+{
+  "profileAssets": {
+    "heroPortrait": "assets/profile/portrait-hero.jpg",
+    "resumePortrait": "assets/profile/portrait-resume.jpg",
+    "legacyQr": "assets/profile/qrcode.png"
+  },
+  "videos": [
+    {
+      "id": "vid-drama-01",
+      "title": "香氛叙事短片 · 氛围转场",
+      "category": "drama",
+      "categoryLabel": "AI 剧情类",
+      "duration": "00:22",
+      "src": "assets/videos/vid-drama-01.mp4",
+      "poster": "assets/videos/posters/vid-drama-01.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "AIGC 视频工作流生成 + 情绪节奏混剪，突出高奢香氛生活方式"
+    },
+    {
+      "id": "vid-drama-02",
+      "title": "法式浪漫邂逅 · 剧情短片",
+      "category": "drama",
+      "categoryLabel": "AI 剧情类",
+      "duration": "00:28",
+      "src": "assets/videos/vid-drama-02.mp4",
+      "poster": "assets/videos/posters/vid-drama-02.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "角色一致性控制与镜头景别切换，打造电影感品牌短叙事"
+    },
+    {
+      "id": "vid-drama-03",
+      "title": "都市嗅觉记忆 · 场景故事",
+      "category": "drama",
+      "categoryLabel": "AI 剧情类",
+      "duration": "00:20",
+      "src": "assets/videos/vid-drama-03.mp4",
+      "poster": "assets/videos/posters/vid-drama-03.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "AI 人物动态生成配合实拍产品镜头合成，兼顾质感与带货属性"
+    },
+    {
+      "id": "vid-drama-04",
+      "title": "空间仪式感 · 情绪短片",
+      "category": "drama",
+      "categoryLabel": "AI 剧情类",
+      "duration": "00:29",
+      "src": "assets/videos/vid-drama-04.mp4",
+      "poster": "assets/videos/posters/vid-drama-04.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "针对社媒自然流完播率优化的前 3 秒强视觉钩子叙事"
+    },
+    {
+      "id": "vid-talking-01",
+      "title": "海外达人 AI 口播种草 · 01",
+      "category": "talking",
+      "categoryLabel": "AI 口播类",
+      "duration": "00:20",
+      "src": "assets/videos/vid-talking-01.mp4",
+      "poster": "assets/videos/posters/vid-talking-01.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "零样本外模成本下构建本土化英语/多语种 UGC 达人口播视频"
+    },
+    {
+      "id": "vid-talking-02",
+      "title": "海外达人 AI 口播种草 · 02",
+      "category": "talking",
+      "categoryLabel": "AI 口播类",
+      "duration": "00:30",
+      "src": "assets/videos/vid-talking-02.mp4",
+      "poster": "assets/videos/posters/vid-talking-02.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "自然人声口型驱动 + 产品痛点脚本，直接用于 TikTok Shop 引流"
+    },
+    {
+      "id": "vid-talking-03",
+      "title": "家居香氛测评口播 · 03",
+      "category": "talking",
+      "categoryLabel": "AI 口播类",
+      "duration": "00:28",
+      "src": "assets/videos/vid-talking-03.mp4",
+      "poster": "assets/videos/posters/vid-talking-03.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "真实居家光影场景生成，降低外模寄样周期与废片风险"
+    },
+    {
+      "id": "vid-talking-04",
+      "title": "高客单价产品价值拆解 · 04",
+      "category": "talking",
+      "categoryLabel": "AI 口播类",
+      "duration": "00:24",
+      "src": "assets/videos/vid-talking-04.mp4",
+      "poster": "assets/videos/posters/vid-talking-04.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "围绕 $269 客单价香薰机痛点设计结构化口播脚本"
+    },
+    {
+      "id": "vid-talking-05",
+      "title": "日常使用体验分享 · 05",
+      "category": "talking",
+      "categoryLabel": "AI 口播类",
+      "duration": "00:25",
+      "src": "assets/videos/vid-talking-05.mp4",
+      "poster": "assets/videos/posters/vid-talking-05.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "轻量 UGC 口吻搭配特写画面切入，提高独立站落地页转化"
+    },
+    {
+      "id": "vid-talking-06",
+      "title": "节日节点促销口播 · 06",
+      "category": "talking",
+      "categoryLabel": "AI 口播类",
+      "duration": "00:32",
+      "src": "assets/videos/vid-talking-06.mp4",
+      "poster": "assets/videos/posters/vid-talking-06.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "面向黑五/圣诞节庆氛围定制的社媒矩阵日更口播素材"
+    },
+    {
+      "id": "vid-posing-01",
+      "title": "外模质感摆拍展示 · 01",
+      "category": "posing",
+      "categoryLabel": "AI 摆拍类",
+      "duration": "00:26",
+      "src": "assets/videos/vid-posing-01.mp4",
+      "poster": "assets/videos/posters/vid-posing-01.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "以摄影光影与焦段经验编写 Prompt，还原真实商业大片皮肤与衣料质感"
+    },
+    {
+      "id": "vid-posing-02",
+      "title": "高奢居家生活瞬间 · 02",
+      "category": "posing",
+      "categoryLabel": "AI 摆拍类",
+      "duration": "00:20",
+      "src": "assets/videos/vid-posing-02.mp4",
+      "poster": "assets/videos/posters/vid-posing-02.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "无外模实拍预算下的品牌视觉矩阵，适配 Instagram Reels 与 Shorts"
+    },
+    {
+      "id": "vid-posing-03",
+      "title": "香氛仪式感随手拍 · 03",
+      "category": "posing",
+      "categoryLabel": "AI 摆拍类",
+      "duration": "00:20",
+      "src": "assets/videos/vid-posing-03.mp4",
+      "poster": "assets/videos/posters/vid-posing-03.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "模拟手机抓拍松弛感与自然日光透射，增强海外用户信任感"
+    },
+    {
+      "id": "vid-posing-04",
+      "title": "法式极简氛围摆拍 · 04",
+      "category": "posing",
+      "categoryLabel": "AI 摆拍类",
+      "duration": "00:20",
+      "src": "assets/videos/vid-posing-04.mp4",
+      "poster": "assets/videos/posters/vid-posing-04.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "产品持握姿态与空间留白把控，服务高端酒店香薰调性"
+    },
+    {
+      "id": "vid-posing-05",
+      "title": "多场景动态展示 · 05",
+      "category": "posing",
+      "categoryLabel": "AI 摆拍类",
+      "duration": "00:21",
+      "src": "assets/videos/vid-posing-05.mp4",
+      "poster": "assets/videos/posters/vid-posing-05.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "从静态 AI 精修图延展至连贯动态短视频，一套资产多端复用"
+    },
+    {
+      "id": "vid-self-01",
+      "title": "实拍快剪 · 冷启动产品展示 01",
+      "category": "self",
+      "categoryLabel": "自拍自剪类",
+      "duration": "00:23",
+      "src": "assets/videos/vid-self-01.mp4",
+      "poster": "assets/videos/posters/vid-self-01.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "冷启动期零外援独立完成拍摄、布光与卡点剪辑"
+    },
+    {
+      "id": "vid-self-02",
+      "title": "实拍快剪 · 细节特写与雾效 02",
+      "category": "self",
+      "categoryLabel": "自拍自剪类",
+      "duration": "00:23",
+      "src": "assets/videos/vid-self-02.mp4",
+      "poster": "assets/videos/posters/vid-self-02.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "5 年商业摄影功底支撑下的产品金属质感与雾化微距呈现"
+    },
+    {
+      "id": "vid-self-03",
+      "title": "实拍快剪 · 居家空间体验 03",
+      "category": "self",
+      "categoryLabel": "自拍自剪类",
+      "duration": "00:23",
+      "src": "assets/videos/vid-self-03.mp4",
+      "poster": "assets/videos/posters/vid-self-03.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "实景桌面搭建与多机位节奏剪辑，直出社媒矩阵引流素材"
+    },
+    {
+      "id": "vid-self-04",
+      "title": "实拍快剪 · 氛围光影短片 04",
+      "category": "self",
+      "categoryLabel": "自拍自剪类",
+      "duration": "00:25",
+      "src": "assets/videos/vid-self-04.mp4",
+      "poster": "assets/videos/posters/vid-self-04.jpg",
+      "w": 320,
+      "h": 568,
+      "note": "实拍素材结合调色风格化，兼顾自然流播放与独立站展示"
+    }
+  ],
+  "aigcSeries": [
+    {
+      "slug": "santorini",
+      "name": "SANTORINI 圣托里尼",
+      "desc": "地中海日落胶片、蓝白阶梯与紫藤光影，打造高辨识度度假奢享视觉。",
+      "count": 7
+    },
+    {
+      "slug": "romantic",
+      "name": "Romantic Encounter 浪漫邂逅",
+      "desc": "IMAX 70mm 叙事质感、钢琴琴键与巴黎雨夜，强化电影级情绪连接。",
+      "count": 12
+    },
+    {
+      "slug": "karth",
+      "name": "KARTH 卡思",
+      "desc": "丝绸质感、VIP 豪车与酒店礼遇场景，定位高净值生活方式。",
+      "count": 8
+    },
+    {
+      "slug": "muses-kiss",
+      "name": "MUSE'S KISS 缪斯的吻",
+      "desc": "超现实雕像献礼、糖霜花卉与晨光花园，探索艺术化时尚视觉。",
+      "count": 6
+    },
+    {
+      "slug": "ritz-carlton",
+      "name": "Ritz-Carlton 丽思卡尔顿",
+      "desc": "五星奢华套房与私人管家托盘，精准契合高端酒店香氛定位。",
+      "count": 5
+    },
+    {
+      "slug": "w-hotel",
+      "name": "W-Hotel",
+      "desc": "泳池水波、植物成分动态爆发与极简黑白时尚大片。",
+      "count": 7
+    },
+    {
+      "slug": "white-tea",
+      "name": "White Tea 白茶",
+      "desc": "玻璃试管装置、苔藓花园与浴室水汽，传递东方清冽纯净调性。",
+      "count": 8
+    },
+    {
+      "slug": "blue-ocean",
+      "name": "Blue Ocean 蓝色海洋",
+      "desc": "21:9 宽幅破浪高速摄影与 IMAX 胶片质感，展现清透动感能量。",
+      "count": 6
+    },
+    {
+      "slug": "hilton",
+      "name": "Hilton 3 希尔顿 3 号",
+      "desc": "冰镇凝露、水下丝绸与屋顶泳池景观，呈现清凉通透感官。",
+      "count": 6
+    },
+    {
+      "slug": "my-way",
+      "name": "My Way",
+      "desc": "超现实悬浮花瓣星系、大理石光影与优雅女性手持特写。",
+      "count": 5
+    },
+    {
+      "slug": "rainy-forest",
+      "name": "RainyForest 雨后丛林",
+      "desc": "古树苔藓雨林、高对比板岩与湿发晨光人像，烘托有机森林气息。",
+      "count": 3
+    }
+  ],
+  "aigcWorks": [
+    {
+      "id": "santorini-01",
+      "series": "santorini",
+      "seriesName": "SANTORINI 圣托里尼",
+      "title": "Santorini High Fashion Portrait Santorini Background",
+      "thumb": "assets/aigc/thumbs/santorini-01.jpg",
+      "full": "assets/aigc/full/santorini-01.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "santorini-02",
+      "series": "santorini",
+      "seriesName": "SANTORINI 圣托里尼",
+      "title": "Santorini High Fashion Portrait Shot",
+      "thumb": "assets/aigc/thumbs/santorini-02.jpg",
+      "full": "assets/aigc/full/santorini-02.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "santorini-03",
+      "series": "santorini",
+      "seriesName": "SANTORINI 圣托里尼",
+      "title": "圣托里尼传统驴子三瓶小尺寸随意摆放文化场景优化版",
+      "thumb": "assets/aigc/thumbs/santorini-03.jpg",
+      "full": "assets/aigc/full/santorini-03.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "santorini-04",
+      "series": "santorini",
+      "seriesName": "SANTORINI 圣托里尼",
+      "title": "圣托里尼日落余晖宽幅胶片",
+      "thumb": "assets/aigc/thumbs/santorini-04.jpg",
+      "full": "assets/aigc/full/santorini-04.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "santorini-05",
+      "series": "santorini",
+      "seriesName": "SANTORINI 圣托里尼",
+      "title": "圣托里尼阶梯紫藤三瓶斜靠构图",
+      "thumb": "assets/aigc/thumbs/santorini-05.jpg",
+      "full": "assets/aigc/full/santorini-05.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "santorini-06",
+      "series": "santorini",
+      "seriesName": "SANTORINI 圣托里尼",
+      "title": "希腊原料阶梯简约全景",
+      "thumb": "assets/aigc/thumbs/santorini-06.jpg",
+      "full": "assets/aigc/full/santorini-06.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "santorini-07",
+      "series": "santorini",
+      "seriesName": "SANTORINI 圣托里尼",
+      "title": "希腊圣托里尼横幅 · 俯拍海洋视角",
+      "thumb": "assets/aigc/thumbs/santorini-07.jpg",
+      "full": "assets/aigc/full/santorini-07.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "romantic-01",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "Woody · Cafe · Encounter · IMAX70mm",
+      "thumb": "assets/aigc/thumbs/romantic-01.jpg",
+      "full": "assets/aigc/full/romantic-01.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "romantic-02",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "体验参照 · 尺寸对比",
+      "thumb": "assets/aigc/thumbs/romantic-02.jpg",
+      "full": "assets/aigc/full/romantic-02.jpg",
+      "w": 1800,
+      "h": 1800,
+      "featured": true
+    },
+    {
+      "id": "romantic-03",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "叙事电影 · 09 · 钢琴琴键 · IMAX70mm",
+      "thumb": "assets/aigc/thumbs/romantic-03.jpg",
+      "full": "assets/aigc/full/romantic-03.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "romantic-04",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "多角度展示 · 侧面",
+      "thumb": "assets/aigc/thumbs/romantic-04.jpg",
+      "full": "assets/aigc/full/romantic-04.jpg",
+      "w": 1792,
+      "h": 2400,
+      "featured": false
+    },
+    {
+      "id": "romantic-05",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "多角度展示 · 俯视",
+      "thumb": "assets/aigc/thumbs/romantic-05.jpg",
+      "full": "assets/aigc/full/romantic-05.jpg",
+      "w": 1800,
+      "h": 1800,
+      "featured": false
+    },
+    {
+      "id": "romantic-06",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "尺寸比例 · 产品展示",
+      "thumb": "assets/aigc/thumbs/romantic-06.jpg",
+      "full": "assets/aigc/full/romantic-06.jpg",
+      "w": 1792,
+      "h": 2400,
+      "featured": false
+    },
+    {
+      "id": "romantic-07",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "巴黎雨夜 · 浪漫邂逅 · 21 · 9 · 瓶子右边",
+      "thumb": "assets/aigc/thumbs/romantic-07.jpg",
+      "full": "assets/aigc/full/romantic-07.jpg",
+      "w": 1800,
+      "h": 771,
+      "featured": false
+    },
+    {
+      "id": "romantic-08",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "细节微距 · 标签特写",
+      "thumb": "assets/aigc/thumbs/romantic-08.jpg",
+      "full": "assets/aigc/full/romantic-08.jpg",
+      "w": 1800,
+      "h": 1800,
+      "featured": false
+    },
+    {
+      "id": "romantic-09",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "细节微距 · 瓶盖特写",
+      "thumb": "assets/aigc/thumbs/romantic-09.jpg",
+      "full": "assets/aigc/full/romantic-09.jpg",
+      "w": 1800,
+      "h": 1800,
+      "featured": false
+    },
+    {
+      "id": "romantic-10",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "电影感广角产品照",
+      "thumb": "assets/aigc/thumbs/romantic-10.jpg",
+      "full": "assets/aigc/full/romantic-10.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "romantic-11",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "优雅离别 · 矗立斜靠双瓶 · 阳台相遇",
+      "thumb": "assets/aigc/thumbs/romantic-11.jpg",
+      "full": "assets/aigc/full/romantic-11.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "romantic-12",
+      "series": "romantic",
+      "seriesName": "Romantic Encounter 浪漫邂逅",
+      "title": "温柔时尚 · 外套呵护深情",
+      "thumb": "assets/aigc/thumbs/romantic-12.jpg",
+      "full": "assets/aigc/full/romantic-12.jpg",
+      "w": 1800,
+      "h": 1344,
+      "featured": false
+    },
+    {
+      "id": "karth-01",
+      "series": "karth",
+      "seriesName": "KARTH 卡思",
+      "title": "VIP礼遇场景 · 酒店桌面 · 3",
+      "thumb": "assets/aigc/thumbs/karth-01.jpg",
+      "full": "assets/aigc/full/karth-01.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "karth-02",
+      "series": "karth",
+      "seriesName": "KARTH 卡思",
+      "title": "VIP礼遇场景 · 酒店桌面 · 4",
+      "thumb": "assets/aigc/thumbs/karth-02.jpg",
+      "full": "assets/aigc/full/karth-02.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "karth-03",
+      "series": "karth",
+      "seriesName": "KARTH 卡思",
+      "title": "silk · musk · ethereal",
+      "thumb": "assets/aigc/thumbs/karth-03.jpg",
+      "full": "assets/aigc/full/karth-03.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "karth-04",
+      "series": "karth",
+      "seriesName": "KARTH 卡思",
+      "title": "spa · top · down · zen",
+      "thumb": "assets/aigc/thumbs/karth-04.jpg",
+      "full": "assets/aigc/full/karth-04.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "karth-05",
+      "series": "karth",
+      "seriesName": "KARTH 卡思",
+      "title": "下午茶架场景 · 精致社交",
+      "thumb": "assets/aigc/thumbs/karth-05.jpg",
+      "full": "assets/aigc/full/karth-05.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "karth-06",
+      "series": "karth",
+      "seriesName": "KARTH 卡思",
+      "title": "丝绸枕套场景 · 奢华质感",
+      "thumb": "assets/aigc/thumbs/karth-06.jpg",
+      "full": "assets/aigc/full/karth-06.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "karth-07",
+      "series": "karth",
+      "seriesName": "KARTH 卡思",
+      "title": "玄关台场景 · 归家仪式",
+      "thumb": "assets/aigc/thumbs/karth-07.jpg",
+      "full": "assets/aigc/full/karth-07.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "karth-08",
+      "series": "karth",
+      "seriesName": "KARTH 卡思",
+      "title": "豪华轿车场景 · VIP视角",
+      "thumb": "assets/aigc/thumbs/karth-08.jpg",
+      "full": "assets/aigc/full/karth-08.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "muses-kiss-01",
+      "series": "muses-kiss",
+      "seriesName": "MUSE'S KISS 缪斯的吻",
+      "title": "Cinematic Light Yellow Perfume Bottle Garden",
+      "thumb": "assets/aigc/thumbs/muses-kiss-01.jpg",
+      "full": "assets/aigc/full/muses-kiss-01.jpg",
+      "w": 1800,
+      "h": 1005,
+      "featured": true
+    },
+    {
+      "id": "muses-kiss-02",
+      "series": "muses-kiss",
+      "seriesName": "MUSE'S KISS 缪斯的吻",
+      "title": "极致时尚特写-哑光标签版",
+      "thumb": "assets/aigc/thumbs/muses-kiss-02.jpg",
+      "full": "assets/aigc/full/muses-kiss-02.jpg",
+      "w": 1800,
+      "h": 1344,
+      "featured": true
+    },
+    {
+      "id": "muses-kiss-03",
+      "series": "muses-kiss",
+      "seriesName": "MUSE'S KISS 缪斯的吻",
+      "title": "浪漫微距摄影牡丹花瓶宽屏版",
+      "thumb": "assets/aigc/thumbs/muses-kiss-03.jpg",
+      "full": "assets/aigc/full/muses-kiss-03.jpg",
+      "w": 1800,
+      "h": 1005,
+      "featured": false
+    },
+    {
+      "id": "muses-kiss-04",
+      "series": "muses-kiss",
+      "seriesName": "MUSE'S KISS 缪斯的吻",
+      "title": "电影叙事01-晨光花园",
+      "thumb": "assets/aigc/thumbs/muses-kiss-04.jpg",
+      "full": "assets/aigc/full/muses-kiss-04.jpg",
+      "w": 1800,
+      "h": 1005,
+      "featured": false
+    },
+    {
+      "id": "muses-kiss-05",
+      "series": "muses-kiss",
+      "seriesName": "MUSE'S KISS 缪斯的吻",
+      "title": "糖霜花卉-精油瓶梦幻",
+      "thumb": "assets/aigc/thumbs/muses-kiss-05.jpg",
+      "full": "assets/aigc/full/muses-kiss-05.jpg",
+      "w": 1800,
+      "h": 1344,
+      "featured": false
+    },
+    {
+      "id": "muses-kiss-06",
+      "series": "muses-kiss",
+      "seriesName": "MUSE'S KISS 缪斯的吻",
+      "title": "雕像之手-精油瓶献礼",
+      "thumb": "assets/aigc/thumbs/muses-kiss-06.jpg",
+      "full": "assets/aigc/full/muses-kiss-06.jpg",
+      "w": 1800,
+      "h": 1344,
+      "featured": false
+    },
+    {
+      "id": "ritz-carlton-01",
+      "series": "ritz-carlton",
+      "seriesName": "Ritz-Carlton 丽思卡尔顿",
+      "title": "Banner8-产品右侧套房场景",
+      "thumb": "assets/aigc/thumbs/ritz-carlton-01.jpg",
+      "full": "assets/aigc/full/ritz-carlton-01.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "ritz-carlton-02",
+      "series": "ritz-carlton",
+      "seriesName": "Ritz-Carlton 丽思卡尔顿",
+      "title": "丽思卡尔顿精油酒店场景图11",
+      "thumb": "assets/aigc/thumbs/ritz-carlton-02.jpg",
+      "full": "assets/aigc/full/ritz-carlton-02.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "ritz-carlton-03",
+      "series": "ritz-carlton",
+      "seriesName": "Ritz-Carlton 丽思卡尔顿",
+      "title": "丽思卡尔顿精油酒店场景图17",
+      "thumb": "assets/aigc/thumbs/ritz-carlton-03.jpg",
+      "full": "assets/aigc/full/ritz-carlton-03.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "ritz-carlton-04",
+      "series": "ritz-carlton",
+      "seriesName": "Ritz-Carlton 丽思卡尔顿",
+      "title": "丽思卡尔顿精油酒店场景图7",
+      "thumb": "assets/aigc/thumbs/ritz-carlton-04.jpg",
+      "full": "assets/aigc/full/ritz-carlton-04.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "ritz-carlton-05",
+      "series": "ritz-carlton",
+      "seriesName": "Ritz-Carlton 丽思卡尔顿",
+      "title": "私人管家服务托盘",
+      "thumb": "assets/aigc/thumbs/ritz-carlton-05.jpg",
+      "full": "assets/aigc/full/ritz-carlton-05.jpg",
+      "w": 1800,
+      "h": 1005,
+      "featured": false
+    },
+    {
+      "id": "w-hotel-01",
+      "series": "w-hotel",
+      "seriesName": "W-Hotel",
+      "title": "Exclusive Cabana Peek Shot",
+      "thumb": "assets/aigc/thumbs/w-hotel-01.jpg",
+      "full": "assets/aigc/full/w-hotel-01.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": true
+    },
+    {
+      "id": "w-hotel-02",
+      "series": "w-hotel",
+      "seriesName": "W-Hotel",
+      "title": "Organizational Vanity Drawer Shot",
+      "thumb": "assets/aigc/thumbs/w-hotel-02.jpg",
+      "full": "assets/aigc/full/w-hotel-02.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": true
+    },
+    {
+      "id": "w-hotel-03",
+      "series": "w-hotel",
+      "seriesName": "W-Hotel",
+      "title": "Reflection Pool Zen",
+      "thumb": "assets/aigc/thumbs/w-hotel-03.jpg",
+      "full": "assets/aigc/full/w-hotel-03.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": false
+    },
+    {
+      "id": "w-hotel-04",
+      "series": "w-hotel",
+      "seriesName": "W-Hotel",
+      "title": "Voyeuristic Luxury Cabana Shot",
+      "thumb": "assets/aigc/thumbs/w-hotel-04.jpg",
+      "full": "assets/aigc/full/w-hotel-04.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": false
+    },
+    {
+      "id": "w-hotel-05",
+      "series": "w-hotel",
+      "seriesName": "W-Hotel",
+      "title": "W酒店 · 泳池水波纹影",
+      "thumb": "assets/aigc/thumbs/w-hotel-05.jpg",
+      "full": "assets/aigc/full/w-hotel-05.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "w-hotel-06",
+      "series": "w-hotel",
+      "seriesName": "W-Hotel",
+      "title": "植物成分动态爆发",
+      "thumb": "assets/aigc/thumbs/w-hotel-06.jpg",
+      "full": "assets/aigc/full/w-hotel-06.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": false
+    },
+    {
+      "id": "w-hotel-07",
+      "series": "w-hotel",
+      "seriesName": "W-Hotel",
+      "title": "模特展示 · 极简黑白",
+      "thumb": "assets/aigc/thumbs/w-hotel-07.jpg",
+      "full": "assets/aigc/full/w-hotel-07.jpg",
+      "w": 1200,
+      "h": 896,
+      "featured": false
+    },
+    {
+      "id": "white-tea-01",
+      "series": "white-tea",
+      "seriesName": "White Tea 白茶",
+      "title": "柑橘果笼",
+      "thumb": "assets/aigc/thumbs/white-tea-01.jpg",
+      "full": "assets/aigc/full/white-tea-01.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "white-tea-02",
+      "series": "white-tea",
+      "seriesName": "White Tea 白茶",
+      "title": "花下乘凉",
+      "thumb": "assets/aigc/thumbs/white-tea-02.jpg",
+      "full": "assets/aigc/full/white-tea-02.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "white-tea-03",
+      "series": "white-tea",
+      "seriesName": "White Tea 白茶",
+      "title": "The Tulle Breeze",
+      "thumb": "assets/aigc/thumbs/white-tea-03.jpg",
+      "full": "assets/aigc/full/white-tea-03.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": false
+    },
+    {
+      "id": "white-tea-04",
+      "series": "white-tea",
+      "seriesName": "White Tea 白茶",
+      "title": "成分爆发",
+      "thumb": "assets/aigc/thumbs/white-tea-04.jpg",
+      "full": "assets/aigc/full/white-tea-04.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": false
+    },
+    {
+      "id": "white-tea-05",
+      "series": "white-tea",
+      "seriesName": "White Tea 白茶",
+      "title": "浴室水汽",
+      "thumb": "assets/aigc/thumbs/white-tea-05.jpg",
+      "full": "assets/aigc/full/white-tea-05.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": false
+    },
+    {
+      "id": "white-tea-06",
+      "series": "white-tea",
+      "seriesName": "White Tea 白茶",
+      "title": "白茶精油成分展示 · 玻璃试管装置",
+      "thumb": "assets/aigc/thumbs/white-tea-06.jpg",
+      "full": "assets/aigc/full/white-tea-06.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "white-tea-07",
+      "series": "white-tea",
+      "seriesName": "White Tea 白茶",
+      "title": "苔藓花园石",
+      "thumb": "assets/aigc/thumbs/white-tea-07.jpg",
+      "full": "assets/aigc/full/white-tea-07.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": false
+    },
+    {
+      "id": "white-tea-08",
+      "series": "white-tea",
+      "seriesName": "White Tea 白茶",
+      "title": "雨后清新",
+      "thumb": "assets/aigc/thumbs/white-tea-08.jpg",
+      "full": "assets/aigc/full/white-tea-08.jpg",
+      "w": 1376,
+      "h": 768,
+      "featured": false
+    },
+    {
+      "id": "blue-ocean-01",
+      "series": "blue-ocean",
+      "seriesName": "Blue Ocean 蓝色海洋",
+      "title": "Blue Ocean · Spa生活方式 · 瓶子融入场景 · 标签无光效 · 4 · 3",
+      "thumb": "assets/aigc/thumbs/blue-ocean-01.jpg",
+      "full": "assets/aigc/full/blue-ocean-01.jpg",
+      "w": 1200,
+      "h": 896,
+      "featured": true
+    },
+    {
+      "id": "blue-ocean-02",
+      "series": "blue-ocean",
+      "seriesName": "Blue Ocean 蓝色海洋",
+      "title": "Blue Ocean · UltraWide · Driftwood · Film",
+      "thumb": "assets/aigc/thumbs/blue-ocean-02.jpg",
+      "full": "assets/aigc/full/blue-ocean-02.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": true
+    },
+    {
+      "id": "blue-ocean-03",
+      "series": "blue-ocean",
+      "seriesName": "Blue Ocean 蓝色海洋",
+      "title": "Blue Ocean · 冰爽飞溅 · 倾斜瓶子 · 高速摄影 · 21 · 9",
+      "thumb": "assets/aigc/thumbs/blue-ocean-03.jpg",
+      "full": "assets/aigc/full/blue-ocean-03.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": false
+    },
+    {
+      "id": "blue-ocean-04",
+      "series": "blue-ocean",
+      "seriesName": "Blue Ocean 蓝色海洋",
+      "title": "Blue Ocean · 破浪内部 · 水花泡沫 · 21 · 9 · 标签无光影",
+      "thumb": "assets/aigc/thumbs/blue-ocean-04.jpg",
+      "full": "assets/aigc/full/blue-ocean-04.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": false
+    },
+    {
+      "id": "blue-ocean-05",
+      "series": "blue-ocean",
+      "seriesName": "Blue Ocean 蓝色海洋",
+      "title": "IMAX胶片质感 · 完整尺寸10",
+      "thumb": "assets/aigc/thumbs/blue-ocean-05.jpg",
+      "full": "assets/aigc/full/blue-ocean-05.jpg",
+      "w": 1200,
+      "h": 896,
+      "featured": false
+    },
+    {
+      "id": "blue-ocean-06",
+      "series": "blue-ocean",
+      "seriesName": "Blue Ocean 蓝色海洋",
+      "title": "IMAX胶片质感 · 完整尺寸35",
+      "thumb": "assets/aigc/thumbs/blue-ocean-06.jpg",
+      "full": "assets/aigc/full/blue-ocean-06.jpg",
+      "w": 1200,
+      "h": 896,
+      "featured": false
+    },
+    {
+      "id": "hilton-01",
+      "series": "hilton",
+      "seriesName": "Hilton 3 希尔顿 3 号",
+      "title": "冰镇凝露",
+      "thumb": "assets/aigc/thumbs/hilton-01.jpg",
+      "full": "assets/aigc/full/hilton-01.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "hilton-02",
+      "series": "hilton",
+      "seriesName": "Hilton 3 希尔顿 3 号",
+      "title": "水下丝绸",
+      "thumb": "assets/aigc/thumbs/hilton-02.jpg",
+      "full": "assets/aigc/full/hilton-02.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "hilton-03",
+      "series": "hilton",
+      "seriesName": "Hilton 3 希尔顿 3 号",
+      "title": "喷泉边缘",
+      "thumb": "assets/aigc/thumbs/hilton-03.jpg",
+      "full": "assets/aigc/full/hilton-03.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "hilton-04",
+      "series": "hilton",
+      "seriesName": "Hilton 3 希尔顿 3 号",
+      "title": "Hotel Key Card 房卡与欢迎礼",
+      "thumb": "assets/aigc/thumbs/hilton-04.jpg",
+      "full": "assets/aigc/full/hilton-04.jpg",
+      "w": 1800,
+      "h": 1005,
+      "featured": false
+    },
+    {
+      "id": "hilton-05",
+      "series": "hilton",
+      "seriesName": "Hilton 3 希尔顿 3 号",
+      "title": "Scene1 · RooftopPoolView",
+      "thumb": "assets/aigc/thumbs/hilton-05.jpg",
+      "full": "assets/aigc/full/hilton-05.jpg",
+      "w": 1584,
+      "h": 672,
+      "featured": false
+    },
+    {
+      "id": "hilton-06",
+      "series": "hilton",
+      "seriesName": "Hilton 3 希尔顿 3 号",
+      "title": "火山岩尖顶 1",
+      "thumb": "assets/aigc/thumbs/hilton-06.jpg",
+      "full": "assets/aigc/full/hilton-06.jpg",
+      "w": 928,
+      "h": 1152,
+      "featured": false
+    },
+    {
+      "id": "my-way-01",
+      "series": "my-way",
+      "seriesName": "My Way",
+      "title": "双瓶大理石自然背景",
+      "thumb": "assets/aigc/thumbs/my-way-01.jpg",
+      "full": "assets/aigc/full/my-way-01.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "my-way-02",
+      "series": "my-way",
+      "seriesName": "My Way",
+      "title": "电影级精油瓶广角镜头",
+      "thumb": "assets/aigc/thumbs/my-way-02.jpg",
+      "full": "assets/aigc/full/my-way-02.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": true
+    },
+    {
+      "id": "my-way-03",
+      "series": "my-way",
+      "seriesName": "My Way",
+      "title": "精油瓶叙事01-晨光初醒",
+      "thumb": "assets/aigc/thumbs/my-way-03.jpg",
+      "full": "assets/aigc/full/my-way-03.jpg",
+      "w": 1800,
+      "h": 764,
+      "featured": false
+    },
+    {
+      "id": "my-way-04",
+      "series": "my-way",
+      "seriesName": "My Way",
+      "title": "精油瓶女性手持优雅特写",
+      "thumb": "assets/aigc/thumbs/my-way-04.jpg",
+      "full": "assets/aigc/full/my-way-04.jpg",
+      "w": 1800,
+      "h": 1344,
+      "featured": false
+    },
+    {
+      "id": "my-way-05",
+      "series": "my-way",
+      "seriesName": "My Way",
+      "title": "精油瓶超现实悬浮花瓣星系",
+      "thumb": "assets/aigc/thumbs/my-way-05.jpg",
+      "full": "assets/aigc/full/my-way-05.jpg",
+      "w": 1800,
+      "h": 1344,
+      "featured": false
+    },
+    {
+      "id": "rainy-forest-01",
+      "series": "rainy-forest",
+      "seriesName": "RainyForest 雨后丛林",
+      "title": "Roxy金色湿发清晰标签精油瓶浴室晨光人像v5",
+      "thumb": "assets/aigc/thumbs/rainy-forest-01.jpg",
+      "full": "assets/aigc/full/rainy-forest-01.jpg",
+      "w": 1200,
+      "h": 896,
+      "featured": true
+    },
+    {
+      "id": "rainy-forest-02",
+      "series": "rainy-forest",
+      "seriesName": "RainyForest 雨后丛林",
+      "title": "古树苔藓地衣精油瓶雨水质感有机混乱",
+      "thumb": "assets/aigc/thumbs/rainy-forest-02.jpg",
+      "full": "assets/aigc/full/rainy-forest-02.jpg",
+      "w": 1200,
+      "h": 896,
+      "featured": true
+    },
+    {
+      "id": "rainy-forest-03",
+      "series": "rainy-forest",
+      "seriesName": "RainyForest 雨后丛林",
+      "title": "细雨高对比度平面茉莉花板岩精油瓶-参考瓶身",
+      "thumb": "assets/aigc/thumbs/rainy-forest-03.jpg",
+      "full": "assets/aigc/full/rainy-forest-03.jpg",
+      "w": 1800,
+      "h": 1344,
+      "featured": false
+    }
+  ],
+  "aplusWorks": [
+    {
+      "id": "apex-about",
+      "brand": "ApexScent",
+      "title": "品牌旗舰店 · 关于我们",
+      "desc": "品牌故事与研发实力视觉叙事，建立海外消费者对高客单智能香氛设备的信任。",
+      "thumb": "assets/aplus/thumbs/apex-about.jpg",
+      "full": "assets/aplus/full/apex-about.jpg",
+      "w": 1280,
+      "h": 1946,
+      "isLong": true
+    },
+    {
+      "id": "apex-machines",
+      "brand": "ApexScent",
+      "title": "品牌旗舰店 · 全系机器总览",
+      "desc": "全系列智能扩香设备对比矩阵，清晰引导不同空间面积选型。",
+      "thumb": "assets/aplus/thumbs/apex-machines.jpg",
+      "full": "assets/aplus/full/apex-machines.jpg",
+      "w": 1280,
+      "h": 3340,
+      "isLong": true
+    },
+    {
+      "id": "apex-a6-mini",
+      "brand": "ApexScent",
+      "title": "A6 Mini 白色款 · A+ 详情页",
+      "desc": "极简家居白色扩香机详情页，结合生活场景图与二流体雾化核心卖点拆解。",
+      "thumb": "assets/aplus/thumbs/apex-a6-mini.jpg",
+      "full": "assets/aplus/full/apex-a6-mini.jpg",
+      "w": 1280,
+      "h": 3148,
+      "isLong": true
+    },
+    {
+      "id": "apex-a6-plus",
+      "brand": "ApexScent",
+      "title": "A6 Plus 黑色款 · A+ 详情页",
+      "desc": "深邃黑金属机身与大空间覆盖能力视觉化呈现，服务商业与客厅场景。",
+      "thumb": "assets/aplus/thumbs/apex-a6-plus.jpg",
+      "full": "assets/aplus/full/apex-a6-plus.jpg",
+      "w": 1280,
+      "h": 3148,
+      "isLong": true
+    },
+    {
+      "id": "apex-a8-pro",
+      "brand": "ApexScent",
+      "title": "A8 Pro 电镀旗舰 · A+ 详情页",
+      "desc": "高客单价旗舰款视觉定调，突出工业级精工质感与智能 App 操控逻辑。",
+      "thumb": "assets/aplus/thumbs/apex-a8-pro.jpg",
+      "full": "assets/aplus/full/apex-a8-pro.jpg",
+      "w": 1280,
+      "h": 3148,
+      "isLong": true
+    },
+    {
+      "id": "apex-15ml-set",
+      "brand": "ApexScent",
+      "title": "15ml 五支装礼盒 · A+ 详情页",
+      "desc": "多香型礼盒套装页面，利用情绪色卡与香调金字塔提升加购转化。",
+      "thumb": "assets/aplus/thumbs/apex-15ml-set.jpg",
+      "full": "assets/aplus/full/apex-15ml-set.jpg",
+      "w": 1280,
+      "h": 3148,
+      "isLong": true
+    },
+    {
+      "id": "as-ritz",
+      "brand": "Aromasoul",
+      "title": "丽思卡尔顿 250ml · A+ 详情页",
+      "desc": "AIGC 酒店奢华场景大图直出结合标准亚马逊 A+ 模块排版，极大压缩拍摄成本。",
+      "thumb": "assets/aplus/thumbs/as-ritz.jpg",
+      "full": "assets/aplus/full/as-ritz.jpg",
+      "w": 1280,
+      "h": 3148,
+      "isLong": true
+    },
+    {
+      "id": "as-whotel",
+      "brand": "Aromasoul",
+      "title": "W 酒店 120ml · A+ 详情页",
+      "desc": "融合泳池水波与潮流美学视觉，塑造年轻先锋的奢华酒店香氛体验。",
+      "thumb": "assets/aplus/thumbs/as-whotel.jpg",
+      "full": "assets/aplus/full/as-whotel.jpg",
+      "w": 1280,
+      "h": 3148,
+      "isLong": true
+    },
+    {
+      "id": "as-myway",
+      "brand": "Aromasoul",
+      "title": "My Way 升级版 · A+ 详情页",
+      "desc": "以超现实花瓣星系与清晨光影构建情感共鸣，打造爆款单品详情结构。",
+      "thumb": "assets/aplus/thumbs/as-myway.jpg",
+      "full": "assets/aplus/full/as-myway.jpg",
+      "w": 1280,
+      "h": 3148,
+      "isLong": true
+    },
+    {
+      "id": "as-santal",
+      "brand": "Aromasoul",
+      "title": "Santal 120ml · A+ 详情页",
+      "desc": "木质檀香基调排版，克制留白搭配沉稳暖棕色系。",
+      "thumb": "assets/aplus/thumbs/as-santal.jpg",
+      "full": "assets/aplus/full/as-santal.jpg",
+      "w": 1280,
+      "h": 3148,
+      "isLong": true
+    },
+    {
+      "id": "as-whitetea",
+      "brand": "Aromasoul",
+      "title": "白茶经典版 120ml · A+ 详情页",
+      "desc": "清新治愈系视觉体系，通过植物原料与水汽画面强化纯天然调性。",
+      "thumb": "assets/aplus/thumbs/as-whitetea.jpg",
+      "full": "assets/aplus/full/as-whitetea.jpg",
+      "w": 1280,
+      "h": 3148,
+      "isLong": true
+    },
+    {
+      "id": "as-sandalwood",
+      "brand": "Aromasoul",
+      "title": "檀香逃离 120ml · A+ 详情页",
+      "desc": "故事感场景串联，从视觉锚点引导用户沉浸阅读完整个页面。",
+      "thumb": "assets/aplus/thumbs/as-sandalwood.jpg",
+      "full": "assets/aplus/full/as-sandalwood.jpg",
+      "w": 1280,
+      "h": 3148,
+      "isLong": true
+    }
+  ],
+  "retouchWorks": [
+    {
+      "id": "retouch-01",
+      "title": "Blue Ocean · 店铺精修主图 A",
+      "thumb": "assets/aplus/retouch/thumbs/retouch-01.jpg",
+      "full": "assets/aplus/retouch/full/retouch-01.jpg",
+      "w": 1600,
+      "h": 1600
+    },
+    {
+      "id": "retouch-02",
+      "title": "Blue Ocean · 店铺精修主图 B",
+      "thumb": "assets/aplus/retouch/thumbs/retouch-02.jpg",
+      "full": "assets/aplus/retouch/full/retouch-02.jpg",
+      "w": 1600,
+      "h": 1600
+    },
+    {
+      "id": "retouch-03",
+      "title": "MUSE'S KISS · 时尚精修主图",
+      "thumb": "assets/aplus/retouch/thumbs/retouch-03.jpg",
+      "full": "assets/aplus/retouch/full/retouch-03.jpg",
+      "w": 1600,
+      "h": 1600
+    },
+    {
+      "id": "retouch-04",
+      "title": "MY WAY · 电商视觉精修 A",
+      "thumb": "assets/aplus/retouch/thumbs/retouch-04.jpg",
+      "full": "assets/aplus/retouch/full/retouch-04.jpg",
+      "w": 1600,
+      "h": 1600
+    },
+    {
+      "id": "retouch-05",
+      "title": "MY WAY · 电商视觉精修 B",
+      "thumb": "assets/aplus/retouch/thumbs/retouch-05.jpg",
+      "full": "assets/aplus/retouch/full/retouch-05.jpg",
+      "w": 1600,
+      "h": 1600
+    },
+    {
+      "id": "retouch-06",
+      "title": "RainyForest · 雨林氛围精修",
+      "thumb": "assets/aplus/retouch/thumbs/retouch-06.jpg",
+      "full": "assets/aplus/retouch/full/retouch-06.jpg",
+      "w": 1600,
+      "h": 1600
+    },
+    {
+      "id": "retouch-07",
+      "title": "Hotel Collection · 酒店系列主图",
+      "thumb": "assets/aplus/retouch/thumbs/retouch-07.jpg",
+      "full": "assets/aplus/retouch/full/retouch-07.jpg",
+      "w": 1600,
+      "h": 1600
+    },
+    {
+      "id": "retouch-08",
+      "title": "Sentiment · 香氛套组精修",
+      "thumb": "assets/aplus/retouch/thumbs/retouch-08.jpg",
+      "full": "assets/aplus/retouch/full/retouch-08.jpg",
+      "w": 1600,
+      "h": 656
+    }
+  ],
+  "photography": [
+    {
+      "id": "photo-01",
+      "title": "商业静物棚拍 · IR7A6888",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-01.jpg",
+      "full": "assets/photography/full/photo-01.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "photo-02",
+      "title": "商业静物棚拍 · IR7A6890",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-02.jpg",
+      "full": "assets/photography/full/photo-02.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "photo-03",
+      "title": "商业静物棚拍 · IR7A6900",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-03.jpg",
+      "full": "assets/photography/full/photo-03.jpg",
+      "w": 1600,
+      "h": 2429
+    },
+    {
+      "id": "photo-04",
+      "title": "商业静物棚拍 · IR7A6902",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-04.jpg",
+      "full": "assets/photography/full/photo-04.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "photo-05",
+      "title": "商业静物棚拍 · IR7A6909",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-05.jpg",
+      "full": "assets/photography/full/photo-05.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "photo-06",
+      "title": "商业静物棚拍 · IR7A6911",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-06.jpg",
+      "full": "assets/photography/full/photo-06.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "photo-07",
+      "title": "商业静物棚拍 · IR7A6916",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-07.jpg",
+      "full": "assets/photography/full/photo-07.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "photo-08",
+      "title": "商业静物棚拍 · IR7A6923",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-08.jpg",
+      "full": "assets/photography/full/photo-08.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "photo-09",
+      "title": "商业静物棚拍 · IR7A6935",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-09.jpg",
+      "full": "assets/photography/full/photo-09.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "photo-10",
+      "title": "商业静物棚拍 · IR7A6948",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-10.jpg",
+      "full": "assets/photography/full/photo-10.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "photo-11",
+      "title": "商业静物棚拍 · IR7A6950",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-11.jpg",
+      "full": "assets/photography/full/photo-11.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "photo-12",
+      "title": "商业静物棚拍 · IR7A6955",
+      "tag": "产品实拍",
+      "thumb": "assets/photography/thumbs/photo-12.jpg",
+      "full": "assets/photography/full/photo-12.jpg",
+      "w": 1600,
+      "h": 2400
+    },
+    {
+      "id": "machine-01",
+      "title": "香薰设备商业精修 · 主视觉",
+      "tag": "商业精修",
+      "thumb": "assets/photography/thumbs/machine-01.jpg",
+      "full": "assets/photography/full/machine-01.jpg",
+      "w": 1600,
+      "h": 1600
+    },
+    {
+      "id": "machine-02",
+      "title": "极简机身去背景精修 · 白色光影",
+      "tag": "商业精修",
+      "thumb": "assets/photography/thumbs/machine-02.jpg",
+      "full": "assets/photography/full/machine-02.jpg",
+      "w": 1600,
+      "h": 2002
+    },
+    {
+      "id": "machine-03",
+      "title": "多型号产品矩阵合成图",
+      "tag": "商业精修",
+      "thumb": "assets/photography/thumbs/machine-03.jpg",
+      "full": "assets/photography/full/machine-03.jpg",
+      "w": 1600,
+      "h": 1600
+    },
+    {
+      "id": "machine-04",
+      "title": "银色金属质感与遥控器精修",
+      "tag": "商业精修",
+      "thumb": "assets/photography/thumbs/machine-04.jpg",
+      "full": "assets/photography/full/machine-04.jpg",
+      "w": 1600,
+      "h": 2000
+    }
+  ],
+  "stats": {
+    "fileCount": 259,
+    "totalMB": 80.36,
+    "maxFile": "assets/videos/vid-talking-06.mp4",
+    "maxFileMB": 3.32
+  }
+}
