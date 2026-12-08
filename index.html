@@ -3,141 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>陈耀隆 Aaron Chen · 个人简历与 AIGC 作品集</title>
-  <meta name="description" content="陈耀隆（Aaron Chen）个人简历与 AIGC 视觉作品集：AIGC 视频、商业香氛视觉大片、亚马逊 A+ 与跨境内容运营。" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/print.css" media="print" />
+  <title>陈耀隆 Aaron Chen · 跨境电商运营 · 视觉交付</title>
+  <meta name="description" content="陈耀隆（Aaron Chen）跨境电商运营与视觉交付：短片、商业视觉、A+ 与棚拍，以及个人履历。邮箱 chaooolong@gmail.com，微信 吸猫贼。" />
+  <meta name="theme-color" content="#e7edf2" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a2332'/%3E%3Crect x='6' y='14' width='20' height='4' rx='1' fill='%23d4532b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css?v=20261208" />
+  <link rel="stylesheet" href="css/print.css?v=20261208" media="print" />
 </head>
-<body>
-  <!-- 单行极简吸顶导航 + 顶部阅读进度条 -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-mark">
-        <span class="brand-cn">陈耀隆</span>
-        <span class="brand-en">AARON CHEN</span>
-      </a>
+<body data-page="home">
+  <a class="skip" href="#videos">跳到正文</a>
+  <noscript>
+    <p class="noscript">脚本未开启时仍可联系：<a href="mailto:chaooolong@gmail.com">chaooolong@gmail.com</a>，微信 吸猫贼。视觉档案见 <a href="gallery.html">gallery.html</a>。</p>
+  </noscript>
 
-      <nav class="nav-links" aria-label="主导航">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">陈耀隆</a>
+      <nav class="nav" aria-label="章节">
         <a href="#videos" class="nav-link" data-section="videos">动态影像</a>
-        <a href="#aigc" class="nav-link" data-section="aigc">视觉画廊</a>
+        <a href="#visual" class="nav-link" data-section="visual">视觉画廊</a>
         <a href="#commercial" class="nav-link" data-section="commercial">商业落地</a>
         <a href="#resume" class="nav-link" data-section="resume">个人履历</a>
       </nav>
-
-      <div class="header-actions">
-        <button type="button" class="btn btn-accent" id="openQrBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <div class="top-actions">
+        <button type="button" class="btn btn-accent" data-open-qr>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
             <rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/>
           </svg>
-          <span>扫码名片</span>
+          <span>扫码</span>
         </button>
-        <button type="button" class="btn btn-dark" id="printResumeBtn" title="导出标准 A4 PDF 简历">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-            <rect x="6" y="14" width="12" height="8"/>
-          </svg>
-          <span class="btn-text-hide-sm">PDF 简历</span>
-        </button>
+        <button type="button" class="btn btn-ink desk-only" data-print>PDF</button>
       </div>
     </div>
-    <div class="scroll-progress-track" aria-hidden="true">
-      <div class="scroll-progress-bar" id="scrollProgress"></div>
-    </div>
+    <div class="progress" aria-hidden="true"><span id="scrollProgress"></span></div>
   </header>
 
   <main id="top">
-    <!-- Hero 首屏：唯一个人形象照展示位置 -->
-    <section class="hero">
-      <div class="container hero-grid" id="heroContent"></div>
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="container">
+        <div class="hero-card" id="heroContent"></div>
+      </div>
     </section>
 
-    <!-- 01 · 动态影像 -->
-    <section class="gallery-section" id="videos">
+    <section class="block" id="videos" aria-labelledby="videos-title">
       <div class="container">
-        <div class="section-header reveal-head">
-          <h2 class="section-cn"><span class="section-num">01</span> 动态影像</h2>
-          <div class="section-rule"></div>
-          <span class="section-en">MOTION &amp; AIGC VIDEO</span>
-        </div>
-        <p class="section-intro reveal">
-          精选 8 支代表作，涵盖海外 AI 达人口播、品牌剧情短片、外模摆拍及实拍快剪。手机端可左右滑动浏览，点击全屏有声播放。
-        </p>
-
-        <div class="filter-bar reveal">
-          <div class="filter-pills" id="videoFilters"></div>
-        </div>
-
-        <div class="carousel-wrap" id="videoCarouselWrap">
-          <div class="video-grid" id="videoGrid"></div>
-          <div class="carousel-status" id="videoCarouselStatus">
-            <div class="carousel-track"><div class="carousel-fill" id="videoCarouselFill"></div></div>
-            <span class="carousel-counter" id="videoCarouselCounter">01 / 08</span>
+        <header class="sec-head reveal">
+          <span class="sec-idx">01</span>
+          <div>
+            <h2 id="videos-title">动态影像</h2>
+            <p>八支短片，覆盖剧情、口播、摆拍和实拍快剪，服务店铺和社媒。左右滑动，点开播放。</p>
           </div>
+        </header>
+        <div class="pills reveal" id="videoFilters" role="group" aria-label="按类型筛选短片"></div>
+        <div class="scroller reel-row" id="videoGrid"></div>
+        <div class="scroller-status reel-status" id="videoCarouselStatus">
+          <div class="scroller-track"><div class="scroller-fill" id="videoCarouselFill"></div></div>
+          <span id="videoCarouselCounter">01 / 08</span>
         </div>
       </div>
     </section>
 
-    <!-- 02 · 视觉画廊 -->
-    <section class="gallery-section" id="aigc">
+    <section class="block" id="visual" aria-labelledby="visual-title">
       <div class="container">
-        <div class="section-header reveal-head">
-          <h2 class="section-cn"><span class="section-num">02</span> 视觉画廊</h2>
-          <div class="section-rule"></div>
-          <span class="section-en">AIGC VISUAL ARCHIVE</span>
-        </div>
-        <p class="section-intro reveal">
-          从 70+ 商业资产中严选 12 张封面级 AIGC 视觉大片，按「电影叙事 / 奢华酒店 / 自然意境」三大方向策展，完整保留 21:9 电影宽幅与原生构图。
-        </p>
-
-        <div class="filter-bar reveal">
-          <div class="filter-pills" id="aigcFilters"></div>
-        </div>
-
-        <div class="series-banner reveal" id="seriesBanner"></div>
-        <div class="masonry-gallery" id="aigcGallery"></div>
+        <header class="sec-head reveal">
+          <span class="sec-idx">02</span>
+          <div>
+            <h2 id="visual-title">视觉画廊</h2>
+            <p>首页只留几张封面。完整商业视觉档案在下一页，可按系列筛选、点开看大图。</p>
+          </div>
+        </header>
+        <div class="teaser" id="galleryTeaser"></div>
       </div>
     </section>
 
-    <!-- 03 · 商业落地（A+ 长页 + 棚拍精修） -->
-    <section class="gallery-section" id="commercial">
+    <section class="block" id="commercial" aria-labelledby="commercial-title">
       <div class="container">
-        <div class="section-header reveal-head">
-          <h2 class="section-cn"><span class="section-num">03</span> 商业落地</h2>
-          <div class="section-rule"></div>
-          <span class="section-en">COMMERCE &amp; STUDIO</span>
-        </div>
-        <p class="section-intro reveal">
-          将 AIGC 场景与商业摄影结合，直接落地亚马逊品牌旗舰店、A+ 高转化详情页及实景棚拍精修。
-        </p>
-
-        <div class="filter-bar reveal">
-          <div class="filter-pills" id="ecomTabs">
-            <button type="button" class="pill is-active" data-ecom-tab="aplus">
-              A+ 品牌长页 <span class="pill-count">6</span>
-            </button>
-            <button type="button" class="pill" data-ecom-tab="photo">
-              棚拍与精修 <span class="pill-count">6</span>
-            </button>
+        <header class="sec-head reveal">
+          <span class="sec-idx">03</span>
+          <div>
+            <h2 id="commercial-title">商业落地</h2>
+            <p>A+ 详情长页和棚拍精修，直接服务店铺。点开看完整页面。</p>
           </div>
-        </div>
-
+        </header>
+        <div class="segment reveal" id="ecomTabs" role="tablist" aria-label="商业落地分类"></div>
         <div id="commercialWrap"></div>
       </div>
     </section>
 
-    <!-- 04 · 个人履历（屏幕版极简无重复头像，打印版自动附头像） -->
-    <section class="gallery-section" id="resume">
+    <section class="block" id="resume" aria-labelledby="resume-title">
       <div class="container">
-        <div class="section-header reveal-head">
-          <h2 class="section-cn"><span class="section-num">04</span> 个人履历</h2>
-          <div class="section-rule"></div>
-          <span class="section-en">CURRICULUM VITAE</span>
-        </div>
-        <p class="section-intro reveal">
-          支持一键拨号与复制联系方式；点击右上角可生成专属扫码名片或导出标准 A4 黑白 PDF 简历。
-        </p>
-
+        <header class="sec-head reveal">
+          <span class="sec-idx">04</span>
+          <div>
+            <h2 id="resume-title">个人履历</h2>
+            <p>经历、技能和联系方式。可扫码分享，或导出 A4。</p>
+          </div>
+        </header>
         <article class="resume-paper reveal" id="resumePaper"></article>
       </div>
     </section>
@@ -145,88 +107,84 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 陈耀隆 Aaron Chen · 盐光视觉</div>
-      <div>极简白底美术馆风 · 个人简历与 AIGC 作品集</div>
+      <p>© 2026 陈耀隆 · Aaron Chen</p>
+      <p>跨境电商运营 · 视觉交付</p>
     </div>
   </footer>
 
-  <!-- 手机端底部悬浮毛玻璃胶囊 Dock -->
-  <nav class="mobile-dock" aria-label="快捷切换">
-    <a href="#videos" class="dock-item nav-link" data-section="videos">影像</a>
-    <a href="#aigc" class="dock-item nav-link" data-section="aigc">视觉</a>
-    <a href="#commercial" class="dock-item nav-link" data-section="commercial">落地</a>
-    <a href="#resume" class="dock-item nav-link" data-section="resume">简历</a>
+  <nav class="dock" aria-label="快捷切换">
+    <a href="#videos" class="nav-link" data-section="videos">影像</a>
+    <a href="#visual" class="nav-link" data-section="visual" aria-label="视觉画廊入口">视觉</a>
+    <a href="#commercial" class="nav-link" data-section="commercial">落地</a>
+    <a href="#resume" class="nav-link" data-section="resume">履历</a>
   </nav>
 
-  <!-- 视频影院灯箱 -->
-  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="视频播放弹窗">
+  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalVideoTitle">
     <button type="button" class="modal-close" id="closeVideoModal" aria-label="关闭">&times;</button>
-    <div class="video-modal-panel">
-      <div class="video-player-box">
-        <video id="modalVideoPlayer" controls playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5"></video>
+    <div class="video-sheet">
+      <div class="video-frame">
+        <video id="modalVideoPlayer" controls playsinline webkit-playsinline></video>
       </div>
-      <div class="modal-side-info">
-        <span class="video-badge" id="modalVideoBadge"></span>
+      <div class="video-copy">
+        <p class="eyebrow" id="modalVideoBadge"></p>
         <h3 id="modalVideoTitle"></h3>
         <p id="modalVideoNote"></p>
-        <div class="modal-nav-row">
-          <button type="button" class="modal-btn" id="prevVideoBtn">← 上一支</button>
-          <button type="button" class="modal-btn" id="nextVideoBtn">下一支 →</button>
+        <div class="modal-nav">
+          <button type="button" class="btn btn-ghost" id="prevVideoBtn">上一支</button>
+          <button type="button" class="btn btn-ghost" id="nextVideoBtn">下一支</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 图片 / A+ 长图灯箱 -->
-  <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="高清作品浏览弹窗">
-    <button type="button" class="modal-close" id="closeImageModal" aria-label="关闭">&times;</button>
-    <div class="image-modal-panel">
-      <div class="image-modal-bar">
-        <div>
-          <span class="image-modal-title" id="modalImageTitle"></span>
-          <span class="image-modal-sub" id="modalImageSub"></span>
+  <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="modalImageTitle">
+    <div class="image-sheet">
+      <div class="image-bar">
+        <div class="image-bar-copy">
+          <p class="image-title" id="modalImageTitle"></p>
+          <p class="image-sub" id="modalImageSub"></p>
         </div>
-        <div class="modal-nav-row">
-          <button type="button" class="modal-btn" id="zoomImageBtn">1:1 放大</button>
-          <button type="button" class="modal-btn" id="prevImageBtn">← 上一张</button>
-          <button type="button" class="modal-btn" id="nextImageBtn">下一张 →</button>
+        <div class="image-bar-actions">
+          <button type="button" class="btn btn-ghost" id="zoomImageBtn">1:1</button>
+          <button type="button" class="modal-close modal-close-inline" id="closeImageModal" aria-label="关闭">&times;</button>
         </div>
       </div>
-      <div class="image-modal-stage" id="imageModalStage">
-        <img id="modalImageEl" src="" alt="" />
+      <div class="image-stage" id="imageModalStage">
+        <button type="button" class="edge-nav edge-prev" id="prevImageBtn" aria-label="上一张">‹</button>
+        <img id="modalImageEl" alt="" />
+        <button type="button" class="edge-nav edge-next" id="nextImageBtn" aria-label="下一张">›</button>
       </div>
     </div>
   </div>
 
-  <!-- 专属二维码名片弹窗 -->
-  <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-label="专属二维码生成">
+  <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
     <button type="button" class="modal-close" id="closeQrModal" aria-label="关闭">&times;</button>
-    <div class="qr-modal-panel">
-      <h3>个人作品集二维码名片</h3>
-      <p class="qr-modal-desc">
-        部署成公网链接后，填在下方即可生成永久可扫的专属二维码，直接下载高清 PNG 贴在简历上。
-      </p>
-      <div class="qr-card-preview">
+    <div class="qr-sheet">
+      <h3 id="qrTitle">扫码名片</h3>
+      <p class="qr-lead">二维码使用当前页面地址。部署到公网后，扫码即可打开这份作品集。</p>
+      <div class="qr-card">
         <canvas id="qrModalCanvas"></canvas>
-        <div class="qr-card-name">陈耀隆 · Aaron Chen</div>
-        <div class="qr-card-sub">内容运营 · 视频运营 · AIGC 视觉作品集</div>
+        <p class="qr-name">陈耀隆 · Aaron Chen</p>
+        <p class="qr-role">跨境电商运营 · 视觉交付</p>
+        <p class="qr-contact">微信 吸猫贼 · chaooolong@gmail.com</p>
       </div>
-      <div class="qr-input-group">
-        <input type="url" class="qr-input" id="qrUrlInput" placeholder="输入线上网址，如 https://aaronchen.edgeone.app" />
-        <button type="button" class="btn" id="qrRegenBtn">刷新</button>
+      <div class="qr-row">
+        <input type="url" class="qr-input" id="qrUrlInput" placeholder="当前网址会自动填入，也可改成正式域名" />
+        <button type="button" class="btn btn-ink" id="qrRegenBtn">刷新</button>
       </div>
-      <div class="hero-cta-row" style="justify-content: space-between;">
-        <button type="button" class="btn btn-dark" id="downloadQrPngBtn" style="flex:1;">下载高清二维码名片 (PNG)</button>
+      <div class="qr-actions">
+        <button type="button" class="btn btn-accent" id="downloadQrPngBtn">下载 PNG</button>
         <button type="button" class="btn" id="copyQrUrlBtn">复制链接</button>
       </div>
-      <div class="qr-tips" id="qrLocalTip"></div>
+      <p class="qr-tip" id="qrLocalTip"></p>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/portfolio-data.js"></script>
-  <script src="js/qrcode.js"></script>
-  <script src="js/app.js"></script>
+  <script src="data/portfolio-data.js?v=20261208"></script>
+  <script src="data/gallery-archive.js?v=20261208"></script>
+  <script src="js/qrcode.js?v=20261208"></script>
+  <script src="js/app.js?v=20261208"></script>
 </body>
 </html>

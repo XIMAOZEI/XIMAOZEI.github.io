@@ -427,44 +427,39 @@
     card.height = 900;
     const ctx = card.getContext('2d');
 
-    // 美术馆暖纸白底
-    ctx.fillStyle = '#FAF9F6';
+    ctx.fillStyle = '#F4F7F9';
     ctx.fillRect(0, 0, card.width, card.height);
 
-    // 极细外框
-    ctx.strokeStyle = '#E5E2DC';
+    ctx.strokeStyle = '#D5DEE6';
     ctx.lineWidth = 2;
     ctx.strokeRect(28, 28, card.width - 56, card.height - 56);
 
-    // 顶部标头
-    ctx.fillStyle = '#8F8D87';
-    ctx.font = '500 18px "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#6B7788';
+    ctx.font = '600 18px "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('PORTFOLIO & RESUME · SCAN TO VIEW', card.width / 2, 92);
+    ctx.fillText('扫码打开线上作品集', card.width / 2, 92);
 
-    // 白色二维码底框
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(120, 128, 480, 480);
-    ctx.strokeStyle = '#E5E2DC';
+    ctx.strokeStyle = '#D5DEE6';
     ctx.strokeRect(120, 128, 480, 480);
 
     const qrCanvas = document.createElement('canvas');
-    drawToCanvas(qrCanvas, text, { size: 420, quiet: 3, fg: '#141413', bg: '#FFFFFF' });
+    drawToCanvas(qrCanvas, text, { size: 420, quiet: 3, fg: '#1A2332', bg: '#FFFFFF' });
     const qrX = Math.round((card.width - qrCanvas.width) / 2);
     const qrY = Math.round(128 + (480 - qrCanvas.height) / 2);
     ctx.drawImage(qrCanvas, qrX, qrY);
 
-    // 姓名与定位
-    ctx.fillStyle = '#141413';
-    ctx.font = '600 40px "PingFang SC", sans-serif';
+    ctx.fillStyle = '#1A2332';
+    ctx.font = '700 40px "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.fillText(nameCn || '陈耀隆 · Aaron Chen', card.width / 2, 686);
 
-    ctx.fillStyle = '#9A7B4F';
-    ctx.font = '500 22px "PingFang SC", sans-serif';
-    ctx.fillText(subTitle || '内容运营 · 视频运营 · AIGC 视觉设计', card.width / 2, 734);
+    ctx.fillStyle = '#D4532B';
+    ctx.font = '600 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(subTitle || '跨境电商运营 · 视觉交付', card.width / 2, 734);
 
-    ctx.fillStyle = '#8F8D87';
-    ctx.font = '400 16px "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#6B7788';
+    ctx.font = '400 16px "PingFang SC", "Microsoft YaHei", sans-serif';
     const showUrl = text.length > 48 ? text.slice(0, 45) + '...' : text;
     ctx.fillText(showUrl, card.width / 2, 796);
 

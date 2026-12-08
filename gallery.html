@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>视觉画廊 · 陈耀隆 Aaron Chen</title>
+  <meta name="description" content="陈耀隆（Aaron Chen）商业视觉档案：按系列筛选香氛与酒店场景图，点开查看大图。跨境电商运营 · 视觉交付。" />
+  <meta name="theme-color" content="#e7edf2" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a2332'/%3E%3Crect x='6' y='14' width='20' height='4' rx='1' fill='%23d4532b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css?v=20261208" />
+</head>
+<body data-page="gallery">
+  <a class="skip" href="#galleryWall">跳到画廊</a>
+  <noscript>
+    <p class="noscript">浏览画廊需要脚本。返回 <a href="index.html">首页</a>。</p>
+  </noscript>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">陈耀隆</a>
+      <nav class="nav" aria-label="章节">
+        <a href="index.html#videos">动态影像</a>
+        <a href="gallery.html" aria-current="page">视觉画廊</a>
+        <a href="index.html#commercial">商业落地</a>
+        <a href="index.html#resume">个人履历</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="btn btn-accent" data-open-qr>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/>
+          </svg>
+          <span>扫码</span>
+        </button>
+        <a class="btn desk-only" href="index.html#resume">履历</a>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  </header>
+
+  <main>
+    <section class="block block-tight" aria-labelledby="gallery-title">
+      <div class="container">
+        <a class="back-link" href="index.html#visual">← 返回首页</a>
+        <header class="sec-head">
+          <span class="sec-idx">02</span>
+          <div>
+            <h1 id="gallery-title">视觉画廊</h1>
+            <p id="galleryIntro">商业视觉档案。按系列筛选，点开看大图。</p>
+          </div>
+        </header>
+        <div class="pills" id="galleryFilters" role="group" aria-label="按系列筛选"></div>
+        <p class="filter-status" id="galleryStatus" aria-live="polite"></p>
+      </div>
+    </section>
+    <div class="container">
+      <div class="wall" id="galleryWall"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 陈耀隆 · Aaron Chen</p>
+      <p>跨境电商运营 · 视觉交付</p>
+    </div>
+  </footer>
+
+  <nav class="dock" aria-label="快捷切换">
+    <a href="index.html#videos">影像</a>
+    <a href="gallery.html" aria-current="page">视觉</a>
+    <a href="index.html#commercial">落地</a>
+    <a href="index.html#resume">履历</a>
+  </nav>
+
+  <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="modalImageTitle">
+    <div class="image-sheet">
+      <div class="image-bar">
+        <div class="image-bar-copy">
+          <p class="image-title" id="modalImageTitle"></p>
+          <p class="image-sub" id="modalImageSub"></p>
+        </div>
+        <div class="image-bar-actions">
+          <button type="button" class="btn btn-ghost" id="zoomImageBtn">1:1</button>
+          <button type="button" class="modal-close modal-close-inline" id="closeImageModal" aria-label="关闭">&times;</button>
+        </div>
+      </div>
+      <div class="image-stage" id="imageModalStage">
+        <button type="button" class="edge-nav edge-prev" id="prevImageBtn" aria-label="上一张">‹</button>
+        <img id="modalImageEl" alt="" />
+        <button type="button" class="edge-nav edge-next" id="nextImageBtn" aria-label="下一张">›</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <button type="button" class="modal-close" id="closeQrModal" aria-label="关闭">&times;</button>
+    <div class="qr-sheet">
+      <h3 id="qrTitle">扫码名片</h3>
+      <p class="qr-lead">二维码指向作品集首页，使用当前站点地址。</p>
+      <div class="qr-card">
+        <canvas id="qrModalCanvas"></canvas>
+        <p class="qr-name">陈耀隆 · Aaron Chen</p>
+        <p class="qr-role">跨境电商运营 · 视觉交付</p>
+        <p class="qr-contact">微信 吸猫贼 · chaooolong@gmail.com</p>
+      </div>
+      <div class="qr-row">
+        <input type="url" class="qr-input" id="qrUrlInput" placeholder="当前网址会自动填入，也可改成正式域名" />
+        <button type="button" class="btn btn-ink" id="qrRegenBtn">刷新</button>
+      </div>
+      <div class="qr-actions">
+        <button type="button" class="btn btn-accent" id="downloadQrPngBtn">下载 PNG</button>
+        <button type="button" class="btn" id="copyQrUrlBtn">复制链接</button>
+      </div>
+      <p class="qr-tip" id="qrLocalTip"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/portfolio-data.js?v=20261208"></script>
+  <script src="data/gallery-archive.js?v=20261208"></script>
+  <script src="js/qrcode.js?v=20261208"></script>
+  <script src="js/app.js?v=20261208"></script>
+</body>
+</html>
