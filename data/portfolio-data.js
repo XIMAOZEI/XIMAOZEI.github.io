@@ -1,5 +1,28 @@
 /**
- * 陈耀隆（Aaron Chen）精简策展版作品集与简历配置
+ * 自己改文案，只改这个文件里引号中的文字，然后提交到 main。
+ * 步骤见仓库根目录《怎么自己改.md》。
+ *
+ * 最常改：
+ * - profile.nameCn / nameEn          姓名
+ * - profile.roleLine                 职位（首页、页脚、二维码名片一起变）
+ * - profile.summary / summaryShort   履历长简介 / 首页短简介
+ * - profile.status / city            到岗状态、城市
+ * - profile.age / educationBrief / experienceYears
+ * - profile.phone / email / wechat / wechatName
+ * - profile.portrait                 简历/打印照片，默认 assets/profile/portrait.jpg
+ * - profile.portraitHero             首页头像，默认 assets/profile/portrait-hero.jpg
+ * - profile.metrics[]                首页四个数字。value 是最终显示，num / prefix / suffix 只给动画用
+ * - profile.skills[]                 技能标题和说明
+ * - profile.experiences[]            工作经历
+ * - profile.education                教育与奖项
+ * - videos[]                         短片标题、分类、说明、视频和封面路径
+ * - site.sections                    四个栏目的导航名、标题、导语
+ * - site.videoFilters / commercialTabs  短片筛选和商业落地两个标签的名字（key 不要改）
+ * - site.resumeLabels                履历里「方向 / 技能 / 经历 / 教育」这几个小标题
+ * - site.pageTitle / pageDescription 浏览器标签和搜索摘要
+ *
+ * 换图：用同名文件覆盖 assets/ 里的文件，或把上面的路径改成新文件名。
+ * 引号、逗号、括号要成对。中文引号“”可以写在句子里，英文双引号 " 会把文件改坏、页面变空白。
  */
 window.PORTFOLIO_DATA = {
   "profile": {
@@ -10,6 +33,7 @@ window.PORTFOLIO_DATA = {
     "summary": "跨境电商运营，同时负责视觉交付。以商业摄影和视觉设计的底子，在未来香研单人接手高客单（$269）香薰设备的 TikTok Shop 与 Shopify：零广告预算下单月自然流 GMV $4000+，建联 25+ 海外腰部达人、该渠道月 GMV $6000+，社媒曝光 20w+、涨粉 80%+。AIGC 生图和混剪用来补素材、做详情页和短视频，服务运营，而不是单独的职业标题。",
     "summaryShort": "跨境电商运营，并交付店铺与内容视觉。接手高客单香薰设备的 TikTok Shop 与 Shopify，零广告预算下有记下的自然流和达人结果。",
     "status": "随时到岗",
+    "city": "深圳",
     "age": "28岁",
     "educationBrief": "专科",
     "experienceYears": "7年",
@@ -127,6 +151,69 @@ window.PORTFOLIO_DATA = {
         "2016–2017 学年年度奖学金二等奖",
         "2017 年番禺职校婚纱摄影大赛二等奖"
       ]
+    }
+  },
+  "site": {
+    "year": "2026",
+    "pageTitle": "陈耀隆 Aaron Chen · 跨境电商运营 · 视觉交付",
+    "pageDescription": "陈耀隆（Aaron Chen）跨境电商运营与视觉交付：短片、商业视觉、A+ 与棚拍，以及个人履历。邮箱 chaooolong@gmail.com，微信 吸猫贼。",
+    "galleryTitle": "视觉画廊 · 陈耀隆 Aaron Chen",
+    "galleryDescription": "陈耀隆（Aaron Chen）商业视觉档案：按系列筛选香氛与酒店场景图，点开查看大图。跨境电商运营 · 视觉交付。",
+    "qrTitle": "扫码名片",
+    "qrLead": "二维码使用当前页面地址。部署到公网后，扫码即可打开这份作品集。",
+    "qrGalleryLead": "二维码指向作品集首页，使用当前站点地址。",
+    "sections": {
+      "videos": {
+        "index": "01",
+        "nav": "动态影像",
+        "dock": "影像",
+        "title": "动态影像",
+        "intro": "八支短片，覆盖剧情、口播、摆拍和实拍快剪，服务店铺和社媒。左右滑动，点开播放。"
+      },
+      "visual": {
+        "index": "02",
+        "nav": "视觉画廊",
+        "dock": "视觉",
+        "title": "视觉画廊",
+        "intro": "首页只留几张封面。完整商业视觉档案在下一页，可按系列筛选、点开看大图。",
+        "enter": "进入画廊"
+      },
+      "commercial": {
+        "index": "03",
+        "nav": "商业落地",
+        "dock": "落地",
+        "title": "商业落地",
+        "intro": "A+ 详情长页和棚拍精修，直接服务店铺。点开看完整页面。"
+      },
+      "resume": {
+        "index": "04",
+        "nav": "个人履历",
+        "dock": "履历",
+        "title": "个人履历",
+        "intro": "经历、技能和联系方式。可扫码分享，或导出 A4。"
+      }
+    },
+    "videoFilters": [
+      { "key": "all", "label": "全部" },
+      { "key": "drama", "label": "剧情" },
+      { "key": "talking", "label": "口播" },
+      { "key": "posing", "label": "摆拍" },
+      { "key": "self", "label": "实拍" }
+    ],
+    "commercialTabs": [
+      { "key": "aplus", "label": "A+ 长页" },
+      { "key": "photo", "label": "棚拍精修" }
+    ],
+    "resumeLabels": {
+      "direction": "方向：",
+      "educationPrefix": "学历 ",
+      "experiencePrefix": "经验 ",
+      "skills": "技能",
+      "skillsEn": "Skills",
+      "experience": "经历",
+      "experienceEn": "Experience",
+      "education": "教育",
+      "educationEn": "Education"
     }
   },
   "videos": [

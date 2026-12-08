@@ -107,13 +107,14 @@
     if (!root) return;
     var p = D.profile;
     var portrait = p.portraitHero || p.portrait;
+    var kicker = p.status + (p.city ? ' · ' + p.city : '');
     root.innerHTML =
       '<div class="hero-row">' +
         '<figure class="hero-photo">' +
-          '<img src="' + esc(portrait) + '" alt="' + esc(p.nameCn) + ' 肖像" width="900" height="1200" />' +
+          '<img src="' + esc(portrait) + '" alt="' + esc(p.nameCn) + ' 肖像" width="960" height="960" />' +
         '</figure>' +
         '<div class="hero-copy">' +
-          '<p class="hero-kicker"><span class="accent-pill">' + esc(p.brandName || '视觉交付') + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(p.status) + ' · 深圳</span></p>' +
+          '<p class="hero-kicker"><span class="accent-pill">' + esc(p.brandName || '视觉交付') + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(kicker) + '</span></p>' +
           '<h1 class="hero-name" id="hero-name">' + esc(p.nameCn) + '</h1>' +
           '<p class="hero-en">' + esc(p.nameEn) + '</p>' +
           '<p class="hero-role">' + esc(p.roleLine) + '</p>' +
@@ -361,13 +362,19 @@
   }
 
   function videoCats() {
-    return [
-      { key: 'all', label: '全部', count: D.videos.length },
-      { key: 'drama', label: '剧情', count: D.videos.filter(function (v) { return v.category === 'drama'; }).length },
-      { key: 'talking', label: '口播', count: D.videos.filter(function (v) { return v.category === 'talking'; }).length },
-      { key: 'posing', label: '摆拍', count: D.videos.filter(function (v) { return v.category === 'posing'; }).length },
-      { key: 'self', label: '实拍', count: D.videos.filter(function (v) { return v.category === 'self'; }).length },
+    var defs = (D.site && D.site.videoFilters) || [
+      { key: 'all', label: '全部' },
+      { key: 'drama', label: '剧情' },
+      { key: 'talking', label: '口播' },
+      { key: 'posing', label: '摆拍' },
+      { key: 'self', label: '实拍' },
     ];
+    return defs.map(function (c) {
+      var count = c.key === 'all'
+        ? D.videos.length
+        : D.videos.filter(function (v) { return v.category === c.key; }).length;
+      return { key: c.key, label: c.label, count: count };
+    });
   }
 
   function filteredVideos() {
@@ -430,6 +437,7 @@
     (D.aigcWorks || []).forEach(function (w) { byId[w.id] = w; });
     var picks = PREVIEW_IDS.map(function (id) { return byId[id]; }).filter(Boolean);
     var total = ARCHIVE && ARCHIVE.works ? ARCHIVE.works.length : (D.aigcWorks || []).length;
+    var enter = (D.site && D.site.sections && D.site.sections.visual && D.site.sections.visual.enter) || '进入画廊';
     root.innerHTML =
       '<div class="teaser-row">' +
         picks.map(function (w) {
@@ -438,17 +446,21 @@
             '<span>' + esc(w.title) + '</span></a>';
         }).join('') +
       '</div>' +
-      '<a class="teaser-open" href="gallery.html"><span>进入画廊</span><span>全部 ' + total + ' 张 →</span></a>';
+      '<a class="teaser-open" href="gallery.html"><span>' + esc(enter) + '</span><span>全部 ' + total + ' 张 →</span></a>';
     armSkeletons(root);
   }
 
   function setupEcomTabs() {
     var wrap = document.getElementById('ecomTabs');
     if (!wrap) return;
-    var tabs = [
-      { key: 'aplus', label: 'A+ 长页', count: D.aplusWorks.length },
-      { key: 'photo', label: '棚拍精修', count: D.photography.length },
+    var spec = (D.site && D.site.commercialTabs) || [
+      { key: 'aplus', label: 'A+ 长页' },
+      { key: 'photo', label: '棚拍精修' },
     ];
+    var tabs = spec.map(function (t) {
+      var count = t.key === 'photo' ? D.photography.length : D.aplusWorks.length;
+      return { key: t.key, label: t.label, count: count };
+    });
     wrap.innerHTML = tabs.map(function (t) {
       var on = state.ecomTab === t.key;
       return '<button type="button" role="tab" aria-selected="' + on + '" class="' + (on ? 'is-active' : '') + '" data-ecom-tab="' + t.key + '">' + esc(t.label) + ' <span>' + t.count + '</span></button>';
@@ -532,15 +544,19 @@
     if (!paper) return;
     var p = D.profile;
     var wxName = p.wechatName || '吸猫贼';
+    var labels = (D.site && D.site.resumeLabels) || {};
+    function lab(key, fallback) {
+      return esc(labels[key] || fallback);
+    }
     paper.innerHTML =
       '<div class="resume-top">' +
         '<img class="print-only-avatar" src="' + esc(p.portrait) + '" alt="' + esc(p.nameCn) + '" />' +
         '<div>' +
           '<div class="resume-name-row"><h3 class="resume-name">' + esc(p.nameCn) + '</h3><span class="resume-en">' + esc(p.nameEn) + '</span></div>' +
-          '<p class="resume-target">方向：<strong>' + esc(p.roleLine) + '</strong></p>' +
+          '<p class="resume-target">' + lab('direction', '方向：') + '<strong>' + esc(p.roleLine) + '</strong></p>' +
           '<p class="resume-lead">' + esc(p.summary) + '</p>' +
           '<div class="resume-facts">' +
-            '<span>' + esc(p.status) + '</span><span>' + esc(p.age) + '</span><span>学历 ' + esc(p.educationBrief) + '</span><span>经验 ' + esc(p.experienceYears) + '</span>' +
+            '<span>' + esc(p.status) + '</span><span>' + esc(p.age) + '</span><span>' + lab('educationPrefix', '学历 ') + esc(p.educationBrief) + '</span><span>' + lab('experiencePrefix', '经验 ') + esc(p.experienceYears) + '</span>' +
           '</div>' +
           '<div class="resume-contact-actions">' +
             '<a class="contact-chip" href="tel:' + esc(p.phone) + '" data-copy="' + esc(p.phone) + '" data-copy-label="手机号"><span>' + esc(p.phone) + '</span><span class="contact-chip-hint">拨打 / 复制</span></a>' +
@@ -553,13 +569,13 @@
           '<span class="resume-qr-label">扫码打开线上作品集<br/>点击放大或下载</span>' +
         '</button>' +
       '</div>' +
-      '<div class="resume-subhead"><h3>技能</h3><span>Skills</span></div>' +
+      '<div class="resume-subhead"><h3>' + lab('skills', '技能') + '</h3><span>' + lab('skillsEn', 'Skills') + '</span></div>' +
       '<div class="skills-grid">' +
         p.skills.map(function (s) {
           return '<div class="skill-block"><h4>' + esc(s.title) + '</h4><p>' + esc(s.desc) + '</p></div>';
         }).join('') +
       '</div>' +
-      '<div class="resume-subhead"><h3>经历</h3><span>Experience</span></div>' +
+      '<div class="resume-subhead"><h3>' + lab('experience', '经历') + '</h3><span>' + lab('experienceEn', 'Experience') + '</span></div>' +
       '<div class="exp-list">' +
         p.experiences.map(function (exp, idx) {
           var highlights = exp.highlights || [];
@@ -581,7 +597,7 @@
           '</div>';
         }).join('') +
       '</div>' +
-      '<div class="resume-subhead"><h3>教育</h3><span>Education</span></div>' +
+      '<div class="resume-subhead"><h3>' + lab('education', '教育') + '</h3><span>' + lab('educationEn', 'Education') + '</span></div>' +
       '<div class="exp-card">' +
         '<div class="exp-head"><h4 class="exp-role">' + esc(p.education.major) + '</h4><span class="exp-dates">' + esc(p.education.dates) + '</span></div>' +
         '<div class="exp-company">' + esc(p.education.school) + ' · ' + esc(p.education.role) + '</div>' +
@@ -1067,9 +1083,71 @@
     }
   }
 
+  function sectionCopy(key) {
+    return (D.site && D.site.sections && D.site.sections[key]) || null;
+  }
+
+  function setText(el, text) {
+    if (el && text) el.textContent = text;
+  }
+
+  function applyOwnerCopy() {
+    var p = D.profile;
+    var site = D.site || {};
+    var desc = document.querySelector('meta[name="description"]');
+    if (page === 'gallery') {
+      if (site.galleryTitle) document.title = site.galleryTitle;
+      if (desc && site.galleryDescription) desc.setAttribute('content', site.galleryDescription);
+    } else {
+      if (site.pageTitle) document.title = site.pageTitle;
+      if (desc && site.pageDescription) desc.setAttribute('content', site.pageDescription);
+    }
+
+    document.querySelectorAll('.brand').forEach(function (el) {
+      setText(el, p.nameCn);
+    });
+
+    var foot = document.querySelectorAll('.site-footer .footer-inner p');
+    if (foot[0] && p.nameCn) {
+      foot[0].textContent = '© ' + (site.year || '2026') + ' ' + p.nameCn + (p.nameEn ? ' · ' + p.nameEn : '');
+    }
+    if (foot[1] && p.roleLine) foot[1].textContent = p.roleLine;
+
+    ['videos', 'visual', 'commercial', 'resume'].forEach(function (key) {
+      var s = sectionCopy(key);
+      if (!s) return;
+      var title = document.getElementById(key + '-title');
+      if (!title && key === 'visual') title = document.getElementById('gallery-title');
+      setText(title, s.title);
+      if (title) {
+        var head = title.closest('.sec-head');
+        if (head) setText(head.querySelector('.sec-idx'), s.index);
+        var intro = document.getElementById(key + '-intro');
+        if (intro) setText(intro, s.intro);
+      }
+      document.querySelectorAll('.nav a[data-section="' + key + '"]').forEach(function (el) {
+        setText(el, s.nav);
+      });
+      document.querySelectorAll('.dock a[data-section="' + key + '"]').forEach(function (el) {
+        setText(el, s.dock);
+      });
+    });
+
+    setText(document.getElementById('qrTitle'), site.qrTitle);
+    var lead = document.querySelector('.qr-lead');
+    if (lead) setText(lead, page === 'gallery' ? (site.qrGalleryLead || site.qrLead) : site.qrLead);
+    setText(document.querySelector('.qr-name'), p.nameCn && p.nameEn ? (p.nameCn + ' · ' + p.nameEn) : p.nameCn);
+    setText(document.querySelector('.qr-role'), p.roleLine);
+    var contact = document.querySelector('.qr-contact');
+    if (contact && (p.wechatName || p.email)) {
+      contact.textContent = '微信 ' + (p.wechatName || '') + (p.email ? ' · ' + p.email : '');
+    }
+  }
+
   bindModalChrome();
   setupGlobalActions();
   setupReveal();
+  applyOwnerCopy();
   if (page === 'gallery') {
     readGalleryHash();
     renderGalleryFilters();
