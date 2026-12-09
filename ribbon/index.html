@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>陈耀隆 Aaron Chen · 跨境电商运营 · 视觉交付</title>
+  <meta name="description" content="陈耀隆（Aaron Chen）跨境电商运营与视觉交付：短片、商业视觉、A+ 与棚拍，以及个人履历。邮箱 chaooolong@gmail.com，微信 吸猫贼。" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Cpath d='M16 6l10 18h-6.2L16 14.2 12.2 24H6z' fill='%23f4f1ea'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+  <style>
+:root{--bg:#0a0a0b;--ink:#f4f1ea;--mid:#8d8b86;--line:rgba(244,241,234,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#track{height:900vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.hl{position:absolute;left:0;right:0;font-weight:400;font-size:clamp(40px,6.7vw,130px);line-height:1;letter-spacing:-.055em;white-space:nowrap;text-align:center;will-change:transform}
+#l1{top:calc(50% - .98em)}
+#l2{top:calc(50% + .03em)}
+#l1 span,#l2 span{display:inline-block}
+#l1 span{margin-right:15vw}
+#l2 span{margin-left:15vw}
+#cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:15em;text-align:center;font-size:clamp(9px,.74vw,13px);font-weight:500;line-height:1.3;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:absolute;left:32px;right:32px;top:26px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.top{justify-content:flex-start}.acts{margin-left:auto}
+#pager{display:flex;margin:-26px 0 0 28px;pointer-events:auto}
+#pager span{display:grid;place-items:center;width:44px;height:50px;border:1px solid var(--line);border-top:0;margin-left:-1px;font:400 11px 'IBM Plex Mono',monospace;color:var(--mid)}
+#glow{position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(rgba(244,241,234,.1),rgba(244,241,234,0))}
+#cross{position:absolute;left:32px;right:32px;top:37.5%;height:1px;background:var(--line)}
+#cross i{position:absolute;left:50%;top:-.62em;margin-left:-.3em;font:400 13px 'IBM Plex Mono',monospace;color:var(--mid);background:var(--bg);padding:0 .3em;line-height:1.2}
+.logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:600;letter-spacing:.09em}
+.logo svg{width:22px;height:18px;fill:var(--ink)}
+.acts{display:flex;align-items:center;gap:7px;pointer-events:auto}
+.acts a{display:flex;align-items:center;gap:9px;height:32px;padding:0 15px;border:1px solid rgba(244,241,234,.55);border-radius:99px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.06em;transition:background .2s,color .2s}
+.acts a:hover{background:var(--ink);color:var(--bg)}
+.acts a i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.acts a b{display:block;width:13px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+#hint{position:absolute;left:50%;top:33px;transform:translateX(-50%);font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--ink);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.bot{position:absolute;left:32px;right:32px;bottom:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;font-size:12.5px;line-height:1.35;pointer-events:none}
+.bot p{color:var(--ink);max-width:21em}
+.bot .mid{font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.bot .mid s{text-decoration:none;color:var(--mid);margin:0 .9em}
+.bot .r{justify-self:end;display:flex;gap:12px;align-items:center;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.bot .r:after{content:"";width:22px;height:1px;background:var(--ink)}
+#rule{position:absolute;left:3.5vw;right:3.5vw;top:50%;height:1px;background:var(--line);transform-origin:left;transform:scaleX(0)}
+#name{position:absolute;left:0;top:0;padding:6px 11px;background:var(--ink);color:var(--bg);border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .16s;white-space:nowrap}
+@media (max-width:760px){
+  .top{left:18px;right:18px;top:18px}.bot{left:18px;right:18px;bottom:18px;grid-template-columns:1fr auto}.bot .mid{display:none}
+  #hint,#pager{display:none}.bot p{max-width:17em;font-size:11px}
+}
+  </style>
+  <style>
+    /* Identity, portrait cards, and the sections after the ribbon. */
+    html{color-scheme:dark}
+    body{font-family:'Inter Tight','PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif}
+    .skip{position:absolute;left:12px;top:-40px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:30;text-decoration:none}
+    .skip:focus{top:12px}
+    a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+    #hint{text-decoration:none;pointer-events:auto}
+    .logo{letter-spacing:0;font-size:15px;align-items:center}
+    .logo-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+    .logo-text b{font-weight:600;letter-spacing:.04em;font-size:15px;line-height:1.15}
+    .logo-text small{font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.02em;color:var(--mid);white-space:nowrap}
+    .bot a,.bot button{pointer-events:auto;color:inherit;text-decoration:none}
+    .bot .mid a{color:var(--ink)}
+    .bot .r button{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;padding:0}
+    #name{white-space:normal;max-width:min(68vw,260px);line-height:1.35;border-radius:14px}
+    body.is-grid #gl{cursor:pointer}
+    .noscript{padding:18px 22px;color:var(--ink)}
+    .noscript a{color:var(--ink)}
+    .rest{position:relative;z-index:2;background:var(--bg);padding-bottom:48px}
+    .rest-nav{position:sticky;top:0;z-index:5;display:flex;gap:22px;align-items:center;padding:14px 32px;background:rgba(10,10,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+    .rest-nav a{color:var(--ink);text-decoration:none}
+    .rest-sec{scroll-margin-top:58px;padding:72px 32px 28px;max-width:1180px;margin:0 auto}
+    .sec-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-bottom:22px;max-width:40rem}
+    .sec-head .idx{font:400 12px 'IBM Plex Mono',monospace;color:var(--mid);letter-spacing:.08em;padding-top:.35em}
+    .sec-head h2{font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1}
+    .sec-head p{margin-top:10px;color:var(--mid);font-size:14px;line-height:1.55;max-width:36em}
+    .hrow,.film-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,78vw);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:rgba(244,241,234,.35) transparent}
+    .film-row{grid-auto-columns:minmax(156px,42vw)}
+    .hrow > *,.film-row > *{scroll-snap-align:start}
+    .film{display:block;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit;min-width:0}
+    .shot{position:relative;aspect-ratio:320/568;border-radius:12px;overflow:hidden;background:#141416}
+    .shot img,.shot video{width:100%;height:100%;object-fit:cover;display:block}
+    .shot .veil{position:absolute;left:0;right:0;bottom:0;padding:36px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+    .shot h3{margin:0;font-size:13px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+    .shot .meta{margin:0 0 3px;color:rgba(244,241,234,.82)}
+    .meta{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.04em}
+    .teaser{display:block;color:inherit;text-decoration:none;min-width:0}
+    .teaser img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:10px;background:#141416;display:block}
+    .teaser span{display:block;margin-top:8px;font-size:13px;line-height:1.35}
+    .enter{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.04em;max-width:920px}
+    .tabs{display:flex;gap:8px;margin-bottom:16px}
+    .tabs button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;height:32px;padding:0 14px;font:500 12px 'Inter Tight',sans-serif;letter-spacing:.04em;cursor:pointer}
+    .tabs button.is-on{background:var(--ink);color:var(--bg)}
+    .tabs button span{color:var(--mid);margin-left:6px}
+    .tabs button.is-on span{color:inherit;opacity:.65}
+    .deal{display:block;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit;min-width:0}
+    .deal .frame{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#141416}
+    .deal img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+    .deal .tag{display:block;margin-top:8px;font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.05em;color:var(--mid)}
+    .deal h3{margin-top:4px;font-size:14px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+    .deal p{margin-top:6px;color:var(--mid);font-size:12px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .who{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;margin-bottom:18px}
+    .who img{width:72px;height:72px;object-fit:cover;border-radius:8px;background:#141416}
+    .who h3{font-size:clamp(32px,5vw,52px);font-weight:500;letter-spacing:-.045em;line-height:.95}
+    .who .en{margin-top:4px;color:var(--mid);font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.04em}
+    .role{margin:14px 0 8px;font-size:15px}
+    .lead{color:var(--mid);font-size:14.5px;line-height:1.6;max-width:42em}
+    .facts{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0;color:var(--mid);font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.03em}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+    .chips a,.chips button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-decoration:none;font:inherit;cursor:pointer;text-align:left}
+    .chips small{color:var(--mid);font:400 10.5px 'IBM Plex Mono',monospace}
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:8px 0 28px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .stats b{display:block;font-size:22px;font-weight:500;letter-spacing:-.03em}
+    .stats span{display:block;margin-top:3px;color:var(--mid);font-size:12px;line-height:1.35}
+    .subhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:28px 0 12px;padding-top:8px}
+    .subhead h3{font-size:18px;font-weight:500;letter-spacing:-.03em}
+    .subhead span{font:400 11px 'IBM Plex Mono',monospace;color:var(--mid);letter-spacing:.06em}
+    .skill{padding:12px 0;border-top:1px solid var(--line)}
+    .skill h4{font-size:14px;font-weight:550;letter-spacing:-.01em}
+    .skill p,.exp p,.award{color:var(--mid);font-size:13.5px;line-height:1.55;margin-top:4px}
+    .exp{padding:14px 0;border-top:1px solid var(--line)}
+    .exp-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+    .exp h4{font-size:16px;font-weight:550;letter-spacing:-.02em}
+    .exp .dates{font:400 11px 'IBM Plex Mono',monospace;color:var(--mid);white-space:nowrap}
+    .exp .co{margin-top:3px;font-size:13px}
+    .exp ul{margin:8px 0 0 1.1em;color:var(--mid);font-size:13.5px;line-height:1.55}
+    .exp li + li{margin-top:4px}
+    details.more{margin-top:8px}
+    details.more summary{cursor:pointer;color:var(--ink);font-size:12.5px;letter-spacing:.03em}
+    .award{padding:8px 0;border-top:1px solid var(--line);margin-top:0}
+    .print-note{margin-top:22px;color:var(--mid);font-size:13px}
+    .print-note a{color:var(--ink)}
+    .rest-foot{max-width:1180px;margin:0 auto;padding:28px 32px 12px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mid);font:400 11.5px 'IBM Plex Mono',monospace;border-top:1px solid var(--line)}
+    .rest-foot a{color:var(--ink);text-decoration:none}
+    #sheet{width:min(440px,calc(100vw - 28px));max-height:min(92svh,920px);padding:0;border:1px solid var(--line);border-radius:16px;background:#0a0a0b;color:var(--ink)}
+    #sheet.wide{width:min(960px,calc(100vw - 28px))}
+    #sheet::backdrop{background:rgba(0,0,0,.72)}
+    .sheet-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;position:sticky;top:0;background:#0a0a0b;z-index:1}
+    .sheet-bar p{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--mid)}
+    .sheet-bar button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;height:30px;padding:0 12px;cursor:pointer;font:inherit}
+    #sheet video{display:block;width:auto;max-width:100%;max-height:68svh;margin:0 auto;background:#000}
+    #sheet img{display:block;width:100%;height:auto;background:#000}
+    .sheet-copy{padding:12px 16px 18px}
+    .sheet-copy h3{font-size:16px;font-weight:550;letter-spacing:-.02em}
+    .sheet-copy p{margin-top:6px;color:var(--mid);font-size:13.5px;line-height:1.5}
+    #toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:12.5px;font-weight:550;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40}
+    #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+    #vbin{position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
+    @media (min-width:900px){
+      .film-row,#teaserRow{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:unset;overflow:visible}
+      .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+    }
+    @media (max-width:760px){
+      .bot{grid-template-columns:1fr auto;row-gap:8px;bottom:max(14px,env(safe-area-inset-bottom))}
+      .bot p{grid-column:1/-1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:none}
+      .bot .mid{display:flex;flex-wrap:wrap;align-items:center}
+      .bot .mid s{margin:0 .45em}
+      .bot .r{justify-self:end}
+      .top{top:max(14px,env(safe-area-inset-top))}
+      .acts a{height:30px;padding:0 11px;font-size:11px;letter-spacing:.04em}
+      .rest-nav{padding:12px 18px;gap:16px;overflow-x:auto}
+      .rest-sec,.rest-foot{padding-left:18px;padding-right:18px}
+      .rest-sec{padding-top:56px}
+      #sheet{width:min(100vw - 16px,440px)}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#videos">跳到正文</a>
+  <noscript>
+    <p class="noscript">脚本未开启时仍可联系：<a href="mailto:chaooolong@gmail.com">chaooolong@gmail.com</a>，微信 吸猫贼。视觉档案见 <a href="../gallery.html">画廊</a>，当前线上首页见 <a href="../index.html">首页</a>。</p>
+  </noscript>
+
+  <div id="track">
+    <main class="stage" id="stage">
+      <h1 aria-label="陈耀隆，Craft in motion">
+        <div class="hl" id="l1" aria-hidden="true"><span>CRAFT IN</span></div>
+        <div class="hl" id="l2" aria-hidden="true"><span>MOTION</span></div>
+      </h1>
+      <div id="cap">跨境电商运营 · 视觉交付</div>
+      <div id="glow"></div>
+      <div id="cross"><i>+</i></div>
+      <div id="rule"></div>
+      <canvas id="gl"></canvas>
+      <a id="hint" href="mailto:chaooolong@gmail.com">邮箱联系 &nbsp;→</a>
+      <header class="top">
+        <div class="logo">
+          <svg viewBox="0 0 22 18" aria-hidden="true"><path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z"/></svg>
+          <span class="logo-text"><b id="brandName">盐光视觉</b><small id="personName">陈耀隆 · Aaron Chen</small></span>
+        </div>
+        <div id="pager" aria-hidden="true"><span>←</span><span>→</span></div>
+        <nav class="acts" aria-label="联系">
+          <a id="mailLink" href="mailto:chaooolong@gmail.com"><i></i>邮箱</a>
+          <a href="#videos">目录<b></b></a>
+        </nav>
+      </header>
+      <footer class="bot">
+        <p id="blurb">跨境电商运营，并交付店铺与内容视觉。接手高客单香薰设备的 TikTok Shop 与 Shopify，零广告预算下有记下的自然流和达人结果。</p>
+        <div class="mid" id="secLinks"><a href="#videos">影像</a><s>/</s><a href="#visual">视觉</a><s>/</s><a href="#commercial">落地</a><s>/</s><a href="#resume">履历</a></div>
+        <div class="r"><button type="button" id="wxCopy">微信 吸猫贼</button></div>
+      </footer>
+      <div id="name"></div>
+    </main>
+  </div>
+
+  <div class="rest" id="after">
+    <nav class="rest-nav" id="restNav" aria-label="章节">
+      <a href="#videos">影像</a>
+      <a href="#visual">视觉</a>
+      <a href="#commercial">落地</a>
+      <a href="#resume">履历</a>
+    </nav>
+
+    <section class="rest-sec" id="videos" aria-labelledby="videos-title">
+      <header class="sec-head">
+        <span class="idx" id="videos-index">01</span>
+        <div>
+          <h2 id="videos-title">动态影像</h2>
+          <p id="videos-intro">八支短片，覆盖剧情、口播、摆拍和实拍快剪，服务店铺和社媒。左右滑动，点开播放。</p>
+        </div>
+      </header>
+      <div class="film-row" id="filmRow"></div>
+    </section>
+
+    <section class="rest-sec" id="visual" aria-labelledby="visual-title">
+      <header class="sec-head">
+        <span class="idx" id="visual-index">02</span>
+        <div>
+          <h2 id="visual-title">视觉画廊</h2>
+          <p id="visual-intro">首页只留几张封面。完整商业视觉档案在下一页，可按系列筛选、点开看大图。</p>
+        </div>
+      </header>
+      <div class="hrow" id="teaserRow"></div>
+      <a class="enter" id="enterGallery" href="../gallery.html"><span>进入画廊</span><span id="galleryCount"></span></a>
+    </section>
+
+    <section class="rest-sec" id="commercial" aria-labelledby="commercial-title">
+      <header class="sec-head">
+        <span class="idx" id="commercial-index">03</span>
+        <div>
+          <h2 id="commercial-title">商业落地</h2>
+          <p id="commercial-intro">A+ 详情长页和棚拍精修，直接服务店铺。点开看完整页面。</p>
+        </div>
+      </header>
+      <div class="tabs" id="ecomTabs" role="tablist" aria-label="商业落地分类"></div>
+      <div class="hrow" id="ecomRow"></div>
+    </section>
+
+    <section class="rest-sec" id="resume" aria-labelledby="resume-title">
+      <header class="sec-head">
+        <span class="idx" id="resume-index">04</span>
+        <div>
+          <h2 id="resume-title">个人履历</h2>
+          <p id="resume-intro">经历、技能和联系方式。可扫码分享，或导出 A4。</p>
+        </div>
+      </header>
+      <article id="resumeBody"></article>
+      <p class="print-note">导出 A4 和扫码名片仍在 <a href="../index.html#resume">当前线上首页的履历</a>。</p>
+    </section>
+
+    <footer class="rest-foot">
+      <p id="footCopy">© 2026 陈耀隆 · Aaron Chen</p>
+      <p id="footRole">盐光视觉 · 跨境电商运营 · 视觉交付</p>
+      <p><a href="../index.html">当前线上首页</a></p>
+    </footer>
+  </div>
+
+  <dialog id="sheet">
+    <div class="sheet-bar">
+      <p id="sheetKicker"></p>
+      <button type="button" id="sheetClose">关闭</button>
+    </div>
+    <div id="sheetBody"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../data/portfolio-data.js"></script>
+  <script src="../data/gallery-archive.js"></script>
+  <script type="module">
+import * as THREE from 'three';
+
+const DATA = window.PORTFOLIO_DATA;
+if (!DATA) throw new Error('缺少 portfolio-data.js');
+const RIBBON_IDS = new Set([
+  'vid-drama-01', 'vid-drama-02',
+  'vid-talking-01', 'vid-talking-02',
+  'vid-posing-01', 'vid-posing-02',
+  'vid-self-01', 'vid-self-02',
+]);
+const asset = (src) => {
+  if (!src) return '';
+  if (/^(?:[a-z]+:|\/)/i.test(src)) return src;
+  return '../' + String(src).replace(/^\.\//, '');
+};
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clips = (DATA.videos || []).filter((v) => RIBBON_IDS.has(v.id));
+const frame = clips[0] || { w: 320, h: 568 };
+/* Prompt cards are landscape 2.1 × 1.32. These clips are 320×568.
+   Height 2.08 stays inside the near pass on a 35° desktop frame;
+   width follows the clip so cover-fit shows the full frame. */
+const CARD_H = 2.08;
+const CARD_W = CARD_H * (frame.w / frame.h);
+const WORK = clips.map((v) => [v.title, asset(v.src), v]);
+
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = t => t * t * (3 - 2 * t);
+const out = t => 1 - (1 - t) ** 3;
+const span = (p, a, b) => clamp((p - a) / (b - a));
+
+/* ---------- renderer ---------- */
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setClearColor(0, 0);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+const scene = new THREE.Scene();
+const FOV = 35, camera = new THREE.PerspectiveCamera(FOV, 1, .1, 100);
+
+/* ---------- ribbon path ---------- */
+let path, PATH_L = 1;
+const SAMPLES = 1200, pathP = [], pathT = [];
+const PH0 = -1.5, PH1 = Math.PI * 2 + 1.35;
+function buildPath() {
+  const pts = [];
+  for (let i = 0; i <= 160; i++) {
+    const t = i / 160, ph = mix(PH0, PH1, t), cs = Math.cos(ph), u = 2 * t - 1;
+    const depth = cs > 0 ? 7.6 + 16.4 * cs ** .9 : 7.6 + 2.2 * cs;
+    const edge = .84 + .5 * span(.14 - t, 0, .14) + .8 * span(t, .84, 1);
+    pts.push(new THREE.Vector3(edge * Math.sin(ph) * depth * .561, .5 * Math.sign(u) * Math.abs(u) ** 1.4 * depth * .63, -depth));
+  }
+  path = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  path.arcLengthDivisions = 1500;
+  PATH_L = path.getLength(); pathP.length = pathT.length = 0;
+  for (let i = 0; i <= SAMPLES; i++) { const u = i / SAMPLES; pathP.push(path.getPointAt(u)); pathT.push(path.getTangentAt(u)); }
+}
+const at = (s, op, ot) => {
+  const f = clamp(s / PATH_L) * SAMPLES, i = Math.min(SAMPLES - 1, Math.floor(f)), k = f - i;
+  op.lerpVectors(pathP[i], pathP[i + 1], k); ot.lerpVectors(pathT[i], pathT[i + 1], k).normalize();
+};
+
+/* ---------- cards ---------- */
+/* Gap stays in the same proportion to card width as .03 / 2.1, so the strip still reads as one piece. */
+const GAP = 0.03 * (CARD_W / 2.1), STEP = CARD_W + GAP, NX = 28, NY = 3;
+const vs = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const fs = `uniform sampler2D map;uniform vec2 cover;uniform float aspect,ready,radius;varying vec2 vUv;
+void main(){
+  vec2 q=(abs(vUv-.5)-.5)*vec2(aspect,1.)+radius;
+  float d=length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
+  float px=fwidth(d),a=1.-smoothstep(-px,px,d);
+  if(a<.01)discard;
+  vec2 uv=vUv;if(!gl_FrontFacing)uv.x=1.-uv.x;
+  vec3 c=mix(vec3(.075),texture2D(map,(uv-.5)*cover+.5).rgb,ready);
+  float edge=smoothstep(-.012-px,-.012,d);
+  gl_FragColor=vec4(mix(c,vec3(1.),edge*.1),a);
+}`;
+const cards = WORK.map(([title, src, meta], i) => {
+  const v = document.createElement('video');
+  Object.assign(v, {muted:true, loop:true, playsInline:true, preload:'auto', src});
+  let bin = document.getElementById('vbin');
+  if (!bin) {
+    bin = document.createElement('div');
+    bin.id = 'vbin';
+    bin.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bin);
+  }
+  bin.appendChild(v);
+  v.muted = true;
+  v.setAttribute('muted', '');
+  v.setAttribute('playsinline', '');
+  if (/^https?:/i.test(src)) v.crossOrigin = 'anonymous';
+  const tex = new THREE.VideoTexture(v);
+  tex.colorSpace = THREE.NoColorSpace; tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+  const geo = new THREE.PlaneGeometry(1, 1, NX, NY);
+  const mat = new THREE.ShaderMaterial({vertexShader:vs, fragmentShader:fs, transparent:true, side:THREE.DoubleSide,
+    uniforms:{map:{value:tex}, cover:{value:new THREE.Vector2(1, 1)}, aspect:{value:CARD_W / CARD_H}, ready:{value:0}, radius:{value:.018}}});
+  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
+  const c = {i, title, v, tex, geo, mat, mesh, rect:null, meta};
+  v.addEventListener('loadeddata', () => {
+    const va = v.videoWidth / v.videoHeight, ca = CARD_W / CARD_H;
+    mat.uniforms.cover.value.set(va > ca ? ca / va : 1, va > ca ? 1 : va / ca);
+    mat.uniforms.ready.value = 1;
+  });
+  return c;
+});
+
+/* ---------- layout ---------- */
+const GZ = 8;
+let W = 1, H = 1, asp = 1, cols = 3, rows = 2, tanH = .3153;
+function resize() {
+  W = innerWidth; H = innerHeight; asp = W / H;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
+  camera.aspect = asp; camera.fov = asp < 16 / 9 ? Math.atan(.561 / asp) * 360 / Math.PI : FOV; camera.updateProjectionMatrix();
+  tanH = Math.tan(camera.fov * Math.PI / 360);
+  cols = asp < .9 ? 2 : 3; rows = asp < .9 ? 3 : 2;
+  measureChrome();
+}
+let FOOT = 0.14, HEADR = 0.09;
+function measureChrome() {
+  const bot = document.querySelector('.bot');
+  const top = document.querySelector('.top');
+  if (bot) FOOT = clamp((innerHeight - bot.getBoundingClientRect().top) / innerHeight + 0.03, 0.1, 0.32);
+  if (top) HEADR = clamp(top.getBoundingClientRect().bottom / innerHeight + 0.02, 0.06, 0.22);
+}
+addEventListener('resize', resize); resize(); buildPath();
+function grid(i) {
+  const vh = 2 * GZ * tanH, vw = vh * asp;
+  const maxW = vw * (cols === 3 ? .74 : .88);
+  const maxH = vh * (1 - FOOT - HEADR);
+  let gw = maxW, gap = gw * .017;
+  let cw = (gw - gap * (cols - 1)) / cols, ch = cw / (CARD_W / CARD_H);
+  let gh = ch * rows + gap * 1.6 * (rows - 1);
+  if (gh > maxH) {
+    const s = maxH / gh;
+    gw *= s; gap *= s; cw *= s; ch *= s; gh = maxH;
+  }
+  const yShift = vh * (FOOT - HEADR) / 2;
+  const c = i % cols, r = Math.floor(i / cols);
+  return {x:-gw / 2 + cw / 2 + c * (cw + gap), y:gh / 2 - ch / 2 - r * (ch + gap * 1.6) + yShift, w:cw, h:ch, vw, vh, c, r};
+}
+
+/* ---------- scroll ---------- */
+let target = 0, p = 0, frozen = false;
+const readScroll = () => { const t = $('track'); target = clamp(scrollY / (t.offsetHeight - innerHeight)); };
+addEventListener('scroll', readScroll, {passive:true}); readScroll();
+
+/* ---------- pose ---------- */
+const op = new THREE.Vector3(), ot = new THREE.Vector3(), up = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), vp = new THREE.Vector3();
+function poseRibbon(c, head) {
+  const pos = c.geo.attributes.position, centre = head - c.i * STEP;
+  for (let iy = 0; iy <= NY; iy++) for (let ix = 0; ix <= NX; ix++) {
+    const k = iy * (NX + 1) + ix, lu = ix / NX - .5, lv = .5 - iy / NY;
+    at(centre + lu * CARD_W, op, ot);
+    up.copy(Y).addScaledVector(ot, -Y.dot(ot)).normalize();
+    vp.copy(op).addScaledVector(up, lv * CARD_H);
+    pos.setXYZ(k, vp.x, vp.y, vp.z);
+  }
+  pos.needsUpdate = true;
+}
+function poseGrid(c, q) {
+  const g = grid(c.i), pos = c.geo.attributes.position;
+  const dx = (g.c - (cols - 1) / 2) * 1.2 + (cols === 3 && g.c === 1 ? 0 : 0), dy = g.r < rows / 2 ? 1 : -1;
+  const ox = dx * g.vw * .62 * (1 - q), oy = dy * g.vh * (g.c === 1 ? .95 : .34) * (1 - q), tilt = (1 - q) * .22 * (g.c - 1 || .5) * dy;
+  const cs = Math.cos(tilt), sn = Math.sin(tilt);
+  for (let iy = 0; iy <= NY; iy++) for (let ix = 0; ix <= NX; ix++) {
+    const k = iy * (NX + 1) + ix, x = (ix / NX - .5) * g.w, y = (.5 - iy / NY) * g.h;
+    pos.setXYZ(k, g.x + ox + x * cs - y * sn, g.y + oy + x * sn + y * cs, -GZ - (1 - q) * .6 * Math.sin(ix / NX * Math.PI));
+  }
+  pos.needsUpdate = true;
+  c.rect = g;
+}
+
+const RIB_A = .14, RIB_B = .63;
+function setVideos(fn) { cards.forEach(c => fn(c)); }
+function render() {
+  const pp = p;
+  const rise = 1 - out(span(pp, 0, .12));
+  const run = mix(-50, 76, span(pp, 0, .58));
+  $('l1').style.transform = `translate3d(${run}vw,${rise * 34}vh,0)`;
+  $('l2').style.transform = `translate3d(${-run}vw,${rise * 34}vh,0)`;
+  const capA = 1 - span(pp, .52, .57);
+  $('cap').style.opacity = capA; $('cap').style.transform = `translate(-50%,calc(-50% + ${rise * 34}vh))`;
+  const intro = 1 - span(pp, 0, .05);
+  for (const id of ['hint', 'pager', 'cross', 'glow']) $(id).style.opacity = intro;
+  $('rule').style.transform = `scaleX(${ease(span(pp, .72, .86))})`;
+  $('rule').style.top = (50 - (FOOT - HEADR) / 2 * 100) + '%';
+  $('rule').style.opacity = rows === 2 ? 1 : 0;
+  document.body.classList.toggle('is-grid', pp > .86);
+  const pr = span(pp, RIB_A, RIB_B), head = mix(0, PATH_L + cards.length * STEP, pr);
+  for (const c of cards) {
+    const s = head - c.i * STEP, end = PATH_L - CARD_W;
+    if (s < end) {
+      c.mesh.visible = s > CARD_W; c.rect = null;
+      if (c.mesh.visible) poseRibbon(c, head);
+    } else if (c.i < cols * rows) {
+      const st = mix(RIB_A, RIB_B, (end + c.i * STEP) / (PATH_L + cards.length * STEP)), q = out(span(pp, st, st + .13));
+      c.mesh.visible = q > .001;
+      if (c.mesh.visible) poseGrid(c, q);
+    } else { c.mesh.visible = false; c.rect = null; }
+  }
+  renderer.render(scene, camera);
+}
+
+/* ---------- hover ---------- */
+const nameEl = $('name');
+function pickCard(e) {
+  let hit = null;
+  if (p > .86) {
+    const nx = (e.clientX / W - .5), ny = (.5 - e.clientY / H);
+    for (const c of cards) { const g = c.rect; if (!g) continue; const x = nx * g.vw, y = ny * g.vh; if (Math.abs(x - g.x) < g.w / 2 && Math.abs(y - g.y) < g.h / 2) hit = c; }
+  }
+  return hit;
+}
+function showHit(hit, e) {
+  nameEl.style.opacity = hit ? 1 : 0;
+  if (hit) {
+    nameEl.textContent = hit.title;
+    const x = Math.max(8, Math.min(e.clientX + 14, W - 16));
+    const y = Math.max(8, Math.min(e.clientY + 16, H - 16));
+    nameEl.style.left = '0';
+    nameEl.style.top = '0';
+    nameEl.style.transform = `translate(${x}px,${y}px)`;
+  }
+}
+$('stage').addEventListener('pointermove', e => showHit(pickCard(e), e));
+$('stage').addEventListener('pointerdown', e => showHit(pickCard(e), e));
+
+/* ---------- loop ---------- */
+function stageOnScreen() {
+  const r = $('stage').getBoundingClientRect();
+  return r.bottom > 80 && r.top < innerHeight;
+}
+function loop() {
+  if (!frozen) {
+    p += (target - p) * .09;
+    if (Math.abs(target - p) < .00005) p = target;
+    const playable = stageOnScreen() && !($('sheet') && $('sheet').open);
+    for (const c of cards) {
+      if (c.mesh.visible && playable && c.v.paused) c.v.play().catch(() => {});
+      else if ((!c.mesh.visible || !playable) && !c.v.paused) c.v.pause();
+    }
+    render();
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- page below the ribbon, same data file ---------- */
+const PREVIEW_IDS = ['santorini-04', 'ritz-carlton-01', 'white-tea-06', 'rainy-forest-02'];
+let toastTimer = 0;
+function toast(text) {
+  const el = $('toast');
+  el.textContent = text;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 1600);
+}
+async function copyText(text, label) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast((label || '已复制') + ' ' + text);
+  } catch (err) {
+    toast(text);
+  }
+}
+function openSheet(kicker, body, wide) {
+  const d = $('sheet');
+  d.classList.toggle('wide', !!wide);
+  $('sheetKicker').textContent = kicker || '';
+  $('sheetBody').innerHTML = body;
+  if (!d.open) d.showModal();
+  const vid = d.querySelector('video');
+  if (vid) vid.play().catch(() => {});
+}
+function openFilm(meta) {
+  if (!meta) return;
+  openSheet(meta.categoryLabel || '', `
+    <video controls playsinline webkit-playsinline src="${esc(asset(meta.src))}" poster="${esc(asset(meta.poster))}"></video>
+    <div class="sheet-copy"><h3>${esc(meta.title)}</h3><p>${esc(meta.note || '')}</p></div>`);
+}
+$('sheetClose').addEventListener('click', () => $('sheet').close());
+$('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) $('sheet').close(); });
+$('sheet').addEventListener('close', () => {
+  const vid = $('sheet').querySelector('video');
+  if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+});
+$('stage').addEventListener('click', (e) => {
+  if (e.target !== canvas) return;
+  const hit = pickCard(e);
+  if (hit) openFilm(hit.meta);
+});
+
+function sectionBits(key) {
+  const s = (DATA.site && DATA.site.sections && DATA.site.sections[key]) || {};
+  return s;
+}
+function hydrate() {
+  const profile = DATA.profile || {};
+  const site = DATA.site || {};
+  if (site.pageTitle) document.title = site.pageTitle;
+  const md = document.querySelector('meta[name="description"]');
+  if (md && site.pageDescription) md.setAttribute('content', site.pageDescription);
+  $('brandName').textContent = profile.brandName || profile.nameCn || '';
+  $('personName').textContent = [profile.nameCn, profile.nameEn].filter(Boolean).join(' · ');
+  $('cap').textContent = profile.roleLine || '';
+  $('blurb').textContent = profile.summaryShort || profile.roleLine || '';
+  const mail = 'mailto:' + (profile.email || '');
+  $('hint').href = mail;
+  $('hint').textContent = '邮箱联系 \u2192';
+  $('mailLink').href = mail;
+  $('wxCopy').textContent = '微信 ' + (profile.wechatName || profile.wechat || '');
+  $('wxCopy').addEventListener('click', () => copyText(profile.wechat || '', '微信号'));
+  const order = [['videos', '#videos'], ['visual', '#visual'], ['commercial', '#commercial'], ['resume', '#resume']];
+  const links = order.map(([key, href], i) => `${i ? '<s>/</s>' : ''}<a href="${href}">${esc(sectionBits(key).dock || '')}</a>`).join('');
+  $('secLinks').innerHTML = links;
+  $('restNav').innerHTML = order.map(([key, href]) => `<a href="${href}">${esc(sectionBits(key).dock || '')}</a>`).join('');
+  order.forEach(([key]) => {
+    const s = sectionBits(key);
+    const idx = $(key + '-index'), title = $(key + '-title'), intro = $(key + '-intro');
+    if (idx && s.index) idx.textContent = s.index;
+    if (title && s.title) title.textContent = s.title;
+    if (intro && s.intro) intro.textContent = s.intro;
+  });
+  $('footCopy').textContent = '© ' + (site.year || '') + ' ' + (profile.nameCn || '') + ' · ' + (profile.nameEn || '');
+  $('footRole').textContent = [profile.brandName, profile.roleLine].filter(Boolean).join(' · ');
+  renderFilms();
+  renderTeaser();
+  renderCommercial();
+  renderResume();
+}
+function renderFilms() {
+  $('filmRow').innerHTML = clips.map((v) => `
+    <button type="button" class="film" data-id="${esc(v.id)}">
+      <span class="shot">
+        <img src="${esc(asset(v.poster))}" alt="" width="${esc(v.w)}" height="${esc(v.h)}" loading="lazy" />
+        <span class="veil"><span class="meta">${esc(v.categoryLabel || '')} · ${esc(v.duration || '')}</span><h3>${esc(v.title)}</h3></span>
+      </span>
+    </button>`).join('');
+  $('filmRow').querySelectorAll('.film').forEach((btn) => {
+    btn.addEventListener('click', () => openFilm(clips.find((v) => v.id === btn.getAttribute('data-id'))));
+  });
+}
+function renderTeaser() {
+  const byId = {};
+  (DATA.aigcWorks || []).forEach((w) => { byId[w.id] = w; });
+  const picks = PREVIEW_IDS.map((id) => byId[id]).filter(Boolean);
+  $('teaserRow').innerHTML = picks.map((w) => `
+    <a class="teaser" href="../gallery.html#work-${esc(w.id)}">
+      <img src="${esc(asset(w.thumb))}" alt="${esc(w.title)}" width="${esc(w.w)}" height="${esc(w.h)}" loading="lazy" />
+      <span>${esc(w.title)}</span>
+    </a>`).join('');
+  const archive = window.GALLERY_ARCHIVE;
+  const total = archive && archive.works ? archive.works.length : (DATA.aigcWorks || []).length;
+  const enter = sectionBits('visual').enter || '进入画廊';
+  $('enterGallery').href = '../gallery.html';
+  $('enterGallery').innerHTML = `<span>${esc(enter)}</span><span>全部 ${esc(total)} 张 →</span>`;
+}
+let ecomTab = 'aplus';
+function renderCommercial() {
+  const spec = (DATA.site && DATA.site.commercialTabs) || [{ key: 'aplus', label: 'A+ 长页' }, { key: 'photo', label: '棚拍精修' }];
+  $('ecomTabs').innerHTML = spec.map((t) => {
+    const count = t.key === 'photo' ? (DATA.photography || []).length : (DATA.aplusWorks || []).length;
+    const on = ecomTab === t.key;
+    return `<button type="button" role="tab" aria-selected="${on}" class="${on ? 'is-on' : ''}" data-tab="${esc(t.key)}">${esc(t.label)} <span>${count}</span></button>`;
+  }).join('');
+  $('ecomTabs').querySelectorAll('[data-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => { ecomTab = btn.getAttribute('data-tab'); renderCommercial(); });
+  });
+  const items = ecomTab === 'photo' ? (DATA.photography || []) : (DATA.aplusWorks || []);
+  $('ecomRow').innerHTML = items.map((item, idx) => `
+    <button type="button" class="deal" data-idx="${idx}">
+      <span class="frame"><img src="${esc(asset(item.thumb))}" alt="" loading="lazy" /></span>
+      <span class="tag">${esc(item.brand || item.tag || '')}</span>
+      <h3>${esc(item.title)}</h3>
+      ${item.desc ? `<p>${esc(item.desc)}</p>` : ''}
+    </button>`).join('');
+  $('ecomRow').querySelectorAll('.deal').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = items[Number(btn.getAttribute('data-idx'))];
+      if (!item) return;
+      const kicker = item.brand || item.tag || '';
+      const sub = item.desc || (item.tag ? item.tag + ' · ' + item.w + ' × ' + item.h : '');
+      openSheet(kicker, `<img src="${esc(asset(item.full))}" alt="${esc(item.title)}" /><div class="sheet-copy"><h3>${esc(item.title)}</h3><p>${esc(sub)}</p></div>`, true);
+    });
+  });
+}
+function renderResume() {
+  const profile = DATA.profile;
+  const labels = (DATA.site && DATA.site.resumeLabels) || {};
+  const lab = (key, fallback) => esc(labels[key] || fallback);
+  const facts = [profile.status, profile.city, profile.age, (labels.educationPrefix || '学历 ') + (profile.educationBrief || ''), (labels.experiencePrefix || '经验 ') + (profile.experienceYears || '')].filter(Boolean);
+  const metrics = (profile.metrics || []).map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label || m.short || '')}</span></div>`).join('');
+  const skills = (profile.skills || []).map((s) => `<div class="skill"><h4>${esc(s.title)}</h4><p>${esc(s.desc)}</p></div>`).join('');
+  const exps = (profile.experiences || []).map((exp, idx) => {
+    const highlights = exp.highlights || [];
+    const bullets = exp.bullets || [];
+    return `<div class="exp">
+      <div class="exp-top"><h4>${esc(exp.role)}</h4><span class="dates">${esc(exp.dates)}</span></div>
+      <div class="co">${esc(exp.company)}</div>
+      ${exp.summary ? `<p>${esc(exp.summary)}</p>` : ''}
+      ${bullets.length ? `<ul>${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+      ${highlights.length ? `<details class="more"><summary>展开 ${highlights.length} 项细节</summary>${highlights.map((h) => `<div class="skill"><h4>${esc(h.title)}</h4><p>${esc(h.desc)}</p></div>`).join('')}</details>` : ''}
+    </div>`;
+  }).join('');
+  const edu = profile.education || {};
+  const awards = (edu.awards || []).map((a) => `<div class="award">${esc(a)}</div>`).join('');
+  $('resumeBody').innerHTML = `
+    <div class="who">
+      <img src="${esc(asset(profile.portraitHero || profile.portrait))}" alt="${esc(profile.nameCn)} 肖像" width="72" height="72" />
+      <div>
+        <h3>${esc(profile.nameCn)}</h3>
+        <div class="en">${esc(profile.nameEn)}</div>
+      </div>
+    </div>
+    <p class="role">${lab('direction', '方向：')}<strong>${esc(profile.roleLine)}</strong></p>
+    <p class="lead">${esc(profile.summary)}</p>
+    <div class="facts">${facts.map((f) => `<span>${esc(f)}</span>`).join('')}</div>
+    <div class="chips">
+      <a href="tel:${esc(profile.phone)}"><span>${esc(profile.phone)}</span><small>电话</small></a>
+      <a href="mailto:${esc(profile.email)}"><span>${esc(profile.email)}</span><small>邮箱</small></a>
+      <button type="button" id="wxResume"><span>微信 ${esc(profile.wechatName || '')}</span><small>${esc(profile.wechat)}</small></button>
+    </div>
+    <div class="stats">${metrics}</div>
+    <div class="subhead"><h3>${lab('skills', '技能')}</h3><span>${lab('skillsEn', 'Skills')}</span></div>
+    ${skills}
+    <div class="subhead"><h3>${lab('experience', '经历')}</h3><span>${lab('experienceEn', 'Experience')}</span></div>
+    ${exps}
+    <div class="subhead"><h3>${lab('education', '教育')}</h3><span>${lab('educationEn', 'Education')}</span></div>
+    <div class="exp">
+      <div class="exp-top"><h4>${esc(edu.major)}</h4><span class="dates">${esc(edu.dates)}</span></div>
+      <div class="co">${esc(edu.school)} · ${esc(edu.role)}</div>
+      ${awards}
+    </div>`;
+  const wx = $('wxResume');
+  if (wx) wx.addEventListener('click', () => copyText(profile.wechat || '', '微信号'));
+}
+
+hydrate();
+loop();
+  </script>
+</body>
+</html>
